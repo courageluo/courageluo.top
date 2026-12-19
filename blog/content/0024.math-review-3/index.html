@@ -77,7 +77,7 @@
 
         @counter-style parentheses {
             system: fixed;
-            symbols: "(1)" "(2)" "(3)" "(4)" "(5)" "(6)" "(7)" "(8)" "(9)" "(10)" "(11)" "(12)" "(13)" "(14)" "(15)" "(16)" "(17)" "(18)" "(19)" "(20)";
+            symbols: "(1)" "(2)" "(3)" "(4)" "(5)" "(6)" "(7)" "(8)" "(9)" "(10)" "(11)" "(12)" "(13)" "(14)" "(15)" "(16)" "(17)" "(18)" "(19)" "(20)" "(21)" "(22)" "(23)" "(24)";
             suffix: " ";
         }
         
@@ -152,7 +152,9 @@
                 <ul id="content-index" style="column-count: 2;">
                     <li><a href="#function-limits">函数与极限</a></li>
                     <li><a href="#derivative-differential">导数与微分</a></li>
-                    <li><a href="#deri-diff-application">微分中值定理与导数的应用</a></li>
+                    <li><a href="#deri-diff-application">微分中值定理与导数应用</a></li>
+                    <li><a href="#indefinite-integral">不定积分</a></li>
+                    <li><a href="#definite-integral">定积分</a></li>
                 </ul>
             </div>
 
@@ -535,7 +537,130 @@
                         曲率半径 $\rho = \dfrac 1K$
                     </li>
                 </ol>
-             </div>
+            </div>
+
+            <div class="rounded-box3">
+                <div class="container">
+                    <h3 id="indefinite-integral" class="section-title">不定积分</h3>
+                    <a href="#index" id="text-right">返回索引</a>
+                </div>
+                <hr>
+                <ol>
+                    <li>若 $f(x)$ 在 $I$ 上连续，则 $f(x)$ 在 $I$ 上存在原函数 $F(x) + C = \dint f(x) \d{x}$</li>
+                    <li>
+                        <ol class="margin-ul">
+                            <li>$\diff{}{x} \left( \dint f(x) \d{x} \right) = f(x)$，即 $\mathrm d \left( \dint f(x) \d{x} \right) = f(x) \d{x}$</li>
+                            <li>$\dint F'(x) \d{x} = \int \mathrm d F(x) = F(x) + C$</li>
+                        </ol>
+                    </li>
+                    <li>
+                        基本积分表
+                        <ol class="margin-ul">
+                            <li>$\dint k \d x = kx + C$</li>
+                            <li>$\dint x^\mu \d x = \dfrac{x^{\mu + 1}}{\mu + 1} + C$</li>
+                            <li>$\dint \dfrac{\d x}x = \ln |x| + C$</li>
+                            <li>$\dint \dfrac{\d x}{1 + x^2} = \arctan x + C$</li>
+                            <li>$\dint \dfrac{\d x}{\sqrt{1 - x^2}} = \arcsin x + C$</li>
+                            <li>$\dint \cos x \d x = \sin x + C$</li>
+                            <li>$\dint \sin x \d x = -\cos x + C$</li>
+                            <li>$\dint \dfrac{\d x}{\cos^2 x} = \int \sec^2 x \d x = \tan x + C$</li>
+                            <li>$\dint \dfrac{\d x}{\sin^2 x} = \int \csc^2 x \d x = -\cot x + C$</li>
+                            <li>$\dint \sec x \tan x \d x = \sec x + C$</li>
+                            <li>$\dint \csc x \cot x \d x = -\csc x + C$</li>
+                            <li>$\dint \mathrm e^x \d x = \mathrm e^x + C$</li>
+                            <li>$\dint a^x \d x = \dfrac{a^x}{\ln a} + C$</li>
+                            <li>$\dint \operatorname{sh} x \d x = \operatorname{ch} x + C$</li>
+                            <li>$\dint \operatorname{ch} x \d x = \operatorname{sh} x + C$</li>
+                            <li>$\dint \tan x \d x = -\ln |\cos x| + C$</li>
+                            <li>$\dint \cot x \d x = \ln |\sin x| + C$</li>
+                            <li>$\dint \sec x \d x = \ln |\sec x + \tan x| + C$</li>
+                            <li>$\dint \csc x \d x = \ln |\csc x - \cot x| + C$</li>
+                            <li>$\dint \dfrac{\d x}{a^2 + x^2} = \dfrac 1a \arctan \dfrac xa + C$</li>
+                            <li>$\dint \dfrac{\d x}{x^2 - a^2} = \dfrac 1{2a} \ln \left| \dfrac{x - a}{x + a} \right| + C$</li>
+                            <li>$\dint \dfrac{\d x}{\sqrt{a^2 - x^2}} = \arcsin \dfrac xa + C$</li>
+                            <li>$\dint \dfrac{\d x}{\sqrt{x^2 + a^2}} = \ln \left(x + \sqrt{x^2 + a^2}\right) + C$</li>
+                            <li>$\dint \dfrac{\d x}{\sqrt{x^2 - a^2}} = \ln \left| x + \sqrt{x^2 - a^2} \right| + C$</li>
+                        </ol>
+                    </li>
+                    <li>
+                        <ol class="margin-ul">
+                            <li>$\dint kf(x) \d x = k \dint f(x) \d x$</li>
+                            <li>$\dint (f(x) + g(x)) \d x = \int f(x) \d x + \int g(x) \d x$</li>
+                        </ol>
+                    </li>
+                    <li>
+                        <ol class="margin-ul">
+                            <li>
+                                第一类换元法<br>
+                                设 $f(u)$ 有原函数，$u = \varphi(x)$ 可导，则 $\dint f(\varphi(x)) \varphi'(x) = \int f(\varphi(x)) \d{\varphi(x)} = \left. \int f(u) \d u \right|_{u = \varphi(x)}$
+                            </li>
+                            <li>
+                                第二类换元法<br>
+                                设 $x = \mathit\Psi(t)$ 单调可导，$\mathit\Psi(t) \ne 0$，$f(\mathit\Psi(t)) \mathit\Psi'(t)$ 有原函数，则 $\dint f(x) \d x = \left. \int f(\mathit\Psi(t)) \mathit\Psi'(t) \d t \right|_{t = \mathit\Psi^{-1}(x)}$
+                            </li>
+                        </ol>
+                    </li>
+                    <li>
+                        分部积分法<br>
+                        $\dint u \d v = uv - \int v \d u$<br>
+                        选取经验：“反对幂指三”，前 $u$ 后 $v'$
+                    </li>
+                </ol>
+            </div>
+
+            <div class="rounded-box3">
+                <div class="container">
+                    <h3 id="definite-integral" class="section-title">定积分</h3>
+                    <a href="#index" id="text-right">返回索引</a>
+                </div>
+                <hr>
+                <ol>
+                    <li>
+                        定积分定义<br>
+                        设 $f(x)$ 在 $[a, b]$ 有界，对任意分法 $a = x_0 &lt; x_1 &lt; \cdots &lt; x_n = b$，记 $\Delta x_i = x_i - x_{i - 1}$，任取 $\xi_i \in [x_{i - 1}, x_i]$，若 $\lambda = \displaystyle \max_{1 \le i \le n} \Delta x_i \to 0$ 时 $\displaystyle \sum_{i=1}^n f(\xi_i) \Delta x_i \to I$，则记 $I = \dint_a^b f(x) \d x = \lim_{\lambda \to 0} \sum_{i=1}^n f(\xi_i) \Delta x_i$ 为 $f(x)$ 在 $[a, b]$ 上的定积分，称 $f(x)$ 在 $[a, b]$ 上可积
+                    </li>
+                    <li>
+                        可积的充分条件<br>
+                        <ol class="margin-ul">
+                            <li>$f(x) \in C[a, b]$</li>
+                            <li>$f(x)$ 在 $[a, b]$ 有界，且只有有限个间断点</li>
+                        </ol>
+                    </li>
+                    <li>
+                        <ol class="margin-ul">
+                            <li>$\dint_a^b f(x) \d x = -\int_b^a f(x) \d x$，$\dint_a^a f(x) \d x = 0$</li>
+                            <li>$\dint_a^b \d x = b - a$</li>
+                            <li>$\dint_a^b kf(x) \d x = k\dint_a^b f(x) \d x$</li>
+                            <li>$\dint_a^b (f(x) + g(x)) \d x = \int_a^b f(x) \d x + \int_a^b g(x) \d x$</li>
+                            <li>$\dint_a^b f(x) \d x = \int_a^c f(x) \d x + \int_c^b f(x) \d x$</li>
+                            <li>若 $[a, b]$ 上 $f(x) \ge 0$，则 $\dint_a^b f(x) \d x \ge 0$</li>
+                            <li>$\displaystyle \min_{[a, b]} f(x) (b - a) \le \int_a^b f(x) \d x \le \max_{[a, b]} f(x) (b - a)$（$a &lt; b$）</li>
+                            <li>积分中值定理：若 $f(x) \in C[a, b]$，则至少 $\exist \xi \in [a, b]$，$\dint_a^b f(x) \d x = f(\xi)(b - a)$</li>
+                        </ol>
+                    </li>
+                    <li>
+                        若 $f(x) \in C[a, b]$，则变上限函数 $\Phi(x) = \dint_a^b f(t) \d t$ 是 $f(x)$ 在 $[a, b]$ 的一个原函数<br>
+                        推论：$\dint_{a(x)}^{b(x)} f(t) \d t = f(b(x))b'(x) - f(a(x))a'(x)$
+                    </li>
+                    <li>
+                        Newton-Leibniz 公式<br>
+                        设 $F(x)$ 是 $f(x) \in C[a, b]$ 的一个原函数，则 $\dint_a^b f(x) \d x = F(b) - F(a) = [F(x)]_a^b = F(x)|_a^b$
+                    </li>
+                    <li>
+                        <ol class="margin-ul">
+                            <li>换元法：$\dint_a^b f(x) \d x = \int_{\varphi(a)}^{\varphi(b)} f(\varphi(t))\varphi'(t) \d t$</li>
+                            <li>分部法：$\dint_a^b u \d v = [uv]_a^b - \int_a^b v \d u$</li>
+                        </ol>
+                    </li>
+                    <li>
+                        记 $I_n = \dint_0^{\pi/2} \sin^n x \d x = \int_0^{\pi/2} \cos^n x \d x$，则：
+                        <ol class="margin-ul">
+                            <li>$n$ 为偶数，$I_n = \dfrac{(n - 1)!!}{n!!} \cdot \dfrac{\pi}2$</li>
+                            <li>$n$ 为奇数，$I_n = \dfrac{(n - 1)!!}{n!!}$</li>
+                        </ol>
+                    </li>
+                </ol>
+            </div>
         </main>
     </div>
 
@@ -567,6 +692,8 @@
                 macros: {
                     '\\le': '\\leqslant',
                     '\\ge': '\\geqslant',
+                    "\\d" : "\\, \\mathrm{d}#1",
+                    "\\dint": "\\displaystyle \\int",
                     "\\diff": "\\dfrac{\\mathrm{d}#1}{\\mathrm{d}#2}",
                     "\\diffat": "\\left.\\dfrac{\\mathrm{d}#1}{\\mathrm{d}#2}\\right|_{#3}"
                 }

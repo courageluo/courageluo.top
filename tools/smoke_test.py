@@ -27,7 +27,10 @@ def main():
         urls.append(f"/blog/posts/{p.parent.name}/")
     urls += [
         "/assets/css/base.css",
+        "/assets/css/fonts.css",
         "/assets/css/layout.css",
+        "/assets/fonts/subsets/jiangchenghei-10-01.woff2",
+        "/assets/fonts/subsets/smileysans-01.woff2",
         "/assets/js/site.js",
         "/assets/js/article.js",
         "/assets/js/home.js",

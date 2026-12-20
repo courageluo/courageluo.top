@@ -73,13 +73,6 @@ h1 {
 
 /* 自定义字体 */
 @font-face {
-    font-family: title;
-    src: url('/assets/fonts/SmileySans-Oblique.woff2') format('woff2');
-    font-display: swap;
-    unicode-range: U+0020-007F, U+00A0-00FF, U+2000-206F, U+4E00-9FFF, U+3000-303F;
-}
-
-@font-face {
     font-family: copyright;
     src: url('/assets/fonts/JetBrainsMono-Medium.woff2') format('woff2');
     font-display: swap;
@@ -274,21 +267,7 @@ input {
     }
 }
 
-/* 自定义字体样式的字体名 */
-@font-face {
-    font-family: JiangChengHei;
-    src: url('/assets/fonts/JiangChengHei-500W.woff2') format('woff2');
-    font-display: swap;
-    unicode-range: U+2010-2B1A, U+2E3A-9FD0, U+F900-FB04, U+FE10-FFEE, U+1F110-1F251;
-}
-
-@font-face {
-    font-family: JiangChengHei21;
-    src: url('/assets/fonts/JiangChengHei-500W-21.woff2') format('woff2');
-    font-display: swap;
-    unicode-range: U+2010-2B1A, U+2E3A-9FD0, U+F900-FB04, U+FE10-FFEE, U+1F110-1F251;
-}
-
+/* 自定义字体样式的字体名（分片字体见 fonts.css） */
 @font-face {
     font-family: Inter;
     src: url('/assets/fonts/Inter-Regular.woff2') format('woff2');

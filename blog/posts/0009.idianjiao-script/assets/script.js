@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         自动显示听力答案
-// @namespace    https://courageluo.github.io/
+// @namespace    https://courageluo.top/
 // @supportURL   courageluo@gmail.com
 // @version      2025-01-16
 // @description  Display the answer of idianjiao automatically
 // @author       Courage Luo
 // @match        https://www.idianjiao.com/*
-// @icon         https://courageluo.github.io/assets/img/favicon.svg
+// @icon         https://courageluo.top/assets/img/favicon.svg
 // @grant        none
 // ==/UserScript==
 

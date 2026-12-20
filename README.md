@@ -1,8 +1,8 @@
 # Courage Luo 的网站
 
-一个并不完整的网站构想，作为我从零开始学习 HTML 的记录。现在网页上有几个简单的功能，您可以通过[点击此处](https://courageluo.top/index.html)访问。
+一个并不完整的网站构想，作为我从零开始学习 HTML 的记录。现在网页上有几个简单的功能，您可以通过[点击此处](https://courageluo.top)访问。
 
-An incomplete website concept as a record of my learning HTML from scratch. There are several simple functions on the webpage now, which you can access by [clicking here](https://courageluo.top/index.html).
+An incomplete website concept as a record of my learning HTML from scratch. There are several simple functions on the webpage now, which you can access by [clicking here](https://courageluo.top).
 
 ## 运行
 
@@ -11,8 +11,8 @@ An incomplete website concept as a record of my learning HTML from scratch. Ther
 Clone the repo to your computer, then go into the root directory and run `run.py`.
 
 ```bash
-git clone https://github.com/courageluo/courageluo.github.io.git
-cd courageluo.github.io
+git clone https://github.com/courageluo/courageluo.top.git
+cd courageluo.top
 python run.py
 ```
 

@@ -74,6 +74,9 @@ if (contentIndex !== -1 && contentIndex < pathSegments.length - 1) {
         })
         .catch(error => {
             console.error('Load error:', error);
+            if (typeof showToast === 'function') {
+                showToast('文章信息加载失败', { type: 'error' });
+            }
         });
 }
 

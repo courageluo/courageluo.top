@@ -36,6 +36,8 @@ def main():
         "/assets/js/home.js",
         "/assets/js/blog-index.js",
         "/assets/js/settings.js",
+        "/assets/js/guessnum.js",
+        "/assets/js/factorize.js",
         "/assets/css/footer.css",
         "/assets/css/article.css",
         "/partials/footer.html",

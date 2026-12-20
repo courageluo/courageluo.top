@@ -7,9 +7,18 @@ if (!footerRoot) {
 }
 
 fetch("/partials/footer.html")
-    .then(response => response.text())
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        return response.text();
+    })
     .then(data => {
         footerRoot.innerHTML = data;
+    })
+    .catch(error => {
+        console.error('页脚加载失败:', error);
+        showToast('页脚加载失败，请刷新重试', { type: 'error', duration: 3000 });
     });
 
 // 优化锚点跳转
@@ -103,16 +112,13 @@ function applySettings() {
     }
 
     async function loadWebFont(fontValue) {
-        const indicator = document.querySelector('.font-loading-indicator');
-
         try {
-            if (indicator) {
-                indicator.style.display = 'block';
-            }
-
             // 处理 URL 类型的字体
             if (fontValue && fontValue.startsWith('http')) {
                 const response = await fetch(fontValue);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
                 const cssText = await response.text();
 
                 const fontFamily = parseFontFamily(cssText);
@@ -130,23 +136,34 @@ function applySettings() {
             }
         } catch (error) {
             console.error('字体加载失败:', error);
-            showToast(`字体加载失败: ${error.message}`);
             return null;
-        } finally {
-            if (indicator) {
-                indicator.style.display = 'none';
-            }
         }
     }
 
     // 异步加载字体并应用
     async function applyFontSettings() {
-        const fonts = await Promise.all([
-            loadWebFont(getFontValue('textFontChinese', 'JiangChengHei')),
-            loadWebFont(getFontValue('textFontWestern', 'Inter')),
-            loadWebFont(getFontValue('codeFontChinese', 'JiangChengHei')),
-            loadWebFont(getFontValue('codeFontWestern', 'CascadiaMono'))
-        ]);
+        const fontValues = [
+            getFontValue('textFontChinese', 'JiangChengHei'),
+            getFontValue('textFontWestern', 'Inter'),
+            getFontValue('codeFontChinese', 'JiangChengHei'),
+            getFontValue('codeFontWestern', 'CascadiaMono')
+        ];
+        const externalValues = fontValues.filter(value => value && value.startsWith('http'));
+
+        if (externalValues.length > 0) {
+            showToast(`正在加载 ${externalValues.length} 个外部字体…`, { type: 'loading', duration: 0 });
+        }
+
+        const fonts = await Promise.all(fontValues.map(loadWebFont));
+
+        if (externalValues.length > 0) {
+            const failedCount = fontValues.filter((value, i) => value && value.startsWith('http') && !fonts[i]).length;
+            if (failedCount > 0) {
+                showToast(`有 ${failedCount} 个外部字体加载失败`, { type: 'error', duration: 3000 });
+            } else {
+                showToast('外部字体加载完成', { type: 'success', duration: 2000 });
+            }
+        }
 
         const [textFontChinese, textFontWestern, codeFontChinese, codeFontWestern] = fonts;
 
@@ -230,19 +247,41 @@ function getDefaultBg(mode) {
 // 应用深色设置
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings);
 
-// 消息显示
-function showToast(message) {
+// 消息显示（支持 info / success / error / loading）
+let toastTimer = null;
+const toastTypeClasses = ['toast-info', 'toast-success', 'toast-error', 'toast-loading'];
+
+function showToast(message, options = {}) {
+    const { type = 'info', duration = 2000 } = options;
     let toast = document.querySelector('.toast');
     if (!toast) {
         toast = document.createElement('div');
         toast.className = 'toast';
         document.body.appendChild(toast);
     }
+
+    if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+    }
+
+    toast.classList.remove(...toastTypeClasses);
+    toast.classList.add(`toast-${type}`);
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    toast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
     toast.textContent = message;
-    toast.classList.add('show');
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 2000);
+    // 先确保元素已参与布局，再添加 show 触发过渡
+    requestAnimationFrame(() => {
+        toast.classList.add('show');
+    });
+
+    if (duration > 0) {
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+            toastTimer = null;
+        }, duration);
+    }
+    return toast;
 }
 
 // 控制台输出字符画

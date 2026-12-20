@@ -14,6 +14,9 @@
             .catch(error => {
                 console.error('Error fetching JSON file:', error);
                 console.warn('Unable to load the sentence.');
+                if (typeof showToast === 'function') {
+                    showToast('随机句加载失败', { type: 'error' });
+                }
             });
     }
 
@@ -158,6 +161,9 @@
             .catch(error => {
                 console.error('Error fetching JSON file:', error);
                 console.warn('Unable to load the article index.');
+                if (typeof showToast === 'function') {
+                    showToast('文章列表加载失败', { type: 'error' });
+                }
             });
     }
 

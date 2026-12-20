@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         applySettings();
-        showToast('设置已保存！');
+        showToast('设置已保存！', { type: 'success' });
     });
 
     // 重置设置
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         solidBgOptions.style.display = 'none';
         applySettings();
-        showToast('已重置为默认设置！');
+        showToast('已重置为默认设置！', { type: 'success' });
     });
 
     applySettings();

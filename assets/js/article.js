@@ -50,36 +50,31 @@ const contentIndex = pathSegments.indexOf('posts');
 
 if (contentIndex !== -1 && contentIndex < pathSegments.length - 1) {
     const articleDir = pathSegments[contentIndex + 1];
-    const modifiedElement = document.getElementById('modified-date');
-    const modifiedMeta = document.querySelector('meta[name="modified"]');
 
-    if (modifiedElement) {
-        if (modifiedMeta && modifiedMeta.content) {
-            modifiedElement.textContent = modifiedMeta.content;
-        } else {
-            const targetUrl = `posts/${articleDir}/`;
+    const targetUrl = `posts/${articleDir}/`;
 
-            fetch('/blog/articles.json')
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-                    return response.json();
-                })
-                .then(articles => {
-                    const matchedArticle = articles.find(article =>
-                        article.url === targetUrl
-                    );
+    fetch('/blog/articles.json')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(articles => {
+            const matchedArticle = articles.find(article =>
+                article.url === targetUrl
+            );
 
-                    if (matchedArticle) {
-                        modifiedElement.textContent = `${matchedArticle.modified}`;
-                    }
-                })
-                .catch(error => {
-                    console.error('Load error:', error);
-                });
-        }
-    }
+            if (matchedArticle) {
+                const modifiedElement = document.getElementById('modified-date');
+                if (modifiedElement) {
+                    modifiedElement.textContent = `${matchedArticle.modified}`;
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Load error:', error);
+        });
 }
 
 // 字数统计

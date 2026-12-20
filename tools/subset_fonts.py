@@ -1,13 +1,12 @@
 """Split CJK fonts into unicode-range chunks for the website.
 
-Usage (only needed when fonts or site text change significantly):
+Usage (run after editing article text or changing Chinese source fonts):
     pip install fonttools brotli
     python tools/subset_fonts.py
 
 The generated CSS and woff2 files are committed, so the website itself has no build step.
-The full source fonts were removed from the current tree to keep the site small; restore
-JiangChengHei-500W.woff2, JiangChengHei-500W-21.woff2 and SmileySans-Oblique.woff2 into
-assets/fonts/ from git history before regenerating.
+Source fonts stay in assets/fonts/ for future regeneration; pages only load files from
+assets/fonts/subsets/.
 """
 
 import collections

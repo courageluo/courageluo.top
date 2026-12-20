@@ -22,7 +22,7 @@ def main():
     thread.start()
     base = f"http://127.0.0.1:{port}"
 
-    urls = ["/", "/404.html", "/blog/", "/pages/about.html", "/pages/factorize.html", "/pages/guessnum.html", "/pages/infotest.html", "/pages/settings.html"]
+    urls = ["/", "/404.html", "/robots.txt", "/sitemap.xml", "/blog/", "/pages/about.html", "/pages/factorize.html", "/pages/guessnum.html", "/pages/infotest.html", "/pages/settings.html"]
     for p in sorted((ROOT / "blog" / "posts").glob("*/index.html")):
         urls.append(f"/blog/posts/{p.parent.name}/")
     urls += [

@@ -7,13 +7,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>您要访问的页面不存在 - Courage Luo 的网站</title>
     <!-- 并行下载大字体 -->
-    <link rel="preload" href="/font/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/font/JiangChengHei-500W.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/JiangChengHei-500W.woff2" as="font" type="font/woff2" crossorigin>
     <!-- 链接favicon -->
-    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
-    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <script>
+        // 旧链接自动跳转到新位置
+        (function () {
+            var path = window.location.pathname;
+            var target = null;
+            if (path === '/blog/blog.html') {
+                target = '/blog/';
+            } else if (/^\/page\//.test(path)) {
+                target = path.replace(/^\/page\//, '/pages/');
+            } else {
+                var match = path.match(/^\/blog\/content\/([^/]+)\/(?:index\.html|result\.html|timer\.html)?$/);
+                if (match) {
+                    target = '/blog/posts/' + match[1] + '/';
+                }
+            }
+            if (target) {
+                window.location.replace(target + window.location.search + window.location.hash);
+            }
+        })();
+    </script>
     <!-- 将外部CSS文件链接到HTML文档 -->
-    <link rel="stylesheet" type="text/css" href="/href/styles.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <!-- 内部CSS文件 -->
     <style>
         /* 背景图片设置 */
@@ -54,7 +74,7 @@
         <!-- <p class="headtitle">404</p> -->
         <div class="content-container">
             <div class="rounded-box3" style="max-width: 300px; text-align: center; padding: 10px 50px; margin-top: 30px;">
-            <img src="/img/404.jpg" alt="https://http.cat/404" class="image">
+            <img src="/assets/img/404.jpg" alt="https://http.cat/404" class="image">
                 <p>您要访问的页面不存在</p>
                 <p>您输入的网址可能不正确</p>
                 <p>或者该页面已被删除或移动</p>
@@ -67,7 +87,7 @@
     <div id="footer"></div>
 
     <!-- 内部JS文件 -->
-    <script src="/href/script.js" defer></script>
+    <script src="/assets/js/site.js" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,329 @@
+<!-- blog 主页 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="这是一个跨领域博客，记录数学知识梳理、前端开发实例、C++ 算法技巧等内容，用代码和公式探索逻辑之美。">
+    <title>个人博客 - Courage Luo 的网站</title>
+    <!-- 并行下载大字体 -->
+    <link rel="preload" href="/assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/JiangChengHei-500W.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- 链接favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <!-- 将外部CSS文件链接到HTML文档 -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/layout.css">
+    <!-- 内部CSS文件 -->
+    <style>
+        /* 背景图片设置 */
+        .background-layer {
+            background-size: 100%;
+        }
+
+        a {
+            color: #110c50;
+        }
+
+        .collapsible-title {
+            height: 35px;
+            background-color: #6cecaa;
+            border: 2px solid #084f6c;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            line-height: 35px;
+            padding-left: 10px;
+        }
+
+        .collapsible-content {
+            background-color: #b3c5bb;
+        }
+
+        .article-content {
+            background-color: #b3c5bb;
+            border: 2px solid #084f6c;
+            border-radius: 5px;
+            margin-top: 23px;
+        }
+
+        .modified-time {
+            font-size: 15px;
+            color: #2e2e2e;
+        }
+
+        #sort-text {
+            font-size: 15px;
+            margin: 0 5px;
+            color: rgb(58, 59, 66);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            a {
+                color: #12efef;
+            }
+
+            .collapsible-title {
+                background-color: #26376f;
+                border: 2px solid #110c50;
+            }
+
+            .article-content {
+                background-color: #314174;
+                border: 2px solid #110c50;
+            }
+
+            .collapsible-content {
+                background-color: #304072;
+            }
+
+            .modified-time {
+                color: #7fadb1;
+            }
+
+            #sort-text {
+                color: rgb(151, 155, 171);
+            }
+        }
+
+        @media (min-width: 768px) {
+            #article-list {
+                width: 95%;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="content">
+        <aside class="sidebar">
+            <div class="rounded-box3">
+                <h3 style="text-align: center;">索引</h3>
+                <hr>
+                <ul>
+                    <li><a href="#random-sentence">随机一句</a></li>
+                    <li><a href="#list">文章列表</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content-container">
+            <!-- 标题框 -->
+            <div class="rounded-box1">
+                <h1 style="text-align: center;">个人博客</h1>
+            </div>
+
+            <!-- 随机句 -->
+            <div class="rounded-box2" id="sentence-box" style="cursor: pointer;">
+                <p id="random-sentence"></p>
+            </div>
+
+            <!-- 文章列表 -->
+            <div class="rounded-box3">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 id="list" style="text-align: center; flex-grow: 1;">文章列表</h3>
+                    <div id="sort-toggle" style="cursor: pointer; display: flex; align-items: center; margin-left: 10px;">
+                        <img src="/assets/img/icons/sort.svg" alt="Sort Icon" width="18" height="18" style="vertical-align: middle;">
+                        <span id="sort-text">按类别</span>
+                    </div>
+                </div>
+                <hr>
+                <div id="article-list"></div>
+                <p></p>
+            </div>
+        </main>
+    </div>
+
+    <!-- 页脚 -->
+    <div id="footer"></div>
+
+    <!-- 内部JS文件 -->
+    <script src="/assets/js/site.js" defer></script>
+    <script>
+        // 随机抽取句子
+        function displayRandomSentence() {
+            fetch('sentences.json')
+                .then(response => response.json())
+                .then(data => {
+                    const sentences = data.sentences;
+                    const randomIndex = Math.floor(Math.random() * sentences.length);
+                    const randomSentence = sentences[randomIndex];
+                    const sentenceElement = document.getElementById('random-sentence');
+                    sentenceElement.textContent = randomSentence;
+                })
+                .catch(error => {
+                    console.error('Error fetching JSON file:', error);
+                    console.warn('Unable to load the sentence.')
+                });
+        }
+
+        // function getRandomSentenceIndex(currentIndex, maxIndex) {
+        //     let newIndex = currentIndex;
+        //     while (newIndex === currentIndex) {
+        //         newIndex = Math.floor(Math.random() * maxIndex);
+        //     }
+        //     return newIndex;
+        // }
+
+        displayRandomSentence();
+
+        document.getElementById('sentence-box').addEventListener('click', () => {
+            displayRandomSentence();
+        });
+
+        // 获取排序偏好
+        let sortPreference = localStorage.getItem('sortPreference') || 'category';
+        
+        // 更新排序文本
+        function updateSortText() {
+            const sortText = document.getElementById('sort-text');
+            sortText.textContent = sortPreference === 'category' ? '按类别' : '按时间';
+        }
+        
+        // 创建折叠面板
+        function createCollapsiblePanel(category, articles) {
+            // 创建面板结构
+            const panel = document.createElement('div');
+            panel.style.width = '100%';
+            panel.style.overflow = 'hidden';
+        
+            // 创建标题
+            const title = document.createElement('div');
+            title.classList.add('collapsible-title');
+            title.style.cursor = 'pointer';
+            title.textContent = '分类 - ' + category;
+            panel.appendChild(title);
+        
+            // 创建内容容器
+            const content = document.createElement('div');
+            content.classList.add('collapsible-content');
+            content.style.marginTop = '-5px';
+            content.style.height = '0px';
+            content.style.transition = 'height 0.3s';
+            panel.appendChild(content);
+        
+            // 占位优化视觉效果
+            const placeholder = document.createElement('div');
+            placeholder.style.height = '10px';
+            content.appendChild(placeholder);
+        
+            // 添加文章链接
+            articles.forEach(article => {
+                const link = document.createElement('a');
+                link.href = article.url;
+                link.textContent = '\n' + article.title;
+                link.style.display = 'block';
+                link.style.margin = '0 15px';
+                link.classList.add('article-link');
+                content.appendChild(link);
+        
+                const modified = document.createElement('p');
+                modified.textContent = '更新时间：' + article.modified;
+                modified.style.textAlign = 'right';
+                modified.style.marginRight = '15px';
+                modified.style.marginTop = '10px';
+                modified.style.fontFeatureSettings = '"tnum"';
+                modified.classList.add('modified-time');
+                content.appendChild(modified);
+        
+                const hr = document.createElement('hr');
+                hr.style.margin = '15px';
+                content.appendChild(hr);
+            });
+        
+            // 添加点击事件
+            title.addEventListener('click', () => {
+                content.style.height = content.offsetHeight === 0 ? content.scrollHeight + 'px' : '0px';
+                content.style.borderRadius = content.offsetHeight === 0 ? '0 0 5px 5px' : '';
+                content.previousElementSibling.style.borderRadius = content.offsetHeight === 0 ? '5px 5px 0 0' : '5px';
+            });
+        
+            return panel;
+        }
+        
+        // 加载文章索引并渲染
+        function loadAndRenderArticles() {
+            fetch('articles.json')
+                .then(response => response.json())
+                .then(data => {
+                    const categories = {};
+        
+                    // 按分类或时间组织文章
+                    if (sortPreference === 'category') {
+                        data.forEach(article => {
+                            const category = article.category || '未分类';
+                            if (!categories[category]) {
+                                categories[category] = [];
+                            }
+                            categories[category].push(article);
+                        });
+                    } else {
+                        data.sort((a, b) => new Date(b.modified) - new Date(a.modified));
+                        categories['按时间'] = data;
+                    }
+        
+                    // 清空现有文章列表
+                    const articleList = document.getElementById('article-list');
+                    articleList.innerHTML = '';
+        
+                    // 创建并添加折叠面板或直接列出文章
+                    if (sortPreference === 'category') {
+                        Object.keys(categories).forEach(category => {
+                            const panel = createCollapsiblePanel(category, categories[category]);
+                            articleList.appendChild(panel);
+                        });
+                    } else {
+                        const articleContent = document.createElement('div');
+                        articleContent.classList.add('article-content');
+                        articleList.appendChild(articleContent);
+
+                        const placeHolder = articleContent.appendChild(document.createElement('div'));
+                        placeHolder.style.height = '15px';
+        
+                        categories['按时间'].forEach(article => {
+                            const link = document.createElement('a');
+                            link.href = article.url;
+                            link.textContent = article.title;
+                            link.style.display = 'block';
+                            link.style.margin = '0 15px';
+                            articleContent.appendChild(link);
+        
+                            const modified = document.createElement('p');
+                            modified.innerHTML = '更新时间：' + article.modified;
+                            modified.style.textAlign = 'right';
+                            modified.style.marginRight = '15px';
+                            modified.style.marginTop = '10px';
+                            modified.style.fontFeatureSettings = '"tnum"';
+                            modified.classList.add('modified-time');
+                            articleContent.appendChild(modified);
+        
+                            const hr = document.createElement('hr');
+                            hr.style.margin = '15px';
+                            articleContent.appendChild(hr);
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching JSON file:', error);
+                    console.warn('Unable to load the article index.');
+                });
+        }
+        
+        // 切换排序方式
+        document.getElementById('sort-toggle').addEventListener('click', () => {
+            sortPreference = sortPreference === 'category' ? 'time' : 'category';
+            localStorage.setItem('sortPreference', sortPreference);
+            updateSortText();
+            loadAndRenderArticles();
+        });
+        
+        // 初始化
+        updateSortText();
+        loadAndRenderArticles();
+    </script>
+</body>
+
+</html>

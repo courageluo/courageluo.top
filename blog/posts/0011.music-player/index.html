@@ -1,0 +1,826 @@
+<!-- 音乐播放器 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="这里是一个简易的音乐播放器，支持播放音乐的同时显示 lrc 歌词文件。">
+    <title>简易音乐播放器 - Courage Luo 的网站</title>
+    <!-- 并行下载大字体 -->
+    <link rel="preload" href="/assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/JiangChengHei-500W.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- 链接favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <!-- 将外部CSS文件链接到HTML文档 -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
+    <!-- 内部CSS文件 -->
+    <style>
+        /* 背景图片设置 */
+        .background-layer {
+            background-size: 100%;
+        }
+
+        .container {
+            margin: 0 auto;
+        }
+
+        .audio-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .audio-list li {
+            text-align: start;
+            padding: 10px;
+            margin: 10px -5px;
+            background: #96a7a9e7;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .audio-list li:hover {
+            background: #cddcdee7;
+        }
+
+        .audio-list li.folder {
+            background: #7a8b8de7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: #517272dd solid 1.5px;
+        }
+
+        .audio-list li.folder:hover {
+            background: #8fa3a6e7;
+        }
+
+        .audio-list li.folder::before {
+            margin-top: 4px;
+            content: url('./assets/folder.svg');
+        }
+
+        .audio-list li.back-item {
+            background: #88999be7;
+            border: #6d8a8add solid 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-list li.back-item::before {
+            content: url('./assets/folder-arrow-up.svg');
+            margin-top: 4px;
+        }
+
+        .audio-list li.audio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: #6fa4a4e1 solid 1.5px;
+        }
+
+        .audio-list li.audio-item::before {
+            content: url('./assets/music.svg');
+            margin-top: 4px;
+        }
+
+        /* 深色模式适配 */
+        @media (prefers-color-scheme: dark) {
+            .audio-list li.audio-item {
+                border: #525454dd solid 1.5px;
+            }
+
+            .audio-list li.folder {
+                background: #2a2929c5;
+                border: #1e1d1dc5 solid 1.5px;
+            }
+            
+            .audio-list li.folder:hover {
+                background: #3d3939e7;
+            }
+
+            .audio-list li.back-item {
+                background: #2d2c2cc5;
+                border: #373a3add solid 1.5px;
+            }
+        }
+
+        .lyrics {
+            background: #222222e5;
+            border: #515165 solid 1.5px;
+            backdrop-filter: blur(5px);
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            height: 350px;
+            position: relative;
+            margin-top: 20px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .lyrics::-webkit-scrollbar {
+            display: none;
+        }
+
+        .lyrics p {
+            margin: 3px 1px;
+            font-size: 16px;
+            line-height: 1.5;
+            opacity: 0.6;
+            /* transition: opacity 0.3s, transform 0.3s; */
+            transition: all 0.3s;
+        }
+
+        .lyrics .played {
+            opacity: 0.4;
+        }
+
+        /* 仅针对非触屏设备 */
+        @media (hover: hover) {
+            .lyrics p:hover {
+                color: #cecece;
+            }
+        }
+
+        .lyrics .highlight {
+            margin: 5px 2px;
+            line-height: 1.3;
+            opacity: 1;
+            font-size: 18px;
+            transform: scale(1.1);
+        }
+
+        #fileInput {
+            margin-bottom: 20px;
+        }
+
+        .delay-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .delay-controls button, #filePicker {
+            transition: background 0.3s;
+        }
+
+        .delay-controls button:hover, #filePicker:hover {
+            background-color: #36d4c2;
+        }
+
+        .delay-display {
+            margin: 0 10px;
+        }
+
+        .no-lyrics {
+            text-align: center;
+            font-size: 18px;
+            color: #aaa;
+            line-height: 300px;
+        }
+
+        #controls {
+            display: block;
+            position: sticky;
+            bottom: 10px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .audio-list li {
+                background: #1e1d1dc5;
+            }
+
+            .audio-list li:hover {
+                background: #3d3737e7;
+            }
+
+            .delay-controls button, #filePicker {
+                transition: background 0.3s;
+            }
+
+            .delay-controls button:hover, #filePicker:hover {
+                background-color: #515165;
+            }
+        }
+
+        /* 500px + 0.02 * width = width - 20px => width = 530.61px */
+        @media (min-width: 530.7px) {
+            .container {
+                width: calc(500px + 2%);
+            }
+        }
+
+        @media (min-width: 700px) {
+            .container {
+                width: 100%;
+                min-width: 700px;
+                max-width: 850px;
+            }
+
+            .mainContainer {
+                display: flex;
+            }
+
+            .info {
+                flex-shrink: 0;
+                width: 340px;
+                margin: -10px -10px 0 0;
+            }
+
+            .lyrics {
+                flex-grow: 1;
+                display: block;
+                position: sticky;
+                top: 10px;
+            }
+        }
+
+        /* 自定义控件样式 */
+        .custom-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 10px;
+            background: #5a5656db;
+            border: #615656 solid 1.5px;
+            border-radius: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .control-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: #bbd1ce;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.3s;
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .control-btn img {
+            width: 18px;
+            height: 18px;
+            pointer-events: none;
+        }
+
+        /* 优化视觉效果 */
+        .play-icon {
+            margin-left: 1.75px;
+        }
+
+        /* 仅针对非触屏设备 */
+        @media (hover: hover) {
+            .control-btn:hover {
+                transform: scale(1.1);
+            }
+        }
+        
+        .progress-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #849a9d;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .progress-bar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #c9cd8b;
+            outline: #ffffff25 solid 3px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .progress-bar::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .time-display {
+            font-size: 14px;
+            color: #f1f1f1;
+            text-align: center;
+            font-feature-settings: "tnum";
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .custom-controls {
+                background: #353232;
+            }
+
+            .control-btn {
+                background: #9b9ba3;
+            }
+
+            .progress-bar {
+                background: #6b5f5fc8;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="content">
+        <div class="container">
+            <div class="rounded-box1">
+                <h1 style="text-align: center;">简易音乐播放器</h1>
+            </div>
+            <div class="mainContainer">
+                <div class="info">
+                    <div class="rounded-box3" id="tipText">
+                        <p id="usage">使用说明：点击<button id="filePicker" style="margin: 0 5px;">此按钮</button>选择音频文件所在的文件夹，待加载出文件列表后，点击以播放音频（歌词来源于文件夹下与音频同名的 lrc 文件）。</p>
+                        <ul class="audio-list" id="audioList" style="margin-top: 10px;"></ul>
+                    </div>
+                    <div class="rounded-box3" id="controls" style="background: #74a1a754; border: #67847fb2 solid 1.5px; backdrop-filter: blur(9px);">
+                        <audio id="audioPlayer" hidden></audio>
+                        <!-- 自定义音频控件 -->
+                        <div class="custom-controls">
+                            <button id="playPauseBtn" class="control-btn">
+                                <img src="./assets/play.svg" alt="播放" class="play-icon">
+                                <img src="./assets/pause.svg" alt="暂停" class="pause-icon" style="display: none;">
+                            </button>
+                            <span id="currentTime" class="time-display">0:00</span>
+                            <span class="time-display" style="margin: 0 -5px;">/</span>
+                            <span id="duration" class="time-display">0:00</span>
+                            <div class="progress-container">
+                                <input type="range" id="progressBar" class="progress-bar" value="0" max="0">
+                            </div>
+                        </div>
+                        <div class="delay-controls">
+                            <span id="delayInfo" style="margin-right: 10px;">歌词延迟: </span>
+                            <button id="decreaseDelay">-0.1 秒</button>
+                            <span class="delay-display" id="delayDisplay">0.0 秒</span>
+                            <button id="increaseDelay">+0.1 秒</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="lyrics" id="lyricsContainer" style="margin: 0 10px 10px 10px; text-align: center;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div id="footer"></div>
+
+    <!-- 内部JS文件 -->
+    <script src="/assets/js/site.js" defer></script>
+    <script>
+        // 图片预加载
+        document.addEventListener('DOMContentLoaded', () => {
+            const preloadIcons = [
+                './assets/folder-arrow-up.svg',
+                './assets/folder.svg',
+                './assets/music.svg'
+            ];
+
+            preloadIcons.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            })
+        });
+
+        const fileInput = document.getElementById('fileInput');
+        const audioList = document.getElementById('audioList');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const lyricsContainer = document.getElementById('lyricsContainer');
+        const decreaseDelayBtn = document.getElementById('decreaseDelay');
+        const increaseDelayBtn = document.getElementById('increaseDelay');
+        const delayDisplay = document.getElementById('delayDisplay');
+
+        // 快捷键
+        // [Space] 播放/暂停  [左箭头] 快退5s  [右箭头] 快进5s
+        // [-] 减少歌词延迟  [=] 增加歌词延迟
+        document.addEventListener("keydown", function (event) {
+            switch(event.code) {
+                case "Space":
+                    event.preventDefault();
+                    if (audioPlayer.paused) {
+                        audioPlayer.play();
+                        togglePlayState(true);
+                    } else {
+                        audioPlayer.pause();
+                        togglePlayState(false);
+                    }
+                    break;
+                case "ArrowLeft":
+                    event.preventDefault();
+                    audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 5);
+                    updateProgress();
+                    break;
+                case "ArrowRight":
+                    event.preventDefault();
+                    audioPlayer.currentTime = Math.min(audioPlayer.duration, audioPlayer.currentTime + 5);
+                    updateProgress();
+                    break;
+                case "Minus":
+                    event.preventDefault();
+                    decreaseDelayBtn.click();
+                    break;
+                case "Equal":
+                    event.preventDefault();
+                    increaseDelayBtn.click();
+                    break;
+            }
+        });
+
+        // 自定义音频控件
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const progressBar = document.getElementById('progressBar');
+        const currentTimeDisplay = document.getElementById('currentTime');
+        const durationDisplay = document.getElementById('duration');
+
+        // 播放/暂停图标切换
+        function togglePlayState(isPlaying) {
+            document.querySelector('.play-icon').style.display = isPlaying ? 'none' : 'block';
+            document.querySelector('.pause-icon').style.display = isPlaying ? 'block' : 'none';
+        }
+
+        // 播放/暂停控制
+        playPauseBtn.addEventListener('click', () => {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                togglePlayState(true);
+            } else {
+                audioPlayer.pause();
+                togglePlayState(false);
+            }
+        });
+
+        // 进度条更新
+        audioPlayer.addEventListener('timeupdate', updateProgress);
+        audioPlayer.addEventListener('loadedmetadata', () => {
+            progressBar.max = audioPlayer.duration;
+            durationDisplay.textContent = formatTime(audioPlayer.duration);
+        });
+
+        // 进度条交互
+        let isDragging = false;
+        progressBar.addEventListener('input', () => isDragging = true);
+        progressBar.addEventListener('change', () => {
+            audioPlayer.currentTime = progressBar.value;
+            isDragging = false;
+        });
+
+        // 进度条拖动时实时更新时间
+        progressBar.addEventListener('input', (e) => {
+            isDragging = true;
+            const currentTime = parseFloat(e.target.value);
+            currentTimeDisplay.textContent = formatTime(currentTime);
+        });
+
+        function updateProgress() {
+            if (!isDragging) {
+                progressBar.value = audioPlayer.currentTime;
+                currentTimeDisplay.textContent = formatTime(audioPlayer.currentTime);
+            }
+        }
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            seconds = Math.floor(seconds % 60);
+            return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // 音频结束时重置状态
+        audioPlayer.addEventListener('ended', () => {
+            togglePlayState(false);
+
+            // 自动播放下一首
+            const currentItem = audioList.querySelector(`li[data-file="${currentSong}"]`);
+            if (currentItem) {
+                const nextItem = currentItem.nextElementSibling; // 列表循环播放: || audioList.firstElementChild;
+                if (nextItem) {
+                    setTimeout(() => { nextItem.click(); }, 200); // 添加短暂延迟确保资源加载
+                }
+            }
+
+            progressBar.value = 0;
+            currentTimeDisplay.textContent = '0:00';
+        });
+
+        let lyricsData = [];
+        let currentLyricIndex = 0;
+        let songDelayMap = {};              // 每首歌的延迟
+        let currentSong = '';               // 当前播放的歌曲名称
+        let currentDirectoryHandle = null;  // 当前文件夹句柄
+        let directoryStack = [];            // 文件夹选择栈
+
+        // 文件夹选取及文本显示
+        const textElement = document.getElementById('usage');
+
+        async function handleClick() {
+            textElement.innerHTML = '等待系统弹出文件夹选择对话框……';
+
+            if (!('showDirectoryPicker' in window)) {
+                textElement.innerHTML = '您的浏览器不支持文件夹选择功能。';
+                return;
+            }
+
+            try {
+                const directoryHandle = await window.showDirectoryPicker();
+                currentDirectoryHandle = directoryHandle;
+                directoryStack.length = 0; // 清空目录栈
+                await loadDirectory(directoryHandle);
+            } catch (err) {
+                console.error('Failed to pick directory:', err);
+                textElement.innerHTML = '您需要允许本页面查看文件才能继续操作，请点击<button id="filePicker" style="margin: 0 5px;">此按钮</button>以继续选择文件夹。';
+            }
+
+            // 重新绑定按钮，不然按了没反应
+            const newBtn = document.getElementById('filePicker');
+            newBtn.addEventListener('click', handleClick);
+        }
+
+        async function loadDirectory(directoryHandle, depth = 0) {
+            if (depth > 10) return; // 限制最大嵌套深度
+
+            const entries = [];
+            const folders = [];
+            const audioFiles = [];
+            const lrcFiles = new Map();
+
+            textElement.innerHTML = '处理文件列表中……';
+
+            try {
+                for await (const [name, handle] of directoryHandle.entries()) {
+                    if (handle.kind === 'directory') {
+                        folders.push({ name, handle });
+                    } else if (handle.kind === 'file') {
+                        const file = await handle.getFile();
+                        const ext = file.name.split('.').pop().toLowerCase();
+
+                        if (file.type.startsWith('audio/')) {
+                            audioFiles.push({ name: file.name, file });
+                        } else if (ext === 'lrc') {
+                            const baseName = file.name.replace('.lrc', '');
+                            lrcFiles.set(baseName, file);
+                        }
+                    }
+                }
+
+                // 更新界面
+                audioList.innerHTML = '';
+                
+                // 添加返回上级目录按钮（如果不是根目录）
+                if (directoryStack.length > 0) {
+                    const backItem = document.createElement('li');
+                    backItem.textContent = '..（返回上级）';
+                    backItem.className = 'back-item';
+                    backItem.addEventListener('click', async () => {
+                        const previousDir = directoryStack.pop();
+                        currentDirectoryHandle = previousDir;
+                        await loadDirectory(previousDir, depth - 1);
+                    });
+                    audioList.appendChild(backItem);
+                }
+
+                // 添加文件夹
+                for (const folder of folders) {
+                    const folderItem = document.createElement('li');
+                    folderItem.textContent = folder.name;
+                    folderItem.className = 'folder';
+                    folderItem.addEventListener('click', async () => {
+                        directoryStack.push(currentDirectoryHandle);
+                        currentDirectoryHandle = folder.handle;
+                        await loadDirectory(folder.handle, depth + 1);
+                    });
+                    audioList.appendChild(folderItem);
+                }
+
+                // 添加音频文件
+                for (const audio of audioFiles) {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = audio.name;
+                    listItem.className = 'audio-item';
+                    listItem.dataset.file = audio.name;
+                    listItem.addEventListener('click', () => playAudio(audio.file, lrcFiles.get(audio.name.replace(/\.[^.]+$/, ''))));
+                    audioList.appendChild(listItem);
+                }
+
+                textElement.innerHTML = '点击<button id="filePicker" style="margin: 0 5px;">此按钮</button>以继续选择文件夹。<br><h3 style="text-align: center;">文件列表</h3><hr>';
+
+            } catch (err) {
+                console.error('Error loading directory:', err);
+                textElement.innerHTML = '加载目录时出错，请重试。';
+            }
+
+            const newBtn = document.getElementById('filePicker');
+            newBtn.addEventListener('click', handleClick);
+        }
+
+        document.getElementById('filePicker').addEventListener('click', handleClick);
+
+        // 加载音频文件
+        fileInput.addEventListener('change', function (event) {
+            const files = event.target.files;
+            const audioFiles = [];
+            const lrcFiles = {};
+
+            for (let file of files) {
+                const mimeType = file.type;
+                const ext = file.name.split('.').pop().toLowerCase();
+
+                if (mimeType.startsWith('audio/')) {
+                    audioFiles.push(file);
+                } else if (ext === 'lrc') {
+                    const baseName = file.name.replace('.lrc', '');
+                    lrcFiles[baseName] = file;
+                }
+            }
+
+            audioList.innerHTML = '';
+            audioFiles.forEach(file => {
+                const listItem = document.createElement('li');
+                listItem.textContent = file.name;
+                listItem.dataset.file = file.name;
+                listItem.addEventListener('click', () => playAudio(file, lrcFiles[file.name.replace(/\.[^.]+$/, '')]));
+                audioList.appendChild(listItem);
+            });
+        });
+
+        function playAudio(file, lrcFile) {
+            progressBar.value = 0;
+            currentTimeDisplay.textContent = '0:00';
+
+            lyricsContainer.scrollTop = 0;
+
+            const url = URL.createObjectURL(file);
+            audioPlayer.src = url;
+            audioPlayer.play();
+            togglePlayState(true); // 更新播放状态
+
+            const songName = file.name;
+            currentSong = songName;
+
+            document.title = '正在播放：' + songName + ' - 简易音乐播放器 - Courage Luo 的网站';
+
+            // 重置或恢复当前歌曲的延迟
+            let lyricDelay = songDelayMap[songName] || 0;
+            updateDelayDisplay(lyricDelay);
+
+            if (lrcFile) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    parseLyrics(e.target.result);
+                };
+                reader.readAsText(lrcFile);
+            } else {
+                displayNoLyrics();
+            }
+
+            audioPlayer.addEventListener('timeupdate', function () {
+                updateLyrics(lyricDelay);
+            });
+
+            decreaseDelayBtn.onclick = () => {
+                lyricDelay -= 0.1;
+                songDelayMap[songName] = lyricDelay;
+                updateDelayDisplay(lyricDelay);
+            };
+
+            increaseDelayBtn.onclick = () => {
+                lyricDelay += 0.1;
+                songDelayMap[songName] = lyricDelay;
+                updateDelayDisplay(lyricDelay);
+            };
+        }
+
+        function updateDelayDisplay(delay) {
+            delayDisplay.textContent = delay.toFixed(1) + ' 秒';
+        }
+
+        function parseLyrics(lrcText) {
+            lyricsData = [];
+            const lines = lrcText.split('\n');
+            lines.forEach(line => {
+                // 匹配时间戳并获取时间和歌词
+                const timeMatches = line.match(/\[(\d+):(\d+)\.(\d+)\]/g);
+                const lyricText = line.replace(/\[(\d+):(\d+)\.(\d+)\]/g, '').trim();
+
+                if (timeMatches) {
+                    timeMatches.forEach(match => {
+                        const timeParts = match.match(/\[(\d+):(\d+)\.(\d+)\]/);
+                        const minutes = parseInt(timeParts[1], 10);
+                        const seconds = parseInt(timeParts[2], 10);
+                        const milliseconds = parseInt(timeParts[3], 10);
+                        const time = minutes * 60 + seconds + milliseconds / 1000;
+                        lyricsData.push({ time, text: lyricText });
+                    });
+                }
+            });
+
+            // 按时间排序歌词数据
+            lyricsData.sort((a, b) => a.time - b.time);
+
+            // 便于完整显示歌词
+            const lastTime = lyricsData[lyricsData.length - 1]?.time || 0;
+            for (let i = 0; i < 13; i++) {
+                lyricsData.push({
+                    time: lastTime + 864000 + i,
+                    text: '　',
+                    isPadding: true
+                });
+            }
+
+            displayLyrics();
+        }
+
+        function displayLyrics() {
+            lyricsContainer.innerHTML = '';
+            lyricsData.forEach((lyric, index) => {
+                const p = document.createElement('p');
+                p.textContent = lyric.text;
+
+                if (!lyric.isPadding) {
+                    p.style.cursor = 'pointer';
+                    p.addEventListener('click', () => {
+                        const targetTime = lyric.time - (songDelayMap[currentSong] || 0);
+                        audioPlayer.currentTime = Math.max(0, targetTime);
+                        updateProgress();
+                    });
+                } else {
+                    p.style.userSelect = 'none';
+                }
+
+                lyricsContainer.appendChild(p);
+            });
+
+            currentLyricIndex = 0;
+        }
+
+        function displayNoLyrics() {
+            lyricsContainer.innerHTML = '<p class="no-lyrics">无歌词</p>';
+        }
+
+        function updateLyrics(lyricDelay) {
+            if (!lyricsData.length || isDragging) return;
+
+            const currentTime = audioPlayer.currentTime + lyricDelay;
+            const validLyrics = lyricsData.filter(l => l.time <= audioPlayer.duration + 5);
+            let newIndex = -1;
+
+            // 查找当前应高亮的歌词索引
+            for (let i = 0; i < validLyrics.length; i++) {
+                if (currentTime >= validLyrics[i].time && (!validLyrics[i + 1] || currentTime < validLyrics[i + 1].time)) {
+                    newIndex = i;
+                    break;
+                }
+            }
+
+            if (newIndex === -1) return;
+
+            // 遍历所有歌词元素更新样式
+            for (let j = 0; j < lyricsContainer.children.length; j++) {
+                const p = lyricsContainer.children[j];
+                p.classList.remove('highlight', 'played');
+
+                if (j < newIndex) {
+                    p.classList.add('played');
+                } else if (j === newIndex) {
+                    p.classList.add('highlight');
+                }
+            }
+
+            // 滚动到高亮歌词
+            if (currentLyricIndex !== newIndex) {
+                const currentLyric = lyricsContainer.children[newIndex];
+                if (currentLyric) {
+                    const container = lyricsContainer;
+                    const lyricTop = currentLyric.offsetTop;
+                    const lyricHeight = currentLyric.offsetHeight;
+                    const containerHeight = container.offsetHeight;
+                    container.scrollTop = lyricTop - (containerHeight - lyricHeight) / 2 + 55;
+                }
+                currentLyricIndex = newIndex;
+            }
+        }
+    </script>
+</body>
+
+</html>

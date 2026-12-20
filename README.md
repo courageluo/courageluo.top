@@ -22,18 +22,18 @@ Then open `run.url` or access `http://127.0.0.1:8000/` to run this website. Of c
 
 ## 猜数游戏
 
-一个非常简单的[猜数小游戏](https://courageluo.github.io/page/guessnum.html)。
+一个非常简单的[猜数小游戏](https://courageluo.github.io/pages/guessnum.html)。
 
-A very simple game to [guess a number](https://courageluo.github.io/page/guessnum.html).
+A very simple game to [guess a number](https://courageluo.github.io/pages/guessnum.html).
 
 ## 因式分解
 
-一个可以用于[练习因式分解](https://courageluo.github.io/page/factorize.html)的小程序，目前功能还未完全实现。
+一个可以用于[练习因式分解](https://courageluo.github.io/pages/factorize.html)的小程序，目前功能还未完全实现。
 
-A small program that can be used to [practice factorization](https://courageluo.github.io/page/factorize.html), but the functions are not yet fully implemented.
+A small program that can be used to [practice factorization](https://courageluo.github.io/pages/factorize.html), but the functions are not yet fully implemented.
 
 ## 个人博客
 
-这是我的[个人博客](https://courageluo.github.io/page/blog.html)，用于记录我的一些想法或笔记等内容，现在有几篇简单的文章。
+这是我的[个人博客](https://courageluo.github.io/blog/)，用于记录我的一些想法或笔记等内容，现在有几篇简单的文章。
 
-This is my [personal blog](https://courageluo.github.io/page/blog.html), which is used to record some of my thoughts or notes, etc. There are several simple articles now.
+This is my [personal blog](https://courageluo.github.io/blog/), which is used to record some of my thoughts or notes, etc. There are several simple articles now.

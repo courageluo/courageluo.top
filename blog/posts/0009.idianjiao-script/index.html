@@ -1,0 +1,501 @@
+<!-- idianjiao脚本 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="这个页面给出了几个能够显示出艾点教听力答案的代码，既有油猴脚本，也有更简单的粘贴到控制台方法。">
+    <title>艾点教听力脚本 - Courage Luo 的网站</title>
+    <!-- 并行下载大字体 -->
+    <link rel="preload" href="/assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/JiangChengHei-500W.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- 链接favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <!-- 将外部CSS文件链接到HTML文档 -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/layout.css">
+    <link rel="stylesheet" type="text/css" href="/libs/prismjs/prism.css">
+    <!-- 内部CSS文件 -->
+    <style>
+        a {
+            color: #110c50;
+        }
+
+        .update {
+            font-feature-settings: "tnum";
+        }
+
+        /* 背景图片设置 */
+        .background-layer {
+            background-size: 100%;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            a {
+                color: #50d2d2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="content">
+        <!-- 边栏 -->
+        <aside class="sidebar">
+            <div class="rounded-box3">
+                <h3 style="text-align: center;">索引</h3>
+                <hr>
+                <ul>
+                    <li><a href="#intro">介绍</a></li>
+                    <li><a href="#theory">原理</a></li>
+                    <li><a href="#script">脚本代码</a></li>
+                    <li><a href="#update-log">更新日志</a></li>
+                    <li><a href="#announcement">声明</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content-container">
+            <!-- 标题框 -->
+            <div class="rounded-box1">
+                <h1 style="text-align: center;">艾点教听力脚本</h1>
+            </div>
+
+            <!-- 内容框 -->
+            <div class="rounded-box3">
+                <p id="intro">适用于艾点教的听力自动获取答案。</p>
+            </div>
+            <div class="rounded-box3">
+                <p id="theory">其基本原理为，听力过程中答案完全是前端验证，所以只是隐藏而并未删除，只需要获取对应元素并依次显示出来即可，其核心代码如下：</p>
+                <pre class="line-numbers">
+                    <code class="language-javascript">
+                        const numElements = document.querySelectorAll('.answer').length;
+                        var answers = new Array();
+
+                        for (var i = 0; i &lt; numElements; i++) {
+                            var ans = document.querySelectorAll('.incorrect')[i].innerText.replace('回答错误,正确答案', '');
+                            answers[i] = ans;
+                        }
+                    </code>
+                </pre>
+                <p>只需要运行上面的代码，就可以将答案获取并存储在<code class="language-javascript">answers[]</code>数组中。有了这个基础，就可以写出更便于使用的脚本或代码块了。</p>
+                <p id="script">将答案显示在页面上的脚本代码如下，需要使用篡改猴等插件实现，也可以<a href="./assets/script.js" download>点击这里</a>下载代码并导入。</p>
+                <pre class="line-numbers" style="height: 300px;">
+                    <code class="language-javascript">
+                        // ==UserScript==
+                        // @name         自动显示听力答案
+                        // @namespace    https://courageluo.github.io/
+                        // @supportURL   courageluo@gmail.com
+                        // @version      2025-01-16
+                        // @description  Display the answer of idianjiao automatically
+                        // @author       Courage Luo
+                        // @match        https://www.idianjiao.com/*
+                        // @icon         https://courageluo.github.io/assets/img/favicon.svg
+                        // @grant        none
+                        // ==/UserScript==
+
+                        (function() {
+                            'use strict';
+
+                            window.addEventListener('load', function() {
+                                // 创建提示文本
+                                var skipTip = document.createElement('p');
+                                skipTip.innerText = '\n请点击 "跳过" 按钮以确保脚本正常加载';
+                                skipTip.style.color = '#c4a699';
+
+                                var bsTip = document.getElementsByClassName('bsTip')[0];
+                                bsTip.appendChild(skipTip);
+
+                                // 等待按钮按下后执行
+                                var tgButton = document.querySelector('.tg');
+                                tgButton.addEventListener('click', function() {
+                                    applyDisplay();
+                                });
+
+                                // 主要内容
+                                function applyDisplay() {
+                                    // 获取元素数量
+                                    const numElements = document.querySelectorAll('.answer').length;
+
+                                    // 获取答案并存储
+                                    var answers = new Array();
+                                    for (var i = 0; i &lt; numElements; i ++ ) {
+                                        var ans = document.querySelectorAll('.incorrect')[i].innerText.replace('回答错误,正确答案', '');
+                                        answers[i] = '第' + (i + 1) + '题选择' + ans + '项';
+                                    }
+
+                                    // 获取题目元素
+                                    var questions = document.querySelectorAll('.answer');
+
+                                    // 确保数量匹配
+                                    if (questions.length !== numElements) {
+                                        console.error('数量不匹配！');
+                                        return;
+                                    }
+
+                                    // 遍历 questions 并插入对应的 answer
+                                    for (i = 0; i &lt; questions.length; i++) {
+                                        // 创建元素存放答案
+                                        var answer = document.createElement('p');
+                                        answer.innerText = answers[i];
+
+                                        // 调节一下样式
+                                        answer.style.marginTop = '5px';
+                                        answer.style.fontSize = '14px';
+                                        answer.style.color = '#d85b2f';
+
+                                        // 获取当前元素
+                                        var question = questions[i];
+
+                                        // 在当前元素之后插入答案元素
+                                        question.parentNode.insertBefore(answer, question.nextSibling);
+                                    }
+                                }
+                            });
+                        })();
+                    </code>
+                </pre>
+                <p>如果上述脚本无法正常工作，你可以使用下面的较老版本，同样也可以<a href="./assets/script-old.js" download>点击这里</a>下载。</p>
+                <pre class="line-numbers" style="height: 300px;">
+                    <code class="language-javascript">
+                        // ==UserScript==
+                        // @name         自动显示听力答案
+                        // @namespace    https://courageluo.github.io/
+                        // @supportURL   courageluo@gmail.com
+                        // @version      2024-07-30
+                        // @description  Display the answer of idianjiao automatically
+                        // @author       Courage Luo
+                        // @match        https://www.idianjiao.com/*
+                        // @icon         https://courageluo.github.io/assets/img/favicon.png
+                        // @grant        none
+                        // ==/UserScript==
+
+                        (function() {
+                            'use strict';
+
+                            window.addEventListener('load', function() {
+                                // 给你2.5秒按"跳过"按钮，原因见下
+                                setTimeout(() => {
+                                    // 大多数现代浏览器为了防止自动播放广告和其他不必要的声音，限制了自动播放音频的行为。
+                                    // 浏览器要求用户必须有与页面的交互（如点击、键盘输入等），然后才能播放音频。
+                                    // 所以自动按按钮不会播放音频，也就按不了提交按钮，所以懒得折腾了
+                                    // var btn = document.querySelector('.tg');
+                                    // btn.click();
+
+                                    // 获取答案并存储在数组中
+                                    var answers = new Array();
+                                    for (var i = 0; i &lt; 20; i ++ ) {
+                                        var ans = document.querySelectorAll('.incorrect')[i].innerText.replace('回答错误,正确答案', '');
+                                        answers[i] = '第' + (i + 1) + '题选择' + ans + '项';
+                                    }
+
+                                    // 获取元素
+                                    var questions = document.querySelectorAll('.answer');
+
+                                    // 确保数量匹配
+                                    if (questions.length !== answers.length) {
+                                        console.error('数量不匹配！');
+                                        return;
+                                    }
+
+                                    // 遍历questions并插入对应的answer
+                                    for (i = 0; i &lt; questions.length; i++) {
+                                        // 创建元素存放答案
+                                        var answer = document.createElement('p');
+                                        answer.textContent = answers[i];
+
+                                        // 调节一下样式
+                                        answer.style.fontSize = '14px';
+                                        answer.style.color = '#FF3333';
+
+                                        // 获取当前元素
+                                        var question = questions[i];
+
+                                        // 在当前元素之后插入答案元素
+                                        question.parentNode.insertBefore(answer, question.nextSibling);
+                                    }
+                                }, 2500);
+                            });
+                        })();
+                    </code>
+                </pre>
+                <p>如果你不希望使用脚本，你可以复制以下内容并粘贴到控制台中运行，以将相应的内容打印到控制台，也可以<a href="./assets/print-to-console.js" download>点击这里</a>下载对应代码。</p>
+                <pre class="line-numbers" style="height: 300px;">
+                    <code class="language-javascript">
+                        function formatDateTime() {
+                            const now = new Date();
+                        
+                            // 获取年、月、日
+                            const year = now.getFullYear();
+                            const month = String(now.getMonth() + 1).padStart(2, '0');
+                            const day = String(now.getDate()).padStart(2, '0');
+                        
+                            // 获取时、分、秒
+                            const hours = String(now.getHours()).padStart(2, '0');
+                            const minutes = String(now.getMinutes()).padStart(2, '0');
+                            const seconds = String(now.getSeconds()).padStart(2, '0');
+                        
+                            const formattedDate = `${year}.${month}.${day} ${hours}:${minutes}:${seconds}`;
+                        
+                            return formattedDate;
+                        }
+                        
+                        function printToConsole() {
+                            // 打印标题
+                            const title = document.querySelector('h1').innerHTML;
+                            console.log('%c%s', 'color: rgb(28, 218, 231); font-weight: bold; font-size: 20px;', title);
+                        
+                            console.log('%cSummary time: %c' + formatDateTime(), 'color:rgb(69, 163, 167); font-size: 12px;', 'font-size: 12px; color: rgb(254, 141, 89);');
+                        
+                            // 打印内容
+                            const numElements = document.querySelectorAll('.answer').length;
+                        
+                            var answers = new Array();
+                            for (var i = 0; i &lt; numElements; i++) {
+                                var ans = document.querySelectorAll('.incorrect')[i].innerText.replace('回答错误,正确答案', '');
+                                answers[i] = ans;
+                            }
+                        
+                            const partSize = 5;
+                        
+                            for (var i = 0; i &lt; answers.length; i += partSize) {
+                                const start = i;
+                                const end = i + partSize - 1;
+                                const part = answers.slice(start, start + partSize);
+                                const partStr = part.join('');
+                        
+                                console.log('%c%s-%s: %c%s', 'color:rgb(117, 195, 216); font-size: 16px; font-weight: bold;', start + 1, end + 1, 'color: rgb(254, 141, 89); font-size: 16px;', partStr);
+                            }
+                        }
+                        
+                        printToConsole();                        
+                    </code>
+                </pre>
+                <p>以下是一个批量获取答案的脚本，需要通过 EditThisCookie 导出你的登录后 cookies 并存放于<code class="language-">cookies.json</code>中，并将代码<code class="language-">batch-process.js</code>置于同一目录下，于终端中通过<code class="language-powershell">npm i puppeteer</code>安装 puppeteer，然后以<code class="language-powershell">node batch-process.js</code>运行，<a href="./assets/batch-process.js" download>点击此处</a>下载所需代码。</p>
+                <pre class="line-numbers" style="height: 300px;">
+                    <code class="language-javascript">
+                        const puppeteer = require('puppeteer');
+                        const fs = require('fs');
+
+                        // 自定义获取的网页地址
+                        const TARGET_URLS = [
+                            'https://www.idianjiao.com/djtest/ExamPractice?id=38960&ms=2',
+                            'https://www.idianjiao.com/djtest/ExamPractice?id=38961&ms=2',
+                            'https://www.idianjiao.com/djtest/ExamPractice?id=38962&ms=2'
+                        ];
+
+                        (async () => {
+                            const browser = await puppeteer.launch({
+                                headless: false,
+                                args: ['--no-sandbox']
+                            });
+
+                            const page = await browser.newPage();
+                            let isLoggedIn = false;
+
+                            // 添加自定义消息过滤标识
+                            let customLogIdentifier = '[CUSTOM_LOG]';
+
+                            if (fs.existsSync('./cookies.json')) {
+                                const cookies = JSON.parse(fs.readFileSync('./cookies.json'));
+                                await page.setCookie(...cookies);
+                                console.log('Cookies 已加载');
+                                isLoggedIn = true;
+                            }
+
+                            // 监听控制台消息并过滤
+                            page.on('console', msg => {
+                                const text = msg.text();
+                                // 只处理带有自定义标识的消息
+                                if (text.startsWith(customLogIdentifier)) {
+                                    // 提取实际内容并清理格式
+                                    const cleanText = text
+                                        .replace(customLogIdentifier, '')
+                                        .replace(/%c|color:.*?;|font-.*?;/g, '')
+                                        .trim();
+                                    console.log(cleanText);
+                                }
+                            });
+
+                            for (const url of TARGET_URLS) {
+                                console.log(`\n开始处理: ${url}`);
+
+                                try {
+                                    await page.goto(url, {
+                                        waitUntil: 'networkidle2',
+                                        timeout: 60000
+                                    });
+
+                                    if (!isLoggedIn && page.url().includes('/login')) {
+                                        console.log('检测到需要登录...');
+                                        await login(page);
+                                        isLoggedIn = true;
+                                    }
+
+                                    await processPage(page, customLogIdentifier);
+                                    console.log(`处理完成: ${url}`);
+
+                                } catch (error) {
+                                    console.error(`处理失败 (${url}):`, error.message);
+                                }
+                            }
+
+                            await browser.close();
+                        })();
+
+                        // 提供模板，如果 cookies 正确加载那么无需这些代码
+                        async function login(page) {
+                            await page.goto('https://www.idianjiao.com/djtest/login');
+                            await page.waitForSelector('#username', { timeout: 5000 });
+
+                            // 建议通过环境变量获取凭证
+                            await page.type('#username', 'your_username');
+                            await page.type('#password', 'your_password');
+
+                            await Promise.all([
+                                page.waitForNavigation(),
+                                page.click('#login-button')
+                            ]);
+
+                            const cookies = await page.cookies();
+                            fs.writeFileSync('./cookies.json', JSON.stringify(cookies));
+                            console.log('登录成功并保存 Cookies');
+                        }
+
+                        async function processPage(page, logIdentifier) {
+                            try {
+                                await page.waitForSelector('.answer', { timeout: 10000 });
+
+                                await page.evaluate((identifier) => {
+                                    function formatDateTime() {
+                                        const now = new Date();
+                                        const pad = n => n.toString().padStart(2, '0');
+                                        return `${now.getFullYear()}.${pad(now.getMonth()+1)}.${pad(now.getDate())} ` +
+                                            `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+                                    }
+
+                                    function printToConsole() {
+                                        // 添加标识前缀并去除样式参数
+                                        try {
+                                            const title = document.querySelector('h1').innerText;
+                                            console.log(`${identifier}${title}`);
+
+                                            console.log(`${identifier}Summary time: ${formatDateTime()}`);
+
+                                            const answers = Array.from(document.querySelectorAll('.incorrect'))
+                                                .map(el => el.innerText.replace('回答错误,正确答案', ''));
+
+                                            const partSize = 5;
+                                            for (let i = 0; i &lt; answers.length; i += partSize) {
+                                                const part = answers.slice(i, i + partSize);
+                                                const range = `${i+1}-${Math.min(i+partSize, answers.length)}`;
+                                                console.log(`${identifier}${range}: ${part.join('')}`);
+                                            }
+                                        } catch (error) {
+                                            console.log(`${identifier}ERROR: ${error.message}`);
+                                        }
+                                    }
+
+                                    printToConsole();
+                                }, logIdentifier);
+
+                            } catch (error) {
+                                console.error('页面处理失败:', error.message);
+                            }
+                        }
+                    </code>
+                </pre>
+                <p>更进一步地，可以通过<code class="language-javascript">click()</code>来实现自动点击，一个示例如下，粘贴至控制台即可运行，也同样可以<a href="./assets/auto-click.js">点击这里</a>下载。</p>
+                <pre class="line-numbers" style="height: 300px;">
+                    <code class="language-javascript">
+                        const numElements = document.querySelectorAll('.answer').length;
+
+                        function getAnswers() {
+                            var answers = new Array();
+                        
+                            for (var i = 0; i &lt; numElements; i++) {
+                                var ans = document.querySelectorAll('.incorrect')[i].innerText.replace('回答错误,正确答案', '');
+                                answers[i] = letterToNumber(ans);
+                            }
+                        
+                            return answers;
+                        }
+                        
+                        function letterToNumber(letter) {
+                            const map = { A: 1, B: 2, C: 3 };
+                            return map[letter] || 'undef';
+                        }
+                        
+                        function handleClick() {
+                            const answers = getAnswers();
+                            const selection = document.querySelectorAll('dl');
+                        
+                            for (var i = 0; i &lt; numElements; i++) {
+                                selection[i].children[answers[i]].children[0].children[0].click();
+                            }
+                        
+                            return answers;
+                        }
+                        
+                        function autoClick() {
+                            const answers = handleClick();
+                        
+                            if (arguments.length === 0) {
+                                return;
+                            } else if (arguments.length === 1) {
+                                const count = arguments[0];
+                                const selection = document.querySelectorAll('dl');
+                        
+                                if (count &lt; 0 || count &gt; 20 || typeof count !== 'number') {
+                                    throw new Error('输入参数无效');
+                                }
+                        
+                                let numbers = Array.from({ length: 20 }, (_, i) => i);
+                                for (let i = numbers.length - 1; i &gt; 0; i--) {
+                                    const j = Math.floor(Math.random() * (i + 1));
+                                    [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+                                }
+                        
+                                const wrongMap = { 1: 2, 2: 3, 3: 1 };
+                                for (let i = 0; i &lt; count; i++) {
+                                    selection[numbers[i]].children[wrongMap[answers[i]]].children[0].children[0].click();
+                                }
+                            } else {
+                                throw new Error('输入参数过多');
+                            }
+                        }
+                        
+                        // 用法：autoClick() 自动点击正确答案
+                        // autoClick(n) 在点击正确答案之后重新点击n个错误答案
+                        autoClick(1);                        
+                    </code>
+                </pre>
+            </div>
+            <div class="rounded-box3">
+                <h3 id="update-log" style="text-align: center;">更新日志</h3>
+                <hr>
+                <p class="update">2025.05.02&emsp;加入自动化的代码示例。</p>
+                <p class="update">2025.02.12&emsp;加入几个代码块示例。</p>
+                <p class="update">2025.01.16&emsp;去除点击按钮时间限制，样式优化。</p>
+                <p class="update">2024.07.30&emsp;创建脚本。</p>
+            </div>
+            <div class="rounded-box3">
+                <h3 id="announcement" style="text-align: center;">声明</h3>
+                <hr>
+                <p>本插件仅供学习交流使用，本人不为用户因使用这些资源对自己和他人造成的任何形式的损失或伤害负责，且本人保留对此插件修改和删除的权利。</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- 页脚 -->
+    <div id="footer"></div>
+
+    <!-- 内部JS文件 -->
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/title.js"></script>
+    <script src="/libs/prismjs/prism.js"></script>
+</body>
+
+</html>

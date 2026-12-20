@@ -1,11 +1,18 @@
-<!-- 404 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="您访问的页面不存在，可能是网址有误，或页面已被删除、移动。">
     <title>您要访问的页面不存在 - Courage Luo 的网站</title>
+    <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1d446b" media="(prefers-color-scheme: dark)">
+    <meta property="og:title" content="您要访问的页面不存在 - Courage Luo 的网站">
+    <meta property="og:description" content="您访问的页面不存在，可能是网址有误，或页面已被删除、移动。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Courage Luo 的网站">
+    <meta name="twitter:card" content="summary">
     <!-- 并行下载大字体 -->
     <link rel="preload" href="/assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/JiangChengHei-500W.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,8 +40,9 @@
         })();
     </script>
     <!-- 将外部CSS文件链接到HTML文档 -->
-    <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <!-- 内部CSS文件 -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
     <style>
         /* 背景图片设置 */
         .background-layer {
@@ -67,7 +75,6 @@
             text-align: center;
         }
     </style>
-    <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
 </head>
 
 <body>
@@ -84,8 +91,6 @@
         </div>
     </div>
 
-    <!-- 页脚 -->
-    <div id="footer"></div>
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

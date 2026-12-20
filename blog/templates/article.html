@@ -1,59 +1,73 @@
-<!-- 模板 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>标题 - Courage Luo 的网站</title>
+    <meta name="description" content="文章摘要">
+    <title>文章标题 - Courage Luo 的网站</title>
+    <link rel="canonical" href="https://couragelu.top/blog/posts/0000.example/">
+    <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1d446b" media="(prefers-color-scheme: dark)">
+    <meta property="og:title" content="文章标题 - Courage Luo 的网站">
+    <meta property="og:description" content="文章摘要">
+    <meta property="og:url" content="https://couragelu.top/blog/posts/0000.example/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Courage Luo 的网站">
+    <meta name="twitter:card" content="summary">
     <!-- 并行下载大字体 -->
     <link rel="preload" href="/assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/JiangChengHei-500W.woff2" as="font" type="font/woff2" crossorigin>
     <!-- 链接favicon -->
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-    <!-- 将外部CSS文件链接到HTML文档 -->
+    <!-- 外部样式 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/layout.css">
-    <!-- 内部CSS文件 -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/article.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
+    <!-- 页面独有样式 -->
     <style>
-        /* 背景图片设置 */
-        .background-layer {
-            background-size: 100%;
+        a {
+            color: #110c50;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            a {
+                color: #50d2d2;
+            }
         }
     </style>
-    <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
 </head>
 
 <body>
     <div class="content">
-        <!-- 边栏 -->
+        <!-- 边栏（可选） -->
         <aside class="sidebar">
             <div class="rounded-box3">
                 <h3 style="text-align: center;">索引</h3>
                 <hr>
+                <ul>
+                    <li><a href="#section-1">小节标题</a></li>
+                </ul>
             </div>
         </aside>
 
         <!-- 内容 -->
         <main class="content-container">
-            <!-- 标题框 -->
             <div class="rounded-box1">
-                <h1 style="text-align: center;">标题</h1>
+                <h1 style="text-align: center;">文章标题</h1>
             </div>
-
-            <!-- 内容框 -->
             <div class="rounded-box3">
+                <h3 id="section-1">小节标题</h3>
+                <hr>
                 <p>内容</p>
             </div>
         </main>
     </div>
 
-    <!-- 页脚 -->
-    <div id="footer"></div>
-
-    <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/article.js" defer></script>
 </body>
 
 </html>

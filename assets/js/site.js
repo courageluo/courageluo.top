@@ -1,10 +1,15 @@
-// 获取页脚内容
+// 获取页脚内容（页面无需重复写页脚占位元素）
+let footerRoot = document.getElementById('footer');
+if (!footerRoot) {
+    footerRoot = document.createElement('div');
+    footerRoot.id = 'footer';
+    document.body.appendChild(footerRoot);
+}
+
 fetch("/partials/footer.html")
     .then(response => response.text())
     .then(data => {
-        const footer = document.getElementById('footer');
-        if (!footer) return;
-        footer.innerHTML = data;
+        footerRoot.innerHTML = data;
         updateBgLayerHeight();
         bgZoom();
     });

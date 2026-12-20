@@ -1,11 +1,20 @@
-<!-- ESC/P 驱动 LQ-630K -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>用 ESC/P 指令集驱动 LQ-630K - Courage Luo 的网站</title>
+    <meta name="description" content="介绍 ESC/P 指令集，并提供用 Python 驱动 Epson LQ-630K 针式打印机的示例。">
+    <title>用 ESC/P 指令集驱动 Epson LQ-630K 针式打印机 - Courage Luo 的网站</title>
+    <link rel="canonical" href="https://courageluo.top/blog/posts/0023.esc-p-lq-630k/">
+    <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1d446b" media="(prefers-color-scheme: dark)">
+    <meta property="og:title" content="用 ESC/P 指令集驱动 Epson LQ-630K 针式打印机 - Courage Luo 的网站">
+    <meta property="og:description" content="介绍 ESC/P 指令集，并提供用 Python 驱动 Epson LQ-630K 针式打印机的示例。">
+    <meta property="og:url" content="https://courageluo.top/blog/posts/0023.esc-p-lq-630k/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Courage Luo 的网站">
+    <meta name="twitter:card" content="summary">
     <!-- 并行下载大字体 -->
     <link rel="preload" href="/assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/JiangChengHei-500W.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,16 +22,13 @@
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <!-- 将外部CSS文件链接到HTML文档 -->
+    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/layout.css">
     <link rel="stylesheet" type="text/css" href="/libs/prismjs/prism.css">
     <link rel="stylesheet" type="text/css" href="/libs/katex/katex.min.css">
-    <!-- 内部CSS文件 -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
     <style>
-        /* 背景图片设置 */
-        .background-layer {
-            background-size: 100%;
-        }
 
         a {
             color: #110c50;
@@ -46,7 +52,6 @@
             }
         }
     </style>
-    <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
 </head>
 
 <body>
@@ -274,8 +279,6 @@
         </main>
     </div>
 
-    <!-- 页脚 -->
-    <div id="footer"></div>
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

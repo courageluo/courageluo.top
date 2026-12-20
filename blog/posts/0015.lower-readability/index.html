@@ -1,4 +1,3 @@
-<!-- 降低程序可读性 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 
@@ -6,7 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="这篇文章介绍了如何降低 C++ 程序的可读性，包含了使用更加不合理的编码习惯、以及滥用语言特性等方法。">
-    <title>如何降低程序可读性 - Courage Luo 的网站</title>
+    <title>降低程序可读性的方法 - Courage Luo 的网站</title>
+    <link rel="canonical" href="https://courageluo.top/blog/posts/0015.lower-readability/">
+    <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1d446b" media="(prefers-color-scheme: dark)">
+    <meta property="og:title" content="降低程序可读性的方法 - Courage Luo 的网站">
+    <meta property="og:description" content="这篇文章介绍了如何降低 C++ 程序的可读性，包含了使用更加不合理的编码习惯、以及滥用语言特性等方法。">
+    <meta property="og:url" content="https://courageluo.top/blog/posts/0015.lower-readability/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Courage Luo 的网站">
+    <meta name="twitter:card" content="summary">
     <!-- 并行下载大字体 -->
     <link rel="preload" href="/assets/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/JiangChengHei-500W.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,15 +22,13 @@
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <!-- 将外部CSS文件链接到HTML文档 -->
+    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/layout.css">
     <link rel="stylesheet" type="text/css" href="/libs/prismjs/prism.css">
-    <!-- 内部CSS文件 -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/article.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
     <style>
-        /* 背景图片设置 */
-        .background-layer {
-            background-size: 100%;
-        }
 
         a {
             color: #110c50;
@@ -34,8 +40,6 @@
             }
         }
     </style>
-    <link rel="stylesheet" type="text/css" href="/assets/css/article.css">
-    <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
 </head>
 
 <body>
@@ -525,8 +529,6 @@
         </main>
     </div>
 
-    <!-- 页脚 -->
-    <div id="footer"></div>
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

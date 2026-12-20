@@ -54,7 +54,7 @@ body {
     z-index: -1; /* 置于内容下方 */
     background-repeat: repeat;
     background-attachment: scroll;
-    background-size: cover;
+    background-size: 100%;
     background-position: center center;
 }
 

@@ -10,8 +10,6 @@ fetch("/partials/footer.html")
     .then(response => response.text())
     .then(data => {
         footerRoot.innerHTML = data;
-        updateBgLayerHeight();
-        bgZoom();
     });
 
 // 优化锚点跳转
@@ -192,54 +190,14 @@ function applySettings() {
         }
         document.body.style.backgroundColor = 'transparent';
     }
-
-    updateBgLayerHeight();
 }
-
-function updateBgLayerHeight() {
-    const bgLayer = document.querySelector('.background-layer');
-    if (!bgLayer) return;
-
-    const contentHeight = Math.max(
-        document.body.scrollHeight,
-        document.body.offsetHeight,
-        document.documentElement.clientHeight,
-        document.documentElement.scrollHeight,
-        document.documentElement.offsetHeight
-    );
-
-    bgLayer.style.height = `${Math.max(contentHeight, window.innerHeight)}px`;
-}
-
-window.addEventListener('resize', applySettings);
-
-function bgZoom() {
-    const bgLayer = document.querySelector('.background-layer');
-    if (!bgLayer) { return; }
-    const content = document.querySelector('.content');
-    const footer = document.querySelector('#footer');
-    if (!content || !footer) { return; }
-    const zoomLevel = localStorage.getItem('zoomLevel') / 100 || 1;
-    let pageHeight = content.scrollHeight + footer.scrollHeight;
-    let bgHeight = zoomLevel * pageHeight;
-    bgLayer.style.height = `${bgHeight}px`;
-}
-
-document.addEventListener('DOMContentLoaded', bgZoom);
 
 function applyZoom(zoomLevel) {
     const footer = document.querySelector('#footer');
     const content = document.querySelector('.content');
     if (footer) footer.style.zoom = `${zoomLevel}%`;
     if (content) content.style.zoom = `${zoomLevel}%`;
-    bgZoom();
 }
-
-window.addEventListener('load', function() {
-    if (document.querySelector('.sidebar')) {
-        document.querySelector('.sidebar').style.height = '1000px';
-    }
-});
 
 // 基于路径获取默认背景
 function getDefaultBgLight() {

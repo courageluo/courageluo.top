@@ -25,7 +25,7 @@ body {
     }
 }
 
-html, body {
+html {
     height: 100%;
 }
 
@@ -34,7 +34,7 @@ body {
     margin: 0;
     display: flex;
     min-height: 100vh;
-    position: absolute;
+    position: relative;
     flex-direction: column;
     color: var(--text-color-light);
     background-color: var(--bg-color-light);

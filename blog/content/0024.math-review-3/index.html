@@ -155,6 +155,7 @@
                     <li><a href="#deri-diff-application">微分中值定理与导数应用</a></li>
                     <li><a href="#indefinite-integral">不定积分</a></li>
                     <li><a href="#definite-integral">定积分</a></li>
+                    <li><a href="#definite-integral-application">定积分的应用</a></li>
                 </ul>
             </div>
 
@@ -657,6 +658,63 @@
                         <ol class="margin-ul">
                             <li>$n$ 为偶数，$I_n = \dfrac{(n - 1)!!}{n!!} \cdot \dfrac{\pi}2$</li>
                             <li>$n$ 为奇数，$I_n = \dfrac{(n - 1)!!}{n!!}$</li>
+                        </ol>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="rounded-box3">
+                <div class="container">
+                    <h3 id="definite-integral-application" class="section-title">定积分的应用</h3>
+                    <a href="#index" id="text-right">返回索引</a>
+                </div>
+                <hr>
+                <ol>
+                    <li>
+                        元素法
+                        <ol class="margin-ul">
+                            <li>根据问题选择积分变量（如 $x$），确定积分区间 $[a, b]$</li>
+                            <li>任取一个小区间 $[x, x + \mathrm d x]$，求出对应部分量 $\Delta Q \approx f(x) \d x$ 的近似值，记作积分元素 $\mathrm d Q = f(x) \d x$</li>
+                            <li>以 $Q$ 的元素为被积表达式，在 $[a, b]$ 上取定积分，即 $Q = \dint_a^b \d Q = \int_a^b f(x) \d x$</li>
+                        </ol>
+                    </li>
+                    <li>
+                        平面图形的面积
+                        <ol class="margin-ul">
+                            <li>直角坐标：$A = \dint_a^b f(x) \d x$</li>
+                            <li>参数方程：$A = \dint_{t_1}^{t_2} y(t) \d{x(t)}$</li>
+                            <li>极坐标：$A = \dfrac 12 \dint_\alpha^\beta \rho^2(\theta) \d{\theta}$</li>
+                        </ol>
+                    </li>
+                    <li>
+                        平面曲线的弧长
+                        <ol class="margin-ul">
+                            <li>直角坐标：$s = \dint_a^b \sqrt{1 + f'^2(x)} \d x$</li>
+                            <li>参数方程：$s = \dint_{t_1}^{t_2} \sqrt{x'^2(t) + y'^2(t)} \d t$</li>
+                            <li>极坐标：$s = \dint_\alpha^\beta \sqrt{\rho^2(\theta) + \rho'^2(\theta)} \d{\theta}$</li>
+                        </ol>
+                    </li>
+                    <li>
+                        旋转体的体积
+                        <ol class="margin-ul">
+                            <li>$y = f(x),\ a \le x \le b$ 绕 $x$ 轴旋转一周，体积 $V = \pi \dint_a^b f^2(x) \d x$，绕 $y$ 轴旋转一周，体积 $V = 2\pi \dint_a^b xf(x) \d x$</li>
+                            <li>$x = \varphi(y),\ c \le y \le d$ 绕 $y$ 轴旋转一周，体积 $V = \pi \dint_c^d \varphi^2(y) \d y$，$x$ 轴同理</li>
+                            <li>参数方程作 $x = x(t),\ y = y(t)$ 代换后同理</li>
+                        </ol>
+                        平移旋转轴情况
+                        <ol class="margin-ul">
+                            <li>$y = f(x),\ a \le x \le b$ 绕 $y = y_0$ 旋转一周，体积 $V = \pi \dint_a^b (f(x) - y_0)^2 \d x$，绕 $x = x_0$ 旋转一周，体积 $V = 2\pi \dint_a^b |x - x_0| f(x) \d x$</li>
+                            <li>$x = \varphi(y),\ c \le y \le d$ 绕 $x = x_0$ 旋转一周，体积 $V = \pi \dint_c^d (\varphi(y) - x_0)^2 \d y$，$y = y_0$ 同理</li>
+                            <li>参数方程作 $x = x(t),\ y = y(t)$ 代换后同理</li>
+                        </ol>
+                    </li>
+                    <li>
+                        物理应用
+                        <ol class="margin-ul">
+                            <li>变力 $F(x)$ 沿直线做功 $W = \dint_a^b F(x) \d x$</li>
+                            <li>电场在 $r = a$ 处电势 $\varphi = \dint_a^{+\infty} \dfrac{kq}{r^2} \d r = \dfrac{kq}a$</li>
+                            <li>侧压力元素 $\mathrm d P = \rho g h(x) A(x) \d x$</li>
+                            <li>引力元素 $\mathrm d F = k \dfrac{m_1 m_2 \d x}{r^2}$</li>
                         </ol>
                     </li>
                 </ol>

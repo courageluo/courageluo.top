@@ -17,7 +17,7 @@ code[class*="language-"],
 pre[class*="language-"] {
 	color: #ccc;
 	background: none;
-	font-family: "code";
+	font-family: var(--font-code);
 	font-size: 15px;
 	text-align: left;
 	white-space: pre;

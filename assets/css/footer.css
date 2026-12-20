@@ -1,0 +1,46 @@
+/* 页脚样式 */
+.footer {
+    background-color: #42aaba;
+    padding: 1px;
+    text-align: center;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.copyright {
+    color: #29313b;
+}
+
+#verticalLine {
+    display: inline-block;
+    width: 2px;
+    height: 19px;
+    background-color: #24292f;
+}
+
+.footerHref {
+    font-family: var(--font-code);
+    margin-top: -5px;
+    margin-bottom: 5px;
+}
+
+#bilibiliIcon {
+    height: 20px;
+    width: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .footer {
+        background-color: #1C538E;
+    }
+    .copyright {
+        color: rgb(154, 200, 200);
+    }
+    #iconCarrier {
+        fill: #1C538E;
+    }
+}
+
+a {
+    text-decoration: none;
+}

@@ -6,6 +6,9 @@
     --text-color-light: black;
     --bg-color-dark: #1d446b;
     --text-color-dark: #efefef;
+    /* 默认字体设置（可在设置页覆盖） */
+    --font-text: Inter, JiangChengHei, sans-serif;
+    --font-code: CascadiaMono, JiangChengHei, monospace;
 }
 
 html {
@@ -35,6 +38,7 @@ body {
     flex-direction: column;
     color: var(--text-color-light);
     background-color: var(--bg-color-light);
+    font-family: var(--font-text);
     /* background-repeat: repeat;
     background-attachment: scroll;
     background-size: cover;
@@ -76,34 +80,6 @@ h1 {
 }
 
 @font-face {
-    font-family: text;
-    src: url('/assets/fonts/JiangChengHei-500W.woff2') format('woff2');
-    font-display: swap;
-    unicode-range: U+2010-2B1A, U+2E3A-9FD0, U+F900-FB04, U+FE10-FFEE, U+1F110-1F251;
-}
-
-@font-face {
-    font-family: text;
-    src: url('/assets/fonts/Inter-Regular.woff2') format('woff2');
-    font-display: swap;
-    unicode-range: U+0020-007F, U+00A0-00FF, U+0100-017F, U+0180-024F, U+2000-206F, U+2070-209F;
-}
-
-@font-face {
-    font-family: code;
-    src: url('/assets/fonts/JiangChengHei-500W.woff2') format('woff2');
-    font-display: swap;
-    unicode-range: U+2010-2B1A, U+2E3A-9FD0, U+F900-FB04, U+FE10-FFEE, U+1F110-1F251;
-}
-
-@font-face {
-    font-family: code;
-    src: url('/assets/fonts/CascadiaMono-Regular.woff2') format('woff2');
-    font-display: swap;
-    unicode-range: U+0020-007F, U+00A0-00FF, U+0100-017F, U+0180-024F, U+2000-206F, U+2070-209F;
-}
-
-@font-face {
     font-family: copyright;
     src: url('/assets/fonts/JetBrainsMono-Medium.woff2') format('woff2');
     font-display: swap;
@@ -123,7 +99,7 @@ h1 {
 }
 
 code {
-    font-family: "code";
+    font-family: var(--font-code);
     font-size: 15px;
 }
 
@@ -159,8 +135,11 @@ html {
 }
 
 /* 输入框和按钮字体和文字大小 */
+input, button, select {
+    font-family: var(--font-text);
+}
+
 input, button {
-    /* font-family: text; */
     font-size: 16px;
 }
 
@@ -272,7 +251,7 @@ input {
     top: 20px;
     right: 20px;
     max-width: 60%;
-    font-family: code;
+    font-family: var(--font-code);
     background-color: #d2d5e6;
     border: #5ec1b9 1.5px solid;
     color: #000000;

@@ -93,6 +93,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
 </head>
 
 <!-- Google tag (gtag.js) -->
@@ -187,56 +188,6 @@
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/2048.js"></script>
-    <script>
-        // 为按钮设置ID
-        var button1 = document.getElementById("button1");
-        var button2 = document.getElementById("button2");
-        var button3 = document.getElementById("button3");
-        var button4 = document.getElementById("button4");
-    
-        // 设置猜数游戏的按钮
-        button1.addEventListener("click", function() {
-            window.location.href = "/pages/guessnum.html"
-        });
-    
-        // 设置因式分解的按钮
-        button2.addEventListener("click", function() {
-            window.location.href = "/pages/factorize.html"
-        });
-    
-        // 设置个人博客的按钮
-        button3.addEventListener("click", function() {
-            window.location.href = "/blog/"
-        });
-        
-        // 设置Rickroll的按钮
-        button4.addEventListener("click", function() {
-            window.location.href = "https://vdse.bdstatic.com//192d9a98d782d9c74c96f09db9378d93.mp4"
-        });
-        
-        // 获取当前时间
-        var now = new Date();
-        var hours = now.getHours();
-
-        // 根据时间设置问候语
-        var greetingElement = document.getElementById('greeting');
-        var welcomeText = "";
-
-        if (hours >= 7 && hours < 11) {
-            welcomeText = "早上好";
-        } else if (hours >= 11 && hours < 12) {
-            welcomeText = "中午好";
-        } else if (hours >= 12 && hours < 18) {
-            welcomeText = "下午好";
-        } else {
-            welcomeText = "晚上好";
-        }
-
-        // welcomeText = "新春快乐";
-
-        // 设置问候语和标题
-        greetingElement.innerText = welcomeText + "! 欢迎来到我的网站";
-        document.title = "Courage Luo 的网站 - " + welcomeText;
-    </script>
+    <script src="/assets/js/home.js" defer></script>
 </body>
 </html>

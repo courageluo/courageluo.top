@@ -3,15 +3,6 @@
     if (window.bannerTitleDone) return;
     window.bannerTitleDone = true;
 
-    var cssPath = '/assets/css/title.css';
-    if (!document.querySelector('link[href*="' + cssPath + '"]')) {
-        var link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.type = 'text/css';
-        link.href = cssPath;
-        document.head.appendChild(link);
-    }
-
     var banner = document.createElement('div');
     banner.className = 'title';
 

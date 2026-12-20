@@ -5,6 +5,9 @@ Usage (only needed when fonts or site text change significantly):
     python tools/subset_fonts.py
 
 The generated CSS and woff2 files are committed, so the website itself has no build step.
+The full source fonts were removed from the current tree to keep the site small; restore
+JiangChengHei-500W.woff2, JiangChengHei-500W-21.woff2 and SmileySans-Oblique.woff2 into
+assets/fonts/ from git history before regenerating.
 """
 
 import collections
@@ -33,26 +36,23 @@ REST_CHUNK_SIZE = 2000
 
 def count_text(text, freq):
     for ch in text:
-        if not ch.isspace():
-            freq[ord(ch)] += 1
+        if ch in "\r\n\t":
+            continue
+        freq[ord(ch)] += 1
 
 
 def collect_frequency():
     freq = collections.Counter()
-    # HTML: visible text plus inline script strings (some UI text is rendered by JS).
+    # HTML (including inline scripts/styles and spaces; any character can end up rendered).
     for p in sorted(ROOT.rglob("*.html")):
         rel = p.relative_to(ROOT).as_posix()
         if rel.startswith((".git/", "libs/", "tools/")) or rel == "google1e4746fbdd6e5256.html":
             continue
-        t = p.read_text(encoding="utf-8", errors="ignore")
-        t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
-        t = re.sub(r"<style\b[^>]*>.*?</style>", "", t, flags=re.S | re.I)
-        t = re.sub(r"<[^>]+>", "", t)
-        count_text(html.unescape(t), freq)
+        count_text(html.unescape(p.read_text(encoding="utf-8", errors="ignore")), freq)
     # Our own scripts (UI strings and greeting text).
     for p in sorted((ROOT / "assets" / "js").glob("*.js")):
         count_text(p.read_text(encoding="utf-8", errors="ignore"), freq)
-    # Data rendered dynamically by the blog / Phigros page.
+    # Data rendered dynamically by the blog / Phigros / ISRC pages.
     json_files = [
         ROOT / "blog" / "articles.json",
         ROOT / "blog" / "sentences.json",
@@ -73,6 +73,9 @@ def collect_frequency():
     for p in json_files:
         if p.exists():
             walk(json.loads(p.read_text(encoding="utf-8")))
+    data_dat = ROOT / "blog" / "posts" / "0019.isrc-reference" / "assets" / "data.dat"
+    if data_dat.exists():
+        count_text(data_dat.read_text(encoding="utf-8", errors="ignore"), freq)
     return freq
 
 

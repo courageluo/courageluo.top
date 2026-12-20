@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="这个页面给出了几个能够显示出艾点教听力答案的代码，既有油猴脚本，也有更简单的粘贴到控制台方法。">
+    <meta name="modified" content="2025.05.02 23:33">
     <title>艾点教听力答案显示脚本 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0009.idianjiao-script/">
     <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
@@ -87,7 +88,7 @@
                         }
                     </code>
                 </pre>
-                <p>只需要运行上面的代码，就可以将答案获取并存储在<code class="language-javascript">answers[]</code>数组中。有了这个基础，就可以写出更便于使用的脚本或代码块了。</p>
+                <p>只需要运行上面的代码，就可以将答案获取并存储在 <code class="language-javascript">answers[]</code> 数组中。有了这个基础，就可以写出更便于使用的脚本或代码块了。</p>
                 <p id="script">将答案显示在页面上的脚本代码如下，需要使用篡改猴等插件实现，也可以<a href="./assets/script.js" download>点击这里</a>下载代码并导入。</p>
                 <pre class="line-numbers" style="height: 300px;">
                     <code class="language-javascript">
@@ -280,7 +281,7 @@
                         printToConsole();                        
                     </code>
                 </pre>
-                <p>以下是一个批量获取答案的脚本，需要通过 EditThisCookie 导出你的登录后 cookies 并存放于<code class="language-">cookies.json</code>中，并将代码<code class="language-">batch-process.js</code>置于同一目录下，于终端中通过<code class="language-powershell">npm i puppeteer</code>安装 puppeteer，然后以<code class="language-powershell">node batch-process.js</code>运行，<a href="./assets/batch-process.js" download>点击此处</a>下载所需代码。</p>
+                <p>以下是一个批量获取答案的脚本，需要通过 EditThisCookie 导出你的登录后 cookies 并存放于 <code class="language-">cookies.json</code> 中，并将代码 <code class="language-">batch-process.js</code> 置于同一目录下，于终端中通过 <code class="language-powershell">npm i puppeteer</code> 安装 puppeteer，然后以 <code class="language-powershell">node batch-process.js</code> 运行，<a href="./assets/batch-process.js" download>点击此处</a>下载所需代码。</p>
                 <pre class="line-numbers" style="height: 300px;">
                     <code class="language-javascript">
                         const puppeteer = require('puppeteer');
@@ -414,7 +415,7 @@
                         }
                     </code>
                 </pre>
-                <p>更进一步地，可以通过<code class="language-javascript">click()</code>来实现自动点击，一个示例如下，粘贴至控制台即可运行，也同样可以<a href="./assets/auto-click.js">点击这里</a>下载。</p>
+                <p>更进一步地，可以通过 <code class="language-javascript">click()</code> 来实现自动点击，一个示例如下，粘贴至控制台即可运行，也同样可以<a href="./assets/auto-click.js">点击这里</a>下载。</p>
                 <pre class="line-numbers" style="height: 300px;">
                     <code class="language-javascript">
                         const numElements = document.querySelectorAll('.answer').length;

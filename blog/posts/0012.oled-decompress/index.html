@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="记录 0.91 英寸 OLED 显示内容被压缩问题的原因与解决办法。">
+    <meta name="modified" content="2024.08.14 10:29">
     <title>0.91' OLED 显示被压缩解决方案 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0012.oled-decompress/">
     <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
@@ -70,7 +71,7 @@
                 <hr>
                 <p>使用 STC15F104W 单片机驱动了一块 I<sup>2</sup>C 的 0.91 寸 OLED，但在显示时发现文本像是被纵向压缩了一样。</p>
                 <img decoding="async" src="./assets/problem.webp" style="width: 100%; max-width: 500px; margin: 0 auto; display: block;" loading="lazy" alt="显示被压缩的照片">
-                <p>而且这种现象并非偶然，在<a href="https://blog.csdn.net/feinifi/article/details/132134777">这篇文章</a>中也出现了一样的情况。作者所说的“6*8尺寸显示特别小”其实并非真正的小，而是被“压缩”成了6*4的尺寸，故难以看清。</p>
+                <p>而且这种现象并非偶然，在<a href="https://blog.csdn.net/feinifi/article/details/132134777">这篇文章</a>中也出现了一样的情况。作者所说的“6*8 尺寸显示特别小”其实并非真正的小，而是被“压缩”成了 6*4 的尺寸，故难以看清。</p>
                 <img decoding="async" src="./assets/passage.webp" style="width: 100%; max-width: 650px; margin: 0 auto; display: block;" loading="lazy" alt="同样的问题在其他文章的描述">
                 <p>观察发现实际只显示了偶数行的内容，所以在不考虑修改源码的前提下有两种解决方案：</p>
                 <ol>
@@ -84,7 +85,7 @@
                 <hr>
                 <p>由于字模的提取方式是列行式（如下图），所以手动更改是非常麻烦的，所以我们可以写一个程序来解决这个问题。</p>
                 <img decoding="async" src="./assets/demo.gif" style="width: 100%; max-width: 200px; margin: 0 auto; display: block;" loading="lazy" alt="字模提取方式演示">
-                <p>这里使用的是C++语言，需要用到C++11及以上的标准编译。</p>
+                <p>这里使用的是 C++ 语言，需要用到 C++11 及以上的标准编译。</p>
                 <pre class="line-numbers">
                     <code class="language-cpp">
                         #include&lt;bits/stdc++.h&gt;
@@ -234,7 +235,7 @@
                         }
                     </code>
                 </pre>
-                <p>当然，如果你想要使用第一种方案，只需要修改一下<code class="language-cpp">copyBin()</code>函数即可。</p>
+                <p>当然，如果你想要使用第一种方案，只需要修改一下 <code class="language-cpp">copyBin()</code> 函数即可。</p>
                 <pre class="line-numbers">
                     <code class="language-cpp">
                         // 插入空白行
@@ -249,7 +250,7 @@
                         }
                     </code>
                 </pre>
-                <p>不过，由于这不是OI比赛，所以程序有了更高的可读性、更慢的编译速度以及时间复杂度更高的算法。（狗头保命</p>
+                <p>不过，由于这不是 OI 比赛，所以程序有了更高的可读性、更慢的编译速度以及时间复杂度更高的算法。（狗头保命</p>
             </div>
             <div class="rounded-box3">
                 <h3>使用方法</h3>
@@ -761,7 +762,7 @@
                         }
                     </code>
                 </pre>
-                <p>只需要把这些程序放到<del>礦ision</del>（划掉）μVision中编译为hex文件，再使用STC-ISP刷入单片机即可，效果如下：</p>
+                <p>只需要把这些程序放到<del>礦 ision</del>（划掉）μVision 中编译为 hex 文件，再使用 STC-ISP 刷入单片机即可，效果如下：</p>
                 <img decoding="async" src="./assets/oled.webp" style="width: 100%; max-width: 350px; margin: 0 auto; display: block;" loading="lazy" alt="正常情况的显示效果">
                 <p>接下来讲讲如何使用字模转化程序。</p>
                 <p>首先在字模提取软件中设置好取模格式，然后生成字模，我们即可获得类似如下格式的文本：</p>
@@ -776,7 +777,7 @@
                 </pre>
                 <p>此时只需要将带有大括号的一整行复制下来粘贴进程序作为其输入，然后按下回车键即可。</p>
                 <img decoding="async" src="./assets/program.webp" style="width: 100%; max-width: 800px; margin: 0 auto; display: block;" loading="lazy" alt="程序演示界面">
-                <p>将程序的输出复制下来，放到<code class="language-">oled.h</code>的<code class="language-c">HzK[][32]</code>中，然后在<code class="language-">main.c</code>中使用以下格式调用即可：</p>
+                <p>将程序的输出复制下来，放到 <code class="language-">oled.h</code> 的 <code class="language-c">HzK[][32]</code> 中，然后在 <code class="language-">main.c</code> 中使用以下格式调用即可：</p>
                 <pre class="line-numbers">
                     <code class="language-c">
                         oled_showchinese(   x,  y,  a);
@@ -791,7 +792,7 @@
                         ...
                     </code>
                 </pre>
-                <p>如果要显示数字也需要调用两次<code class="language-c">oled_showstring()</code>函数，由于我修改了字库，所以有如下的对应表格：</p>
+                <p>如果要显示数字也需要调用两次 <code class="language-c">oled_showstring()</code> 函数，由于我修改了字库，所以有如下的对应表格：</p>
                 <table border="2" style="margin: -5px auto; text-align: center;">
                     <tr>
                         <td>要显示的数字</td>

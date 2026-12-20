@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="这篇文章介绍了 C++ 中的 system 函数，并展示了如何使用它来编写一些小程序。">
+    <meta name="modified" content="2024.03.16 21:37">
     <title>C++ 中的 system 函数 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0005.cpp-system/">
     <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
@@ -139,7 +140,7 @@
             </div>
             <div class="rounded-box3">
                 <p>
-                    接下来我们以Windows系统为例，通过一些示例体现该函数的用法。
+                    接下来我们以 Windows 系统为例，通过一些示例体现该函数的用法。
                 </p>
                 <p id="timer">
                     这是一个实现定时关机的程序：
@@ -179,7 +180,7 @@
                     </code>
                 </pre>
                 <p>
-                    这个程序让用户输入一个时间，然后等待该时间后关机。由于使用到了<code class="language-cpp">to_string()</code>函数，所以如果编译失败，请在编译选项中加入<code class="language-">-std=c++11</code>即可正常编译。<br>
+                    这个程序让用户输入一个时间，然后等待该时间后关机。由于使用到了 <code class="language-cpp">to_string()</code> 函数，所以如果编译失败，请在编译选项中加入 <code class="language-">-std=c++11</code> 即可正常编译。<br>
                     当然，如果只需要一个简单的关机功能，我们可以删去大部分的代码，如下所示：
                 </p>
                 <pre class="line-numbers">
@@ -199,7 +200,7 @@
                     </code>
                 </pre>
                 <p id="num-wordle">
-                    下面是一个仿Wordle的小游戏，不过使用了数字代替，这里我们用<code class="language-cpp">system("cls")</code>达到清屏效果，保证游戏体验良好。
+                    下面是一个仿 Wordle 的小游戏，不过使用了数字代替，这里我们用 <code class="language-cpp">system("cls")</code> 达到清屏效果，保证游戏体验良好。
                 </p>
                 <pre class="line-numbers">
                     <code class="language-cpp">
@@ -259,8 +260,8 @@
                     </code>
                 </pre>
                 <p>
-                    这其中的<code class="language-cpp">printf("\x1b[1;32m")</code>等用于调节字符颜色，注意不能使用<code class="language-cpp">system("color [attr]")</code>来代替，因为该命令会切换终端所有文本的颜色。<br>
-                    不过在一些设备上可能无法使用上述转义字符更改颜色，我们可以用<code class="language-cpp">SetConsoleTextAttribute()</code>函数来代替。
+                    这其中的 <code class="language-cpp">printf("\x1b[1;32m")</code> 等用于调节字符颜色，注意不能使用 <code class="language-cpp">system("color [attr]")</code> 来代替，因为该命令会切换终端所有文本的颜色。<br>
+                    不过在一些设备上可能无法使用上述转义字符更改颜色，我们可以用 <code class="language-cpp">SetConsoleTextAttribute()</code> 函数来代替。
                 </p>
                 <pre class="line-numbers" style="height: 250px;">
                     <code class="language-cpp">
@@ -326,7 +327,7 @@
                     如上所示，正常运行后效果是相同的。
                 </p>
                 <p id="wordle">
-                    这是一个修改后的版本，与Wordle原游戏效果几乎相同，只是猜测时使用的是小写字母。
+                    这是一个修改后的版本，与 Wordle 原游戏效果几乎相同，只是猜测时使用的是小写字母。
                 </p>
                 <pre class="line-numbers">
                     <code class="language-cpp">
@@ -427,8 +428,8 @@
                     </code>
                 </pre>
                 <p>
-                    由于该程序没有任何优化，所以编译速度很慢。另外，请<a href="./assets/words.txt" download>点击此处</a>下载words.txt文件，并将其放在与该程序相同的目录下方可正常运行。<br>
-                    同上，该程序的编译也需要加入<code class="language-">-std=c++11</code>选项，并且在必要时使用<code class="language-cpp">SetConsoleTextAttribute()</code>函数代替，这里给出一种参考。
+                    由于该程序没有任何优化，所以编译速度很慢。另外，请<a href="./assets/words.txt" download>点击此处</a>下载 words.txt 文件，并将其放在与该程序相同的目录下方可正常运行。<br>
+                    同上，该程序的编译也需要加入 <code class="language-">-std=c++11</code> 选项，并且在必要时使用 <code class="language-cpp">SetConsoleTextAttribute()</code> 函数代替，这里给出一种参考。
                 </p>
                 <pre class="line-numbers" style="height: 250px;">
                     <code class="language-cpp">
@@ -532,7 +533,7 @@
                     </code>
                 </pre>
                 <p>
-                    当然，这里直接对string和数组进行了输出，为了防止出现乱码或显示异常，也可以修改为使用循环输出。
+                    当然，这里直接对 string 和数组进行了输出，为了防止出现乱码或显示异常，也可以修改为使用循环输出。
                 </p>
             </div>
         </main>

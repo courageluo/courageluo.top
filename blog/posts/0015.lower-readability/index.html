@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="这篇文章介绍了如何降低 C++ 程序的可读性，包含了使用更加不合理的编码习惯、以及滥用语言特性等方法。">
+    <meta name="modified" content="2024.10.12 19:14">
     <title>降低程序可读性的方法 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0015.lower-readability/">
     <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
@@ -65,7 +66,7 @@
                         <a href="#cppfeature">滥用语言特性</a>
                         <ul style="margin-left: -24px;">
                             <li><a href="#digraph">滥用合字符</a></li>
-                            <li><a href="#goto">滥用goto语句</a></li>
+                            <li><a href="#goto">滥用 goto 语句</a></li>
                             <li><a href="#ptr">滥用指针</a></li>
                             <li><a href="#comma">使用逗号运算符</a></li>
                             <li><a href="#bitcalc">滥用位运算</a></li>
@@ -203,7 +204,7 @@
                 <ol>
                     <li id="digraph">
                         <strong>滥用合字符</strong><br>
-                        <a href="https://en.m.wikipedia.org/wiki/Digraphs_and_trigraphs_(programming)">Digraphs和trigraphs</a>是一些语言特性，可以用来替代一些曾经可能不便于输入的字符，在C++语言中，对应关系如下：
+                        <a href="https://en.m.wikipedia.org/wiki/Digraphs_and_trigraphs_(programming)">Digraphs 和 trigraphs</a> 是一些语言特性，可以用来替代一些曾经可能不便于输入的字符，在 C++ 语言中，对应关系如下：
                         <table border="2" style="width: 100%; text-align: center; margin: 5px 0;">
                             <tr>
                                 <th>字符</th>
@@ -289,7 +290,7 @@
                         </pre>
                     </li>
                     <li id="goto">
-                        <strong>滥用<code class="language-cpp">goto</code>语句</strong><br>
+                        <strong>滥用 <code class="language-cpp">goto</code> 语句</strong><br>
                         该关键字用于无条件跳转到指定的标签，可以将程序提升到一个更高的维度。例如
                         <pre class="line-numbers">
                             <code class="language-cpp">
@@ -325,7 +326,7 @@
                                 int begin=*(a+0),end=*(a+15);
                             </code>
                         </pre>
-                        又因为<code class="language-cpp">*(a+0)</code>等价于<code class="language-cpp">*(0+a)</code>，且<code class="language-cpp">*(a+15)</code>等价于<code class="language-cpp">*((a+1)+14)</code>，所以我们还可以将其修改为
+                        又因为 <code class="language-cpp">*(a+0)</code> 等价于 <code class="language-cpp">*(0+a)</code>，且 <code class="language-cpp">*(a+15)</code> 等价于 <code class="language-cpp">*((a+1)+14)</code>，所以我们还可以将其修改为
                         <pre>
                             <code class="language-cpp">
                                 int begin=0[a],end=14[a+1];
@@ -436,7 +437,7 @@
                     </li>
                     <li id="builtinfunc">
                         <strong>使用内建函数</strong><br>
-                        使用内建函数可以减少头文件的引用，某种程度上可以使可读性降低，例如一行代码实现a+b问题：
+                        使用内建函数可以减少头文件的引用，某种程度上可以使可读性降低，例如一行代码实现 a+b 问题：
                         <pre>
                             <code class="language-cpp">
                                 main(int a,int b){return __builtin_scanf("%d%d",&a,&b),__builtin_printf("%d",a+b),0;}
@@ -450,7 +451,7 @@
                 <hr>
                 <p>
                     <strong><a href="http://182.43.200.0:6548/problem.php?id=1066">NZOJ P1066 直方图</a></strong> 给定一个非负整数数组，统计里面每一个数的出现次数，我们只统计到数组里最大的数。假设 F<sub>max</sub>（F<sub>max</sub> &lt; 10000）是数组里最大的数，那么我们只统计 {0,1,2 ... F<sub>max</sub>} 里每个数出现的次数。<br>
-                    <strong>输入</strong> 第一行 n 是数组的大小（1≤n≤10000），紧接着一行是数组的n个元素。<br>
+                    <strong>输入</strong> 第一行 n 是数组的大小（1≤n≤10000），紧接着一行是数组的 n 个元素。<br>
                     <strong>输出</strong> 按顺序输出每个数的出现次数，一行一个数。如果没有出现过，则输出 0。
                 </p>
                 <p>题目很简单，正常代码如下：</p>
@@ -507,7 +508,7 @@
                         }
                     </code>
                 </pre>
-                <p>接着，让我们运用一点点指针，加上逗号运算符以及<code class="language-cpp">goto</code>语句，顺便再优化一下代码的格式：</p>
+                <p>接着，让我们运用一点点指针，加上逗号运算符以及 <code class="language-cpp">goto</code> 语句，顺便再优化一下代码的格式：</p>
                 <pre class="line-numbers">
                     <code class="language-cpp">
                         int sz,zdz,yoox[10005];

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="介绍 ESC/P 指令集，并提供用 Python 驱动 Epson LQ-630K 针式打印机的示例。">
+    <meta name="modified" content="2026.08.12 20:55">
     <title>用 ESC/P 指令集驱动 Epson LQ-630K 针式打印机 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0023.esc-p-lq-630k/">
     <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
@@ -127,7 +128,7 @@
                     <li><code class="language-python">def send_raw_to_printer(printer_name, data_bytes):</code> 定义函数接收两个参数，<code class="language-python">printer_name</code> 是 Windows 系统中安装的打印机名称（例如我的是“EPSON LQ-630K ESC/P2”），<code class="language-python">data_bytes</code> 是要发送的原始字节串，包含上面的控制指令和文本）。</li>
                     <li><code class="language-python">hPrinter = win32print.OpenPrinter(printer_name)</code> 向 Windows 打印后台处理程序申请打开指定打印机，返回一个打印机句柄 <code class="language-python">hPrinter</code>，后续操作都依赖这个句柄</li>
                     <li><code class="language-python">try: ... finally: ...</code> 用于确保无论中间是否出错，最终都能正确释放资源，避免句柄泄漏。</li>
-                    <li><code class="language-python">hJob = win32print.StartDocPrinter(hPrinter, 1, ("Print", None, "RAW"))</code> 向系统注册一个打印文档，返回作业句柄 <code class="language-python">hJob</code>。虽然后面没有用到，但这句定义了文档名称 <code class="language-python">"Print"</code>、输出文件路径（<code class="language-python">None</code> 表示不输出，直接发送到打印机）、数据模式（<code class="language-python">"RAW"</code> 让 Windows直接把数据原封不动地透传给打印机端口）。</li>
+                    <li><code class="language-python">hJob = win32print.StartDocPrinter(hPrinter, 1, ("Print", None, "RAW"))</code> 向系统注册一个打印文档，返回作业句柄 <code class="language-python">hJob</code>。虽然后面没有用到，但这句定义了文档名称 <code class="language-python">"Print"</code>、输出文件路径（<code class="language-python">None</code> 表示不输出，直接发送到打印机）、数据模式（<code class="language-python">"RAW"</code> 让 Windows 直接把数据原封不动地透传给打印机端口）。</li>
                     <li><code class="language-python">win32print.WritePrinter(hPrinter, data_bytes)</code> 将字节数据写入打印机缓冲区，<code class="language-python">data_bytes</code> 后续则会交给打印机固件处理。</li>
                     <li><code class="language-python">win32print.EndPagePrinter(hPrinter)</code> 标记当前页结束，主要是配合 Windows 打印作业管理。</li>
                     <li><code class="language-python">win32print.EndDocPrinter(hPrinter)</code> 结束整个打印文档，调用后，Windows 打印后台处理程序将这个作业排入队列，数据开始发往打印机。</li>

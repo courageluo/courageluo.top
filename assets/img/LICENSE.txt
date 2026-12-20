@@ -19,3 +19,46 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+===========================================================================
+素材来源说明
+===========================================================================
+
+- favicon.svg / favicon.png
+  基于 vscode-icons 的 file_type_htmlhint.svg（MIT License，上述许可证适用），
+  由 Real Favicon Generator 生成。
+  来源：https://github.com/vscode-icons/vscode-icons
+
+- background/ 与 title/ 下的背景图片
+  由 BGJar 生成。
+  来源：https://bgjar.com/
+
+- 404.jpg
+  来自 HTTP Cats。
+  来源：https://http.cat/404
+
+- icons/github.svg
+  来自 GitHub Octicons。
+  来源：https://github.com/primer/octicons
+  MIT License，Copyright (c) GitHub, Inc.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+- 其余界面图标（如 icons/sort.svg、settings.svg 等）
+  用于本站界面。若后续确认具体来源，可在此处继续补充署名信息。

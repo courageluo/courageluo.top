@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="这篇文章给出了一段 mtsx 代码，用于在 MT 管理器中高亮 lrc 文件。">
+    <meta name="modified" content="2024.08.20 22:37">
     <title>在 MT 管理器中高亮 lrc 文件 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0013.lrc-highlight/">
     <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
@@ -116,7 +117,7 @@
                     <li><a href="#intro">简介</a></li>
                     <li><a href="#effect">效果</a></li>
                     <li><a href="#code">代码</a></li>
-                    <li><a href="#principle">原理及lrc文件介绍</a></li>
+                    <li><a href="#principle">原理及 lrc 文件介绍</a></li>
                 </ul>
             </div>
         </aside>
@@ -130,7 +131,7 @@
 
             <!-- 内容框 -->
             <div class="rounded-box3">
-                <p id="intro"><a href="https://mt2.cn">MT管理器</a>是一款非常好用的文件管理器，也提供了<a href="https://mt2.cn/guide/file/mt-syntax.html">丰富的自定义语法高亮方案</a>，而歌词文件(.lrc)也是非常常用的一类文件，这里给出一种高亮方案。</p>
+                <p id="intro"><a href="https://mt2.cn">MT 管理器</a>是一款非常好用的文件管理器，也提供了<a href="https://mt2.cn/guide/file/mt-syntax.html">丰富的自定义语法高亮方案</a>，而歌词文件(.lrc) 也是非常常用的一类文件，这里给出一种高亮方案。</p>
             </div>
             <div class="rounded-box3">
                 <h3 id="effect">效果</h3>
@@ -175,9 +176,9 @@
                 <p></p>
             </div>
             <div class="rounded-box3">
-                <h3 id="principle">原理及lrc文件介绍</h3>
+                <h3 id="principle">原理及 lrc 文件介绍</h3>
                 <hr>
-                <p>lrc文件是一种歌词文件，基本格式如下：</p>
+                <p>lrc 文件是一种歌词文件，基本格式如下：</p>
                 <pre class="line-numbers">
                     <code class="language-lrc">
                         [mm:ss.xx]第一句歌词
@@ -185,14 +186,14 @@
                         [mm:ss.xx]第三句歌词
                     </code>
                 </pre>
-                <p>其中<code class="language-">[mm:ss.xx]</code>称为时间戳(timestamp)，用来告诉播放器应该在这个时间显示时间戳后面的歌词，因此我们只需要匹配前面的时间戳并配置颜色即可。不过需要注意的是，时间戳除了<code class="language-">[mm:ss.xx]</code>还有<code class="language-">[mm:ss]</code>这种格式，因此我们需要这样匹配：</p>
+                <p>其中 <code class="language-">[mm:ss.xx]</code> 称为时间戳(timestamp)，用来告诉播放器应该在这个时间显示时间戳后面的歌词，因此我们只需要匹配前面的时间戳并配置颜色即可。不过需要注意的是，时间戳除了 <code class="language-">[mm:ss.xx]</code> 还有 <code class="language-">[mm:ss]</code> 这种格式，因此我们需要这样匹配：</p>
                 <pre>
                     <code class="language-regex">
                         \[\d+:\d+.\d+\]|\[\d+:\d+\]
                     </code>
                 </pre>
                 <p>可以确保匹配到两种时间戳。</p>
-                <p>在文件的前面可能会有一些ID标签，它们通常由这些构成，大小写均可（不过并非是必要的）：</p>
+                <p>在文件的前面可能会有一些 ID 标签，它们通常由这些构成，大小写均可（不过并非是必要的）：</p>
                 <pre class="line-numbers">
                     <code class="language-lrc">
                         [ar:歌手]
@@ -205,13 +206,13 @@
                         [length:歌曲时长]
                     </code>
                 </pre>
-                <p>所以只需要匹配带有数个字母与一个冒号的内容即可，当作注释处理，由于我设置了<code class="language-js">ignoreCase: true</code>，所以大小写只用管一个即可。</p>
+                <p>所以只需要匹配带有数个字母与一个冒号的内容即可，当作注释处理，由于我设置了 <code class="language-js">ignoreCase: true</code>，所以大小写只用管一个即可。</p>
                 <pre>
                     <code class="language-regex">
                         \[[a-z]+:.*\]
                     </code>
                 </pre>
-                <p>另一种是扩展lrc，它仅在Walasoft的Walaoke上可用。它支持指定歌唱者对应的性别，M：男性、F：女性、D：合唱。</p>
+                <p>另一种是扩展 lrc，它仅在 Walasoft 的 Walaoke 上可用。它支持指定歌唱者对应的性别，M：男性、F：女性、D：合唱。</p>
                 <pre class="line-numbers">
                     <code class="language-lrc">
                         [mm:ss.xx]M:第一句歌词
@@ -225,20 +226,20 @@
                         (?&lt;=\])F:.*
                     </code>
                 </pre>
-                <p>还有一种是增强lrc，是由A2 Media Player开发的，它支持将时间戳精准到字。</p>
+                <p>还有一种是增强 lrc，是由 A2 Media Player 开发的，它支持将时间戳精准到字。</p>
                 <pre class="line-numbers">
                     <code class="language-lrc">
                         [mm:ss.xx]&lt;mm:ss.xx&gt;第一行第一个词&lt;mm:ss.xx&gt;第一行第二个词&lt;mm:ss.xx&gt;...第一行最后一个词&lt;mm:ss.xx&gt;
                         [mm:ss.xx]&lt;mm:ss.xx&gt;第二行第一个词&lt;mm:ss.xx&gt;第二行第二个词&lt;mm:ss.xx&gt;...第二行最后一个词&lt;mm:ss.xx&gt;
                     </code>
                 </pre>
-                <p>要匹配这个也很简单，和普通的lrc时间戳相同，匹配<code class="language-">&lt;&gt;</code>即可。</p>
+                <p>要匹配这个也很简单，和普通的 lrc 时间戳相同，匹配<code class="language-">&lt;&gt;</code>即可。</p>
                 <pre>
                     <code class="language-regex">
                         &lt;\d+:\d+.\d+&gt;|&lt;\d+:\d+&gt;
                     </code>
                 </pre>
-                <p>而事实上这种lrc比扩展lrc更常见，我们常用的网易云、酷狗等音乐平台都能看见精确到字的歌词，我们也可以使用类似<a href="https://github.com/chenmozhijin/LDDC">LDDC</a>这样的软件下载增强lrc歌词文件，并使用<a href="https://github.com/zhongyang219/MusicPlayer2">MusicPlayer2</a>这样的软件来显示它们。</p>
+                <p>而事实上这种 lrc 比扩展 lrc 更常见，我们常用的网易云、酷狗等音乐平台都能看见精确到字的歌词，我们也可以使用类似 <a href="https://github.com/chenmozhijin/LDDC">LDDC</a> 这样的软件下载增强 lrc 歌词文件，并使用 <a href="https://github.com/zhongyang219/MusicPlayer2">MusicPlayer2</a> 这样的软件来显示它们。</p>
             </div>
         </main>
     </div>

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="这篇文章介绍了在 OI 测试中，无法降低算法时间复杂度，或者根本做不出来的情况下，降低运行时间或得到一定分数的一些方法。">
+    <meta name="modified" content="2024.08.08 14:21">
     <title>OI 中的骗分和禁赛级优化方案 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0010.oi-optimize/">
     <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
@@ -71,7 +72,7 @@
                         <a href="#optimize">优化</a>
                         <ul style="margin-left: -24px;">
                             <li><a href="#frw">快读快写</a></li>
-                            <li><a href="#keyword">使用inline、register等关键字</a></li>
+                            <li><a href="#keyword">使用 inline、register 等关键字</a></li>
                             <li><a href="#bitcalc">使用位运算</a></li>
                             <li><a href="#loopexpand">展开循环</a></li>
                             <li><a href="#loopmerge">增强内存访问连续性</a></li>
@@ -83,12 +84,12 @@
                         <ul style="margin-left: -24px;">
                             <li><a href="#trainhead">火车头优化</a></li>
                             <li><a href="#asm">内嵌汇编</a></li>
-                            <li><a href="#avx">使用AVX指令集</a></li>
-                            <li><a href="#simd">使用SIMD指令</a></li>
+                            <li><a href="#avx">使用 AVX 指令集</a></li>
+                            <li><a href="#simd">使用 SIMD 指令</a></li>
                             <li><a href="#multithread">多线程并行化</a></li>
                             <li><a href="#cacheoptimize">内存对齐和缓存优化</a></li>
-                            <li><a href="#io">减少I/O操作</a></li>
-                            <li><a href="#gpu">GPU加速</a></li>
+                            <li><a href="#io">减少 I/O 操作</a></li>
+                            <li><a href="#gpu">GPU 加速</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -131,7 +132,7 @@
                     <li id="table">
                         <strong>打表</strong><br>
                         如果能够通过暴力求解或者能够直接求出问题答案，并且数据都比较小的情况下，可以先写暴力程序，然后将输出写入另一个程序中直接读取对应答案。<br>
-                        例如 <a href="https://www.luogu.com.cn/problem/P1044">NOIP2003 栈</a> 这个题，由于n≤18，数据极小，所以可以直接
+                        例如 <a href="https://www.luogu.com.cn/problem/P1044">NOIP2003 栈</a> 这个题，由于 n≤18，数据极小，所以可以直接
                         <pre class="line-numbers">
                             <code class="language-cpp">
                                 int main() {
@@ -149,11 +150,11 @@
             <div class="rounded-box3">
                 <h3 id="optimize">优化</h3>
                 <hr>
-                <p>适用于缩短暴力算法的运行时间，尽可能少TLE。</p>
+                <p>适用于缩短暴力算法的运行时间，尽可能少 TLE。</p>
                 <ol>
                     <li id="frw">
                         <strong>快读快写</strong><br>
-                        通过<code class="language-cpp">getchar()</code>、<code class="language-cpp">putchar()</code>等函数尽可能地降低输入输出时间。
+                        通过 <code class="language-cpp">getchar()</code>、<code class="language-cpp">putchar()</code> 等函数尽可能地降低输入输出时间。
                         <pre class="line-numbers">
                             <code class="language-cpp">
                                 int read() {
@@ -186,8 +187,8 @@
                         </pre>
                     </li>
                     <li id="keyword">
-                        <strong>使用inline、register等关键字</strong><br>
-                        在函数声明前加上<code class="language-cpp">inline</code>关键字，编译器会尽可能地将函数展开，从而减少运行时间。
+                        <strong>使用 inline、register 等关键字</strong><br>
+                        在函数声明前加上 <code class="language-cpp">inline</code> 关键字，编译器会尽可能地将函数展开，从而减少运行时间。
                         <pre class="line-numbers">
                             <code class="language-cpp">
                                 inline int max(int a,int b) {
@@ -195,7 +196,7 @@
                                 }
                             </code>
                         </pre>
-                        在一些变量前加上<code class="language-cpp">register</code>关键字，可以使变量尽可能地存储在寄存器之中，增加变量的读取速度，从而减少运行时间。一般写在循环变量之中，对普通的变量用处不大，而且它已经在C++17后被弃用。
+                        在一些变量前加上 <code class="language-cpp">register</code> 关键字，可以使变量尽可能地存储在寄存器之中，增加变量的读取速度，从而减少运行时间。一般写在循环变量之中，对普通的变量用处不大，而且它已经在 C++17 后被弃用。
                         <pre class="line-numbers">
                             <code class="language-cpp">
                                 for (register int i=1;i&lt;=n;i++) {
@@ -224,7 +225,7 @@
                     </li>
                     <li id="loopexpand">
                         <strong>展开循环</strong><br>
-                        手动展开一些循环，可以刺激CPU多核的运算，从而减少运行时间。建议展开数量为4到8个。
+                        手动展开一些循环，可以刺激 CPU 多核的运算，从而减少运行时间。建议展开数量为 4 到 8 个。
                         <pre class="line-numbers">
                             <code class="language-cpp">
                                 for (int i=1;i&lt;=n;i+=8) {
@@ -263,8 +264,8 @@
                                 cout.tie(0);
                             </code>
                         </pre>
-                        来加速<code class="language-cpp">cin</code>和<code class="language-cpp">cout</code>的输入输出速度。<br>
-                        输出换行符时，使用<code class="language-cpp">'\n'</code>而不是<code class="language-cpp">endl</code>，可以减少刷新操作，提升运行效率。
+                        来加速 <code class="language-cpp">cin</code> 和 <code class="language-cpp">cout</code> 的输入输出速度。<br>
+                        输出换行符时，使用 <code class="language-cpp">'\n'</code> 而不是 <code class="language-cpp">endl</code>，可以减少刷新操作，提升运行效率。
                     </li>
                 </ol>
             </div>
@@ -275,7 +276,7 @@
                 <ol>
                     <li id="trainhead">
                         <strong>火车头优化</strong><br>
-                        将一系列GCC编译器的优化指令放在程序的预处理中，可以极大地减少运行时间。
+                        将一系列 GCC 编译器的优化指令放在程序的预处理中，可以极大地减少运行时间。
                         <pre class="line-numbers" style="height: 300px;">
                             <code class="language-cpp">
                                 #pragma GCC optimize(3)
@@ -328,7 +329,7 @@
                                 #pragma GCC optimize(2)
                             </code>
                         </pre>
-                        不过一般OJ都自带了O2优化。
+                        不过一般 OJ 都自带了 O2 优化。
                     </li>
                     <li id="asm">
                         <strong>内嵌汇编</strong><br>
@@ -355,8 +356,8 @@
                         </pre>
                     </li>
                     <li id="avx">
-                        <strong>使用AVX指令集</strong><br>
-                        指令集是存储在CPU内部的一组指令，用于控制CPU的运行，它可以大大提高运行效率。AVX指令集是Intel公司推出的一种指令集。
+                        <strong>使用 AVX 指令集</strong><br>
+                        指令集是存储在 CPU 内部的一组指令，用于控制 CPU 的运行，它可以大大提高运行效率。AVX 指令集是 Intel 公司推出的一种指令集。
                         <pre class="line-numbers">
                             <code class="language-cpp">
                                 #include&lt;iostream&gt;
@@ -377,7 +378,7 @@
                         </pre>
                     </li>
                     <li id="simd">
-                        <strong>使用SIMD指令</strong><br>
+                        <strong>使用 SIMD 指令</strong><br>
                         <pre class="line-numbers">
                             <code class="language-cpp">
                                 #include&lt;iostream&gt;
@@ -437,7 +438,7 @@
                         </pre>
                     </li>
                     <li id="io">
-                        <strong>减少I/O操作</strong>
+                        <strong>减少 I/O 操作</strong>
                         <pre class="line-numbers">
                             <code class="language-cpp">
                                 #include&lt;iostream&gt;
@@ -457,8 +458,8 @@
                         </pre>
                     </li>
                     <li id="gpu">
-                        <strong>GPU加速</strong><br>
-                        这里使用CUDA进行演示，需要NVIDIA显卡和相关驱动及软件，也可以使用OpenCL等其它库。
+                        <strong>GPU 加速</strong><br>
+                        这里使用 CUDA 进行演示，需要 NVIDIA 显卡和相关驱动及软件，也可以使用 OpenCL 等其它库。
                         <pre class="line-numbers">
                             <code class="language-cpp">
                                 #include&lt;iostream&gt;
@@ -488,7 +489,7 @@
                         </pre>
                     </li>
                 </ol>
-                <p>上面演示的都是处理a+b问题，略显小题大做，只有在真正处理大量数据和运算时才会有明显的优化。</p>
+                <p>上面演示的都是处理 a+b 问题，略显小题大做，只有在真正处理大量数据和运算时才会有明显的优化。</p>
             </div>
         </main>
     </div>

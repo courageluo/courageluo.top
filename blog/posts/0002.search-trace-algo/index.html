@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="这篇文章介绍了 C++ 中的搜索与回溯算法，以及它们的实现和运用。">
+    <meta name="modified" content="2024.02.20 20:56">
     <title>搜索与回溯算法 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0002.search-trace-algo/">
     <meta name="theme-color" content="#bcd5da" media="(prefers-color-scheme: light)">
@@ -100,8 +101,8 @@
                 <ul>
                     <li><a href="#search">搜索算法</a></li>
                     <li><a href="#prepare">预备知识</a></li>
-                    <li><a href="#dfs">DFS及回溯思想介绍</a></li>
-                    <li><a href="#bfs">BFS思想介绍</a></li>
+                    <li><a href="#dfs">DFS 及回溯思想介绍</a></li>
+                    <li><a href="#bfs">BFS 思想介绍</a></li>
                     <li><a href="#problem">一道取巧的题目</a></li>
                 </ul>
             </div>
@@ -132,7 +133,7 @@
                     <li>......</li>
                 </ul>
                 <p>
-                    这里我们主要了解的是DFS和BFS，以及回溯算法。
+                    这里我们主要了解的是 DFS 和 BFS，以及回溯算法。
                 </p>
             </div>
             <div class="rounded-box3">
@@ -144,7 +145,7 @@
                 </ol>
             </div>
             <div class="rounded-box3">
-                <h3 id="dfs">DFS及回溯</h3>
+                <h3 id="dfs">DFS 及回溯</h3>
                 <hr>
                 <p>
                     DFS，顾名思义，就是以深度优先的搜索算法，例如有这样一个树状图：
@@ -159,11 +160,11 @@
                     </code>
                 </pre>
                 <p>
-                    规定以A为起点，D为终点，并且优先以字母顺序搜索，那么DFS搜索的思路是这样的：
+                    规定以 A 为起点，D 为终点，并且优先以字母顺序搜索，那么 DFS 搜索的思路是这样的：
                 </p>
                 <ol>
                     <li>
-                        首先从A开始搜索，把A压入栈中。<br>
+                        首先从 A 开始搜索，把 A 压入栈中。<br>
                         <table class="tableStack">
                             <tr>
                                 <td><span class="stack">A</span></td>
@@ -172,7 +173,7 @@
                         </table>
                     </li>
                     <li>
-                        搜索到B结点，把B压入栈中。<br>
+                        搜索到 B 结点，把 B 压入栈中。<br>
                         <table class="tableStack">
                             <tr>
                                 <td><span class="stack">A</span></td>
@@ -182,7 +183,7 @@
                         </table>
                     </li>
                     <li>
-                        发现B结点所连接的其他结点都已经标记过，而且没有找到终点，把B弹出栈中。<br>
+                        发现 B 结点所连接的其他结点都已经标记过，而且没有找到终点，把 B 弹出栈中。<br>
                         <table class="tableStack">
                             <tr>
                                 <td><span class="stack">A</span></td>
@@ -191,7 +192,7 @@
                         </table>
                     </li>
                     <li>
-                        回到A点，继续搜索没有标记的结点，于是搜索到了C结点，把C压入栈中。<br>
+                        回到 A 点，继续搜索没有标记的结点，于是搜索到了 C 结点，把 C 压入栈中。<br>
                         <table class="tableStack">
                             <tr>
                                 <td><span class="stack">A</span></td>
@@ -201,7 +202,7 @@
                         </table>
                     </li>
                     <li>
-                        继续往下，搜索到了D点，已经找到终点，把D也压入栈中。<br>
+                        继续往下，搜索到了 D 点，已经找到终点，把 D 也压入栈中。<br>
                         <table class="tableStack">
                             <tr>
                                 <td><span class="stack">A</span></td>
@@ -214,7 +215,7 @@
                     <li>现在已经找到了路径，栈中就记录了一种能够找到终点的解。</li>
                 </ol>
                 <p>
-                    在这个过程中，发现第3步弹出了B节点，这其实就是所谓的回溯。回溯，就是指在求解过程中，发现不满足求解条件时返回，尝试别的路径的方法。
+                    在这个过程中，发现第 3 步弹出了 B 节点，这其实就是所谓的回溯。回溯，就是指在求解过程中，发现不满足求解条件时返回，尝试别的路径的方法。
                 </p>
             </div>
             <div class="rounded-box3">
@@ -232,10 +233,10 @@
                                        D
                     </code>
                 </pre>
-                <p>同样，A是起点，D是终点，那么BFS的搜索过程是这样的：</p>
+                <p>同样，A 是起点，D 是终点，那么 BFS 的搜索过程是这样的：</p>
                 <ol>
                     <li>
-                        从A点出发，把A压入队列中。
+                        从 A 点出发，把 A 压入队列中。
                         <table class="tableQueue">
                             <tr>
                                 <td><span class="queue">A</span></td>
@@ -244,7 +245,7 @@
                         </table>
                     </li>
                     <li>
-                        搜索A点周围的结点，按字母顺序把B和C压入队列中。
+                        搜索 A 点周围的结点，按字母顺序把 B 和 C 压入队列中。
                         <table class="tableQueue">
                             <tr>
                                 <td><span class="queue">A</span></td>
@@ -255,7 +256,7 @@
                         </table>
                     </li>
                     <li>
-                        把A结点弹出。
+                        把 A 结点弹出。
                         <table class="tableQueue">
                             <tr>
                                 <td><span class="queue">B</span></td>
@@ -265,7 +266,7 @@
                         </table>
                     </li>
                     <li>
-                        搜索B点周围的点，发现都已经标记过了，所以把B结点弹出。
+                        搜索 B 点周围的点，发现都已经标记过了，所以把 B 结点弹出。
                         <table class="tableQueue">
                             <tr>
                                 <td><span class="queue">C</span></td>
@@ -274,7 +275,7 @@
                         </table>
                     </li>
                     <li>
-                        然后搜索C点周围的点，把D压入队列中
+                        然后搜索 C 点周围的点，把 D 压入队列中
                         <table class="tableQueue">
                             <tr>
                                 <td><span class="queue">C</span></td>
@@ -284,7 +285,7 @@
                         </table>
                     </li>
                     <li>
-                        弹出C结点。
+                        弹出 C 结点。
                         <table class="tableQueue">
                             <tr>
                                 <td><span class="queue">D</span></td>
@@ -293,7 +294,7 @@
                         </table>
                     </li>
                     <li>
-                        搜索D点周围的结点，发现都已经标记过了，于是把D结点弹出。
+                        搜索 D 点周围的结点，发现都已经标记过了，于是把 D 结点弹出。
                         <table class="tableQueue">
                             <tr>
                                 <td></td>
@@ -301,20 +302,20 @@
                         </table>
                     </li>
                 </ol>
-                <p>这样，我们就搜索完了整张图。可以注意到BFS的搜索是一级一级推进的，而不是像DFS那样一条一条地尝试。</p>
+                <p>这样，我们就搜索完了整张图。可以注意到 BFS 的搜索是一级一级推进的，而不是像 DFS 那样一条一条地尝试。</p>
             </div>
             <div class="rounded-box3">
                 <h3 id="problem">一道题目</h3>
                 <hr>
                 <p>
-                    这里有一道DFS的题目，但其实有一种很取巧的方法也能完成这道题。
+                    这里有一道 DFS 的题目，但其实有一种很取巧的方法也能完成这道题。
                 </p>
                 <p>
-                    <strong>闭合曲线面积</strong>(题目来自<a href="http://182.43.200.0:6548/problem.php?id=1178">NZOJ</a>)
+                    <strong>闭合曲线面积</strong>(题目来自 <a href="http://182.43.200.0:6548/problem.php?id=1178">NZOJ</a>)
                 </p>
                 <p>
                     [题目描述]<br>
-                    编程计算由“*”号围成的下类图形的面积。面积的计算方法是统计*号所围成的闭合曲线中水平线和垂直线交点的数目。如下图所示，在10*10的二维数组中，“*”号围住了15个点；因此面积为15。
+                    编程计算由“*”号围成的下类图形的面积。面积的计算方法是统计*号所围成的闭合曲线中水平线和垂直线交点的数目。如下图所示，在 10*10 的二维数组中，“*”号围住了 15 个点；因此面积为 15。
                 </p>
                 <pre>
                     <code class="language-none">
@@ -332,8 +333,8 @@
                 </pre>
                 <p>
                     [题目分析与解答]<br>
-                    这道题目来源于DFS下的分类，但是有一种取巧的方法可以参考。<br>
-                    由于整个数组大小固定，所以我们可以在整个数组外面包围一圈其他数字，然后对于每一个0，判断其四周(上下左右四个方向)是否有这个数字；如果有，就把0更改为这个数字，如果没有，则不变。最后，统计0的个数就能得到答案了，就像这样：
+                    这道题目来源于 DFS 下的分类，但是有一种取巧的方法可以参考。<br>
+                    由于整个数组大小固定，所以我们可以在整个数组外面包围一圈其他数字，然后对于每一个 0，判断其四周(上下左右四个方向)是否有这个数字；如果有，就把 0 更改为这个数字，如果没有，则不变。最后，统计 0 的个数就能得到答案了，就像这样：
                 </p>
                 <pre>
                     <code class="language-none">
@@ -419,7 +420,7 @@
                         }
                     </code>
                 </pre>
-                <p>其实虽然这里没有应用DFS或BFS算法，但是其中是有一定搜索思想的体现的。</p>
+                <p>其实虽然这里没有应用 DFS 或 BFS 算法，但是其中是有一定搜索思想的体现的。</p>
             </div>
         </main>
     </div>

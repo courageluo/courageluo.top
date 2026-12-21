@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="欢迎来到我的个人网站！这里有一些有趣的小游戏与各个领域的博客文章。">
     <title>Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/">
@@ -22,11 +33,11 @@
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <!-- 将外部CSS文件链接到HTML文档 -->
-    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/fonts.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" href="/assets/css/2048.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
+    <!-- 内部CSS文件 -->
     <style>
         /* 背景图片设置 */
         .background-layer {
@@ -103,15 +114,16 @@
             }
         }
     </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2NPVKKHWNW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-2NPVKKHWNW');
-</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2NPVKKHWNW"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-2NPVKKHWNW');
+    </script>
 </head>
 
 <body>
@@ -126,7 +138,6 @@
         
             <!-- 按钮整体 -->
             <div class="button-set">
-                <!-- 上面两个按钮 -->
                 <div class="button-set-top">
                     <a id="button1" class="button-link" href="/pages/guessnum.html">玩玩猜数游戏</a>
                     <a id="button2" class="button-link" href="/pages/factorize.html">练习因式分解</a>
@@ -189,7 +200,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

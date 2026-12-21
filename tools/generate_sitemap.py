@@ -24,14 +24,12 @@ STATIC_PAGES = [
     ("pages/settings.html", None),
 ]
 
-
 def iso_date(modified):
     m = re.match(r"\s*(\d{4})\.(\d{2})\.(\d{2})\s+(\d{2}):(\d{2})", modified)
     if not m:
         return None
     y, mo, d, hh, mm = m.groups()
     return f"{y}-{mo}-{d}T{hh}:{mm}:00+08:00"
-
 
 def main():
     articles = json.loads((ROOT / "blog" / "articles.json").read_text(encoding="utf-8"))
@@ -78,7 +76,6 @@ def main():
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
     print(f"Generated sitemap.xml ({len(entries)} URLs) and robots.txt.")
-
 
 if __name__ == "__main__":
     main()

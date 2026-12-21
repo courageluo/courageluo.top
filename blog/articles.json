@@ -3,144 +3,276 @@
         "url": "posts/0001.contest-1009-div-2/",
         "title": "Contest 1009 - 下北泽奥林匹克信息雷厉风行科普赛 (Div. 2 场) 部分题解 - NZOJ",
         "modified": "2024.02.19 15:03",
-        "category": "C++ 比赛题解"
+        "category": "C++ 比赛题解",
+        "tags": [
+            "C++",
+            "题解"
+        ]
     },
     {
         "url": "posts/0002.search-trace-algo/",
         "title": "搜索与回溯算法",
         "modified": "2024.02.20 20:56",
-        "category": "C++ 学习记录"
+        "category": "C++ 学习记录",
+        "tags": [
+            "C++",
+            "算法",
+            "搜索",
+            "回溯"
+        ]
     },
     {
         "url": "posts/0003.jquery-clock/",
         "title": "借用 jQuery 实现的时钟",
         "modified": "2024.04.21 14:49",
-        "category": "Web 开发实践"
+        "category": "Web 开发实践",
+        "tags": [
+            "Web",
+            "jQuery",
+            "时钟"
+        ]
     },
     {
         "url": "posts/0004.math-review/",
         "title": "数学知识点记录（一）",
         "modified": "2025.02.06 23:13",
-        "category": "文化课学习记录"
+        "category": "文化课学习记录",
+        "tags": [
+            "数学",
+            "函数",
+            "向量",
+            "立体几何",
+            "复数"
+        ]
     },
     {
         "url": "posts/0005.cpp-system/",
         "title": "C++ 中的 system 函数",
         "modified": "2024.03.16 21:37",
-        "category": "C++ 学习记录"
+        "category": "C++ 学习记录",
+        "tags": [
+            "C++",
+            "Windows",
+            "系统函数"
+        ]
     },
     {
         "url": "posts/0006.contest-1011/",
         "title": "Contest 1011 - 2024 年 4 月测试题解 - NZOJ",
         "modified": "2024.04.20 18:44",
-        "category": "C++ 比赛题解"
+        "category": "C++ 比赛题解",
+        "tags": [
+            "C++",
+            "题解",
+            "KaTeX"
+        ]
     },
     {
         "url": "posts/0007.file-read/",
         "title": "网页端读取文件",
         "modified": "2024.08.07 23:43",
-        "category": "Web 开发实践"
+        "category": "Web 开发实践",
+        "tags": [
+            "Web",
+            "JavaScript",
+            "文件读取"
+        ]
     },
     {
         "url": "posts/0008.notes-graph/",
         "title": "图论",
         "modified": "2024.07.24 12:50",
-        "category": "C++ 学习记录"
+        "category": "C++ 学习记录",
+        "tags": [
+            "C++",
+            "算法",
+            "图论",
+            "PDF"
+        ]
     },
     {
         "url": "posts/0009.idianjiao-script/",
         "title": "艾点教听力答案显示脚本",
         "modified": "2025.05.02 23:33",
-        "category": "Web 开发实践"
+        "category": "Web 开发实践",
+        "tags": [
+            "Web",
+            "JavaScript",
+            "油猴脚本"
+        ]
     },
     {
         "url": "posts/0010.oi-optimize/",
         "title": "OI 中的骗分和禁赛级优化方案",
         "modified": "2024.08.08 14:21",
-        "category": "C++ 学习记录"
+        "category": "C++ 学习记录",
+        "tags": [
+            "C++",
+            "优化",
+            "OI"
+        ]
     },
     {
         "url": "posts/0011.music-player/",
         "title": "简易音乐播放器",
         "modified": "2025.02.22 18:17",
-        "category": "Web 开发实践"
+        "category": "Web 开发实践",
+        "tags": [
+            "Web",
+            "JavaScript",
+            "HTML"
+        ]
     },
     {
         "url": "posts/0012.oled-decompress/",
         "title": "0.91' OLED 显示被压缩解决方案",
         "modified": "2024.08.14 10:29",
-        "category": "小工具与备忘手册"
+        "category": "小工具与备忘手册",
+        "tags": [
+            "嵌入式",
+            "C",
+            "OLED",
+            "图像"
+        ]
     },
     {
         "url": "posts/0013.lrc-highlight/",
         "title": "在 MT 管理器中高亮 lrc 文件",
         "modified": "2024.08.20 22:37",
-        "category": "小工具与备忘手册"
+        "category": "小工具与备忘手册",
+        "tags": [
+            "Web",
+            "语法高亮",
+            "正则表达式",
+            "Prism"
+        ]
     },
     {
         "url": "posts/0014.termux-signal-9/",
         "title": "解决 Termux 的 Signal 9 错误",
         "modified": "2024.08.26 23:57",
-        "category": "小工具与备忘手册"
+        "category": "小工具与备忘手册",
+        "tags": [
+            "Android",
+            "Termux",
+            "ADB"
+        ]
     },
     {
         "url": "posts/0015.lower-readability/",
         "title": "降低程序可读性的方法",
         "modified": "2024.10.12 19:14",
-        "category": "C++ 学习记录"
+        "category": "C++ 学习记录",
+        "tags": [
+            "C++",
+            "代码风格",
+            "算法"
+        ]
     },
     {
         "url": "posts/0016.drawing-board/",
         "title": "简易画板",
         "modified": "2024.11.24 10:59",
-        "category": "Web 开发实践"
+        "category": "Web 开发实践",
+        "tags": [
+            "Web",
+            "JavaScript",
+            "Canvas"
+        ]
     },
     {
         "url": "posts/0017.math-review-2/",
         "title": "数学知识点记录（二）",
         "modified": "2026.02.06 22:44",
-        "category": "文化课学习记录"
+        "category": "文化课学习记录",
+        "tags": [
+            "数学",
+            "向量",
+            "圆锥曲线",
+            "概率统计",
+            "导数"
+        ]
     },
     {
         "url": "posts/0018.debate-timer/",
         "title": "辩论用计时器",
         "modified": "2024.11.17 00:52",
-        "category": "Web 开发实践"
+        "category": "Web 开发实践",
+        "tags": [
+            "Web",
+            "JavaScript",
+            "HTML",
+            "计时器"
+        ]
     },
     {
         "url": "posts/0019.isrc-reference/",
         "title": "ISRC 编码参考手册",
         "modified": "2025.01.18 23:56",
-        "category": "小工具与备忘手册"
+        "category": "小工具与备忘手册",
+        "tags": [
+            "手册",
+            "ISRC",
+            "PDF"
+        ]
     },
     {
         "url": "posts/0020.phigros-reference/",
         "title": "Phigros 曲目参考手册",
         "modified": "2026.02.13 08:22",
-        "category": "小工具与备忘手册"
+        "category": "小工具与备忘手册",
+        "tags": [
+            "手册",
+            "Phigros",
+            "音乐游戏",
+            "数据"
+        ]
     },
     {
         "url": "posts/0021.wjx-script/",
         "title": "问卷星脚本",
         "modified": "2026.02.22 08:01",
-        "category": "Web 开发实践"
+        "category": "Web 开发实践",
+        "tags": [
+            "Web",
+            "JavaScript",
+            "脚本"
+        ]
     },
     {
         "url": "posts/0022.reading-sharing/",
         "title": "文学类文本阅读情感/形象类题目分析",
         "modified": "2026.03.14 12:14",
-        "category": "文化课学习记录"
+        "category": "文化课学习记录",
+        "tags": [
+            "语文",
+            "文学",
+            "PDF"
+        ]
     },
     {
         "url": "posts/0023.esc-p-lq-630k/",
         "title": "用 ESC/P 指令集驱动 Epson LQ-630K 针式打印机",
         "modified": "2026.08.12 20:55",
-        "category": "小工具与备忘手册"
+        "category": "小工具与备忘手册",
+        "tags": [
+            "Python",
+            "打印机",
+            "ESC/P",
+            "硬件",
+            "KaTeX"
+        ]
     },
     {
         "url": "posts/0024.math-review-3/",
         "title": "数学知识点记录（三）",
         "modified": "2026.12.20 11:47",
-        "category": "文化课学习记录"
+        "category": "文化课学习记录",
+        "tags": [
+            "数学",
+            "极限",
+            "微积分",
+            "积分"
+        ]
     }
 ]

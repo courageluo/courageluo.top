@@ -8,11 +8,9 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
-
 
 def main():
     handler = functools.partial(QuietHandler, directory=str(ROOT))
@@ -28,6 +26,7 @@ def main():
     urls += [
         "/assets/css/base.css",
         "/assets/css/fonts.css",
+        "/assets/css/fonts-21.css",
         "/assets/css/layout.css",
         "/assets/fonts/subsets/jiangchenghei-10-01.woff2",
         "/assets/fonts/subsets/smileysans-01.woff2",
@@ -38,6 +37,7 @@ def main():
         "/assets/js/settings.js",
         "/assets/js/guessnum.js",
         "/assets/js/factorize.js",
+        "/assets/js/infotest.js",
         "/assets/css/footer.css",
         "/assets/css/article.css",
         "/partials/footer.html",
@@ -62,7 +62,6 @@ def main():
             print(f"  {u}: {e}")
         raise SystemExit(1)
     print(f"Smoke test OK: {len(urls)} URLs returned 200.")
-
 
 if __name__ == "__main__":
     main()

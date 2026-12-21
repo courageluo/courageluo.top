@@ -4,7 +4,6 @@ Usage (run after editing article text or changing Chinese source fonts):
     pip install fonttools brotli
     python tools/subset_fonts.py
 
-The generated CSS and woff2 files are committed, so the website itself has no build step.
 Source fonts stay in assets/fonts/ for future regeneration; pages only load files from
 assets/fonts/subsets/.
 """
@@ -21,7 +20,10 @@ from fontTools.ttLib import TTFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "assets" / "fonts"
 OUT_DIR = FONT_DIR / "subsets"
-CSS_PATH = ROOT / "assets" / "css" / "fonts.css"
+CSS_PATHS = {
+    "main": ROOT / "assets" / "css" / "fonts.css",
+    "optional": ROOT / "assets" / "css" / "fonts-21.css",
+}
 
 FONTS = [
     {"source": "JiangChengHei-500W.woff2", "prefix": "jiangchenghei-10", "family": "JiangChengHei"},
@@ -32,13 +34,11 @@ FONTS = [
 FIRST_CHUNKS = [300, 500]  # next chunk takes all remaining corpus characters
 REST_CHUNK_SIZE = 2000
 
-
 def count_text(text, freq):
     for ch in text:
         if ch in "\r\n\t":
             continue
         freq[ord(ch)] += 1
-
 
 def collect_frequency():
     freq = collections.Counter()
@@ -77,7 +77,6 @@ def collect_frequency():
         count_text(data_dat.read_text(encoding="utf-8", errors="ignore"), freq)
     return freq
 
-
 def make_ranges(codepoints):
     cps = sorted(codepoints)
     parts = []
@@ -101,7 +100,6 @@ def make_ranges(codepoints):
         out.append(fmt(a) if a == b else f"U+{a:04X}-{b:04X}")
     return ", ".join(out)
 
-
 def build_chunks(cps, freq):
     cps = set(cps)
     used = sorted((c for c in cps if c in freq), key=lambda c: (-freq[c], c))
@@ -119,17 +117,20 @@ def build_chunks(cps, freq):
         chunks.append(remaining[i:i + REST_CHUNK_SIZE])
     return chunks
 
-
 def main():
     freq = collect_frequency()
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    css_blocks = ["/* 由 tools/subset_fonts.py 生成，请勿手动修改 */", ""]
+    css_blocks = {
+        "main": ["/* 由 tools/subset_fonts.py 生成，请勿手动修改 */", ""],
+        "optional": ["/* 江城黑体 2.1 按需加载分片，由 tools/subset_fonts.py 生成 */", ""],
+    }
     summary = []
 
     for conf in FONTS:
+        target_css = css_blocks["optional" if conf["family"] == "JiangChengHei21" else "main"]
         src = FONT_DIR / conf["source"]
         font = TTFont(src)
         original_cmap = set(font.getBestCmap())
@@ -178,13 +179,13 @@ def main():
 
                 if not range_cps:
                     continue
-                css_blocks.append("@font-face {")
-                css_blocks.append(f"    font-family: {conf['family']};")
-                css_blocks.append(f"    src: url('/assets/fonts/subsets/{out_name}') format('woff2');")
-                css_blocks.append("    font-display: swap;")
-                css_blocks.append(f"    unicode-range: {make_ranges(range_cps)};")
-                css_blocks.append("}")
-                css_blocks.append("")
+                target_css.append("@font-face {")
+                target_css.append(f"    font-family: {conf['family']};")
+                target_css.append(f"    src: url('/assets/fonts/subsets/{out_name}') format('woff2');")
+                target_css.append("    font-display: swap;")
+                target_css.append(f"    unicode-range: {make_ranges(range_cps)};")
+                target_css.append("}")
+                target_css.append("")
         finally:
             tmp_ttf.unlink(missing_ok=True)
 
@@ -193,12 +194,13 @@ def main():
             raise RuntimeError(f"{conf['source']}: {len(missing)} codepoints not covered")
         summary.append((conf["prefix"], len(chunks), total_size, src.stat().st_size))
 
-    CSS_PATH.write_text("\r\n".join(css_blocks) + "\r\n", encoding="utf-8", newline="")
+    for key, path in CSS_PATHS.items():
+        path.write_text("\r\n".join(css_blocks[key]) + "\r\n", encoding="utf-8", newline="")
     print("Generated font subsets:")
     for prefix, count, size, orig in summary:
         print(f"  {prefix}: {count} chunks, {size/1024:.0f} KB (original {orig/1024:.0f} KB)")
-    print(f"CSS: {CSS_PATH.relative_to(ROOT)} ({CSS_PATH.stat().st_size/1024:.0f} KB)")
-
+    for key, path in CSS_PATHS.items():
+        print(f"CSS [{key}]: {path.relative_to(ROOT)} ({path.stat().st_size/1024:.0f} KB)")
 
 if __name__ == "__main__":
     main()

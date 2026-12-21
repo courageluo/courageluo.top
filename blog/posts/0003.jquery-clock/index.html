@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这个页面是一个简易的时钟，借用了 jQuery 来简化一些操作。">
     <title>借用 jQuery 实现的时钟 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0003.jquery-clock/">
@@ -74,10 +85,16 @@
 
 
         @media (prefers-color-scheme: dark) {
-                        a {
+html:not([data-theme="light"]) a {
                 color: #c1c1c1;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #c1c1c1;
+            }
+        
 
         @font-face {
             font-family: time;
@@ -325,6 +342,7 @@
             }
         });
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

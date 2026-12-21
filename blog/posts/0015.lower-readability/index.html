@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这篇文章介绍了如何降低 C++ 程序的可读性，包含了使用更加不合理的编码习惯、以及滥用语言特性等方法。">
     <title>降低程序可读性的方法 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0015.lower-readability/">
@@ -36,10 +47,16 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #12efef;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #12efef;
+            }
+        
     </style>
 </head>
 
@@ -535,6 +552,7 @@
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/article.js" defer></script>
     <script src="/libs/prismjs/prism.js"></script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

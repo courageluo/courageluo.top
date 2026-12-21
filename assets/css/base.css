@@ -20,10 +20,16 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-    html {
+html:not([data-theme="light"]) {
         background-color: var(--bg-color-dark);
     }
+
 }
+
+html[data-theme="dark"] {
+        background-color: var(--bg-color-dark);
+    }
+
 
 html {
     height: 100%;
@@ -59,11 +65,18 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-    body {
+html:not([data-theme="light"]) body {
         background-color: var(--bg-color-dark);
         color: var(--text-color-dark);
     }
+
 }
+
+html[data-theme="dark"] body {
+        background-color: var(--bg-color-dark);
+        color: var(--text-color-dark);
+    }
+
 
 /* 给标题一点小震撼 */
 h1 {
@@ -213,15 +226,22 @@ input, button, .button-link {
 }
 
 @media (prefers-color-scheme: dark) {
-    .rounded-box1 {
+html:not([data-theme="light"]) .rounded-box1 {
         border: 1.5px solid #5f5f5f15;
-    }
-
-    .rounded-box2, .rounded-box3, .rounded-box3p, .rounded-box4, .rounded-box5, .rounded-box6, .rounded-box7 {
+    }html:not([data-theme="light"]) .rounded-box2, html:not([data-theme="light"]) .rounded-box3, html:not([data-theme="light"]) .rounded-box3p, html:not([data-theme="light"]) .rounded-box4, html:not([data-theme="light"]) .rounded-box5, html:not([data-theme="light"]) .rounded-box6, html:not([data-theme="light"]) .rounded-box7 {
         color: #efefef;
         border: 1.5px solid #22222235;
     }
+
 }
+
+html[data-theme="dark"] .rounded-box1 {
+        border: 1.5px solid #5f5f5f15;
+    }html[data-theme="dark"] .rounded-box2, html[data-theme="dark"] .rounded-box3, html[data-theme="dark"] .rounded-box3p, html[data-theme="dark"] .rounded-box4, html[data-theme="dark"] .rounded-box5, html[data-theme="dark"] .rounded-box6, html[data-theme="dark"] .rounded-box7 {
+        color: #efefef;
+        border: 1.5px solid #22222235;
+    }
+
 
 /* 白天模式下的按钮颜色 */
 button, .button-link {
@@ -233,11 +253,18 @@ button, .button-link {
 
 /* 夜晚模式下的按钮颜色 */
 @media (prefers-color-scheme: dark) {
-    button, .button-link {
+html:not([data-theme="light"]) button, html:not([data-theme="light"]) .button-link {
         background-color: #2c3e50; /* 深蓝色背景 */
         color: #dddddd; /* 浅灰色文字 */
     }
+
 }
+
+html[data-theme="dark"] button, html[data-theme="dark"] .button-link {
+        background-color: #2c3e50; /* 深蓝色背景 */
+        color: #dddddd; /* 浅灰色文字 */
+    }
+
 
 /* 白天模式下的输入框颜色 */
 input {
@@ -247,9 +274,69 @@ input {
 
 /* 夜晚模式下的输入框颜色 */
 @media (prefers-color-scheme: dark) {
-    input {
+html:not([data-theme="light"]) input {
         background-color: #0E2A47; /* 深蓝色背景 */
         color: #aaaaaa; /* 浅灰文字 */
+    }
+
+}
+
+html[data-theme="dark"] input {
+        background-color: #0E2A47; /* 深蓝色背景 */
+        color: #aaaaaa; /* 浅灰文字 */
+    }
+
+
+/* 文章底部上一篇 / 下一篇导航 */
+.post-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background-color: rgba(100, 107, 140, 0.25);
+    border: 1.5px solid #97979735;
+    backdrop-filter: blur(2px);
+    line-height: 1.6;
+}
+
+.post-nav a {
+    color: inherit;
+    text-decoration: none;
+    flex: 1 1 220px;
+}
+
+.post-nav a:last-child {
+    text-align: right;
+}
+
+.post-nav a:hover {
+    text-decoration: underline;
+}
+
+.post-nav-placeholder {
+    visibility: hidden;
+    flex: 1 1 220px;
+}
+
+/* 切换主题时的短暂过渡，避免颜色突变刺眼 */
+html.theme-transition,
+html.theme-transition body,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, fill 0.25s ease, stroke 0.25s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.theme-transition,
+    html.theme-transition body,
+    html.theme-transition *,
+    html.theme-transition *::before,
+    html.theme-transition *::after {
+        transition: none !important;
     }
 }
 
@@ -288,20 +375,28 @@ input {
 }
 
 @media (prefers-color-scheme: dark) {
-    .toast {
+html:not([data-theme="light"]) .toast {
         background-color: #1d2031;
         border: #074860 1.5px solid;
         color: #ffffff;
-    }
-
-    .toast.toast-success {
+    }html:not([data-theme="light"]) .toast.toast-success {
         border-color: #4caf7d;
-    }
-
-    .toast.toast-error {
+    }html:not([data-theme="light"]) .toast.toast-error {
         border-color: #e57368;
     }
+
 }
+
+html[data-theme="dark"] .toast {
+        background-color: #1d2031;
+        border: #074860 1.5px solid;
+        color: #ffffff;
+    }html[data-theme="dark"] .toast.toast-success {
+        border-color: #4caf7d;
+    }html[data-theme="dark"] .toast.toast-error {
+        border-color: #e57368;
+    }
+
 
 /* 自定义字体样式的字体名（分片字体见 fonts.css） */
 @font-face {

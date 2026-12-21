@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这是一个用于辩论赛的倒计时器，支持修改辩题、独立计时、自由分配与自由辩论计时等功能。">
     <title>辩论用计时器 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0018.debate-timer/">
@@ -593,6 +604,7 @@
             }
         }
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

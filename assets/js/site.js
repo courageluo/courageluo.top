@@ -89,8 +89,73 @@ document.addEventListener('DOMContentLoaded', function() {
     applySettings();
 });
 
+let font21CssPromise = null;
+
+function ensureFont21Css() {
+    if (document.getElementById('font-21-css')) {
+        return Promise.resolve();
+    }
+    if (!font21CssPromise) {
+        font21CssPromise = new Promise(resolve => {
+            const link = document.createElement('link');
+            link.id = 'font-21-css';
+            link.rel = 'stylesheet';
+            link.href = '/assets/css/fonts-21.css';
+            link.onload = () => resolve();
+            link.onerror = () => {
+                console.error('江城黑体 2.1 字体样式表加载失败');
+                resolve();
+            };
+            document.head.appendChild(link);
+        });
+    }
+    return font21CssPromise;
+}
+
+// 主题设置：system / light / dark
+function getThemeSetting() {
+    const theme = localStorage.getItem('theme');
+    return (theme === 'light' || theme === 'dark') ? theme : 'system';
+}
+
+function getEffectiveTheme() {
+    const setting = getThemeSetting();
+    if (setting === 'system') {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return setting;
+}
+
+let themeTransitionTimer = null;
+let lastAppliedTheme = null;
+
+function applyTheme() {
+    const setting = getThemeSetting();
+    if (setting === 'system') {
+        document.documentElement.removeAttribute('data-theme');
+    } else {
+        document.documentElement.dataset.theme = setting;
+    }
+
+    const effectiveTheme = getEffectiveTheme();
+    if (lastAppliedTheme !== null && lastAppliedTheme !== effectiveTheme) {
+        document.documentElement.classList.add('theme-transition');
+        clearTimeout(themeTransitionTimer);
+        themeTransitionTimer = setTimeout(() => {
+            document.documentElement.classList.remove('theme-transition');
+        }, 300);
+    }
+    lastAppliedTheme = effectiveTheme;
+
+    const isDark = effectiveTheme === 'dark';
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+        meta.setAttribute('content', isDark ? '#1d446b' : '#bcd5da');
+    });
+}
+
 // 动态应用设置
 function applySettings() {
+    applyTheme();
     const defaultBgLight = getDefaultBgLight();
     const defaultBgDark = getDefaultBgDark();
     const bgType = localStorage.getItem('bgType') || 'default';
@@ -156,6 +221,10 @@ function applySettings() {
 
         const fonts = await Promise.all(fontValues.map(loadWebFont));
 
+        if (fontValues.includes('JiangChengHei21') || fonts.includes('JiangChengHei21')) {
+            await ensureFont21Css();
+        }
+
         if (externalValues.length > 0) {
             const failedCount = fontValues.filter((value, i) => value && value.startsWith('http') && !fonts[i]).length;
             if (failedCount > 0) {
@@ -187,11 +256,13 @@ function applySettings() {
         document.body.insertBefore(bgLayer, document.body.firstChild);
     }
 
+    const isDark = getEffectiveTheme() === 'dark';
+
     if (bgType === 'solid') {
         bgLayer.style.display = 'none';
         const bgColorLight = localStorage.getItem('bgColorLight') || '#bcd5da';
         const bgColorDark = localStorage.getItem('bgColorDark') || '#1d446b';
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        if (isDark) {
             document.body.style.backgroundColor = bgColorDark;
             document.documentElement.style.backgroundColor = bgColorDark;
         } else {
@@ -200,7 +271,7 @@ function applySettings() {
         }
     } else {
         bgLayer.style.display = 'block';
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        if (isDark) {
             bgLayer.style.backgroundImage = `url(${defaultBgDark})`;
         } else {
             bgLayer.style.backgroundImage = `url(${defaultBgLight})`;
@@ -246,6 +317,11 @@ function getDefaultBg(mode) {
 
 // 应用深色设置
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings);
+window.addEventListener('storage', function (event) {
+    if (event.key === null || event.key === 'theme') {
+        applySettings();
+    }
+});
 
 // 消息显示（支持 info / success / error / loading）
 let toastTimer = null;

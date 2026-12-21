@@ -13,12 +13,22 @@
     const errorText = byId('errorText');
     const rangeText = byId('rangeText');
     const hint = byId('hint');
+    const bestRecordText = byId('bestRecordText');
     const feedback = byId('feedback');
     const feedbackContainer = byId('feedbackContainer');
     const gameOverBox = byId('gameOverBox');
     const endGameDisplay = byId('endGameDisplay');
+    const playAgainButton = byId('playAgainButton');
 
     if (!userGuess || !submitButton) return;
+
+    const STORAGE_KEYS = {
+        best: 'guessnumBestByRange',
+        streak: 'guessnumFirstTryStreak',
+        method: 'guessnumRandomMethod',
+        range: 'guessnumRange'
+    };
+    const VALID_METHODS = ['crypto', 'mathRandom', 'randomOrg'];
 
     let rangeMin = 1;
     let rangeMax = 100;
@@ -31,6 +41,10 @@
     let settingsOpen = false;
     let settingsTimer = null;
     let gameOverTimer = null;
+    let roundStartTime = 0;
+    let lastFocusedBeforeSettings = null;
+    let bestByRange = {};
+    let firstTryStreak = 0;
 
     function notify(message, options) {
         if (typeof showToast === 'function') {
@@ -45,6 +59,50 @@
         if (text === '') return null;
         const number = Number(text);
         return Number.isSafeInteger(number) ? number : null;
+    }
+
+    function readJSON(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+        } catch (error) {
+            return fallback;
+        }
+    }
+
+    function saveJSON(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+            console.warn('本地存储写入失败:', error);
+        }
+    }
+
+    function currentRangeKey() {
+        return `${rangeMin}:${rangeMax}`;
+    }
+
+    function updateBestRecordDisplay() {
+        if (!bestRecordText) return;
+        const best = bestByRange[currentRangeKey()];
+        bestRecordText.textContent = Number.isInteger(best) ? `${best} 次` : '暂无';
+    }
+
+    function loadSavedSettings() {
+        const savedRange = readJSON(STORAGE_KEYS.range, null);
+        if (savedRange && Number.isSafeInteger(savedRange.min) && Number.isSafeInteger(savedRange.max) &&
+            savedRange.min < savedRange.max && savedRange.max - savedRange.min <= 1000000000) {
+            rangeMin = savedRange.min;
+            rangeMax = savedRange.max;
+        }
+        const savedMethod = localStorage.getItem(STORAGE_KEYS.method);
+        if (VALID_METHODS.includes(savedMethod)) {
+            randomMethod.value = savedMethod;
+        }
+        const savedBest = readJSON(STORAGE_KEYS.best, {});
+        bestByRange = (savedBest && typeof savedBest === 'object' && !Array.isArray(savedBest)) ? savedBest : {};
+        const savedStreak = Number(localStorage.getItem(STORAGE_KEYS.streak));
+        firstTryStreak = Number.isFinite(savedStreak) && savedStreak > 0 ? Math.floor(savedStreak) : 0;
     }
 
     // Math.random
@@ -111,7 +169,6 @@
                 return getRandomIntInclusiveCrypto(a, b);
             }
         }
-        // 默认使用 Crypto API
         return getRandomIntInclusiveCrypto(a, b);
     }
 
@@ -140,11 +197,32 @@
         feedbackContainer.style.display = 'none';
     }
 
+    function getFocusable(container) {
+        return Array.from(container.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])'))
+            .filter(el => !el.disabled && el.getClientRects().length > 0);
+    }
+
+    function trapFocus(event, container) {
+        if (event.key !== 'Tab') return;
+        const items = getFocusable(container);
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+
     function showGameOverBox() {
         clearTimeout(gameOverTimer);
         gameOverBox.style.display = 'block';
         requestAnimationFrame(() => {
             gameOverBox.style.opacity = '1';
+            if (playAgainButton) playAgainButton.focus();
         });
     }
 
@@ -156,7 +234,7 @@
         }, 300);
     }
 
-    async function startNewSecret() {
+    async function startNewSecret(shouldFocusInput = false) {
         const token = ++generation;
         secret = null;
         setBusy(true);
@@ -174,6 +252,9 @@
         } finally {
             if (token === generation) {
                 setBusy(false);
+                if (shouldFocusInput && !isGameOver) {
+                    userGuess.focus();
+                }
             }
         }
     }
@@ -181,17 +262,16 @@
     function startRound(focusInput = true) {
         checkCount = 0;
         isGameOver = false;
+        roundStartTime = Date.now();
         userGuess.value = '';
         userGuess.min = String(rangeMin);
         userGuess.max = String(rangeMax);
         updateRangeText();
+        updateBestRecordDisplay();
         resetHint();
         hideFeedback();
         hideGameOverBox();
-        startNewSecret();
-        if (focusInput) {
-            userGuess.focus();
-        }
+        startNewSecret(focusInput);
     }
 
     function checkGuess() {
@@ -218,11 +298,40 @@
         if (guess === secret) {
             checkCount += 1;
             isGameOver = true;
+            const elapsedSeconds = Math.max(0, Math.round((Date.now() - roundStartTime) / 1000));
+
+            const key = currentRangeKey();
+            const previousBest = bestByRange[key];
+            const isNewBest = !Number.isInteger(previousBest) || checkCount < previousBest;
+            if (isNewBest) {
+                bestByRange[key] = checkCount;
+                saveJSON(STORAGE_KEYS.best, bestByRange);
+            }
+            updateBestRecordDisplay();
+
+            if (checkCount === 1) {
+                firstTryStreak += 1;
+            } else {
+                firstTryStreak = 0;
+            }
+            try {
+                localStorage.setItem(STORAGE_KEYS.streak, String(firstTryStreak));
+            } catch (error) {
+                console.warn('本地存储写入失败:', error);
+            }
+
             hint.textContent = `答案数字为 ${secret}`;
             showFeedback('恭喜你，猜测正确！');
-            endGameDisplay.textContent = `猜测正确，你共猜了 ${checkCount} 次。`;
+            let resultText = `猜测正确，你共猜了 ${checkCount} 次，用时 ${elapsedSeconds} 秒。`;
+            if (isNewBest) {
+                resultText += '新纪录！';
+            }
+            if (firstTryStreak > 0) {
+                resultText += ` 一次猜中连胜：${firstTryStreak} 次。`;
+            }
+            endGameDisplay.textContent = resultText;
             showGameOverBox();
-            notify('恭喜你，猜测正确！', { type: 'success' });
+            notify(isNewBest ? '恭喜你，猜测正确！新纪录！' : '恭喜你，猜测正确！', { type: 'success' });
             userGuess.value = '';
         } else {
             checkCount += 1;
@@ -253,23 +362,33 @@
 
     function openSettings() {
         clearTimeout(settingsTimer);
+        lastFocusedBeforeSettings = document.activeElement;
         settingsOpen = true;
         minInput.value = rangeMin;
         maxInput.value = rangeMax;
         errorText.textContent = '';
         settingsBox.style.display = 'block';
         requestAnimationFrame(() => {
+            if (!settingsOpen) return;
             settingsBox.style.opacity = '1';
+            minInput.focus();
         });
     }
 
-    function closeSettings() {
+    function closeSettings(restoreFocus = true) {
+        if (!settingsOpen) return;
         settingsOpen = false;
         clearTimeout(settingsTimer);
         settingsBox.style.opacity = '0';
         settingsTimer = setTimeout(() => {
             settingsBox.style.display = 'none';
         }, 300);
+        if (restoreFocus) {
+            const target = lastFocusedBeforeSettings && document.contains(lastFocusedBeforeSettings)
+                ? lastFocusedBeforeSettings
+                : settingsIcon;
+            if (target) target.focus();
+        }
     }
 
     function toggleSettings() {
@@ -298,6 +417,12 @@
         errorText.textContent = '';
         rangeMin = newMin;
         rangeMax = newMax;
+        saveJSON(STORAGE_KEYS.range, { min: rangeMin, max: rangeMax });
+        try {
+            localStorage.setItem(STORAGE_KEYS.method, randomMethod.value);
+        } catch (error) {
+            console.warn('本地存储写入失败:', error);
+        }
         closeSettings();
         notify(`设置已应用：${rangeMin} 到 ${rangeMax}`, { type: 'success' });
         startRound();
@@ -310,9 +435,21 @@
         maxInput.value = '100';
         randomMethod.value = 'crypto';
         errorText.textContent = '';
+        try {
+            localStorage.removeItem(STORAGE_KEYS.range);
+            localStorage.removeItem(STORAGE_KEYS.method);
+        } catch (error) {
+            console.warn('本地存储写入失败:', error);
+        }
         closeSettings();
         notify('已重置为 1 到 100', { type: 'success' });
         startRound();
+    }
+
+    function restartFromGameOver() {
+        if (gameOverBox.style.display === 'block') {
+            startRound();
+        }
     }
 
     // 事件绑定
@@ -320,11 +457,19 @@
     toggleButton.addEventListener('click', toggleRules);
     settingsIcon.addEventListener('click', toggleSettings);
     byId('applySettingsButton').addEventListener('click', applySettings);
-    byId('cancelSettingsButton').addEventListener('click', toggleSettings);
+    byId('cancelSettingsButton').addEventListener('click', () => closeSettings());
     byId('resetGameButton').addEventListener('click', resetGameButton);
-    byId('playAgainButton').addEventListener('click', () => startRound());
+    if (playAgainButton) playAgainButton.addEventListener('click', () => startRound());
     byId('backHome').addEventListener('click', function () {
         window.location.href = '/';
+    });
+
+    randomMethod.addEventListener('change', function () {
+        try {
+            localStorage.setItem(STORAGE_KEYS.method, this.value);
+        } catch (error) {
+            console.warn('本地存储写入失败:', error);
+        }
     });
 
     userGuess.addEventListener('keydown', function (event) {
@@ -344,11 +489,32 @@
     });
 
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && settingsOpen) {
+        if (event.key === 'Escape') {
+            if (settingsOpen) {
+                closeSettings();
+            } else {
+                restartFromGameOver();
+            }
+        } else if (event.key === 'Tab') {
+            if (settingsOpen) {
+                trapFocus(event, settingsBox);
+            } else if (gameOverBox.style.display === 'block') {
+                trapFocus(event, gameOverBox);
+            }
+        }
+    });
+
+    document.addEventListener('pointerdown', function (event) {
+        if (settingsOpen && !settingsBox.contains(event.target) && !settingsIcon.contains(event.target)) {
             closeSettings();
+            return;
+        }
+        if (gameOverBox.style.display === 'block' && !gameOverBox.contains(event.target)) {
+            startRound();
         }
     });
 
     // 初始化
+    loadSavedSettings();
     startRound(false);
 })();

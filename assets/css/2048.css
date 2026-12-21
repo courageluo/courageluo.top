@@ -68,12 +68,20 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .score-container, .best-container {
+html:not([data-theme="light"]) .score-container, html:not([data-theme="light"]) .best-container {
         background: #0c2641;
         border: #1c538e solid 1.5px;
         color: #efefef;
     }
+
 }
+
+html[data-theme="dark"] .score-container, html[data-theme="dark"] .best-container {
+        background: #0c2641;
+        border: #1c538e solid 1.5px;
+        color: #efefef;
+    }
+
 
 .score-container:after, .best-container:after {
     position: absolute;
@@ -103,10 +111,16 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .score-container .score-addition, .best-container .score-addition {
+html:not([data-theme="light"]) .score-container .score-addition, html:not([data-theme="light"]) .best-container .score-addition {
         color: #ffffffd0;
     }
+
 }
+
+html[data-theme="dark"] .score-container .score-addition, html[data-theme="dark"] .best-container .score-addition {
+        color: #ffffffd0;
+    }
+
 
 .score-container:after {
     content: "当前";
@@ -201,11 +215,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .game-container {
+html:not([data-theme="light"]) .game-container {
         background: #113358;
         border: #194a7f solid 1.5px;
     }
+
 }
+
+html[data-theme="dark"] .game-container {
+        background: #113358;
+        border: #194a7f solid 1.5px;
+    }
+
 
 .game-message {
     display: none;
@@ -228,10 +249,16 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .game-message {
+html:not([data-theme="light"]) .game-message {
         background: rgba(33, 31, 31, 0.72);
     }
+
 }
+
+html[data-theme="dark"] .game-message {
+        background: rgba(33, 31, 31, 0.72);
+    }
+
 
 .game-message p {
     font-size: 30px;
@@ -273,11 +300,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .game-message a {
+html:not([data-theme="light"]) .game-message a {
         background: #0e3b6c;
         border: #1d60a7 solid 1.5px;
     }
+
 }
+
+html[data-theme="dark"] .game-message a {
+        background: #0e3b6c;
+        border: #1d60a7 solid 1.5px;
+    }
+
 
 .game-message a.keep-playing-button {
     display: none;
@@ -349,10 +383,16 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .grid-cell {
+html:not([data-theme="light"]) .grid-cell {
         background: rgba(92, 85, 85, 0.45);
     }
+
 }
+
+html[data-theme="dark"] .grid-cell {
+        background: rgba(92, 85, 85, 0.45);
+    }
+
 
 .grid-cell:last-child {
     margin-right: 0;
@@ -496,11 +536,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .tile.tile-2 .tile-inner {
+html:not([data-theme="light"]) .tile.tile-2 .tile-inner {
         color: #e8e6e4;
         background: #3181b6;
     }
+
 }
+
+html[data-theme="dark"] .tile.tile-2 .tile-inner {
+        color: #e8e6e4;
+        background: #3181b6;
+    }
+
 
 .tile.tile-4 .tile-inner {
     color: #776e65;
@@ -509,11 +556,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .tile.tile-4 .tile-inner {
+html:not([data-theme="light"]) .tile.tile-4 .tile-inner {
         color: #f5f2ee;
         background: #52699f;
     }
+
 }
+
+html[data-theme="dark"] .tile.tile-4 .tile-inner {
+        color: #f5f2ee;
+        background: #52699f;
+    }
+
 
 .tile.tile-8 .tile-inner {
     color: #f9f6f2;
@@ -521,11 +575,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .tile.tile-8 .tile-inner {
+html:not([data-theme="light"]) .tile.tile-8 .tile-inner {
         color: #f9f6f2;
         background: #3c609e;
     }
+
 }
+
+html[data-theme="dark"] .tile.tile-8 .tile-inner {
+        color: #f9f6f2;
+        background: #3c609e;
+    }
+
 
 .tile.tile-16 .tile-inner {
     color: #f9f6f2;
@@ -533,11 +594,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .tile.tile-16 .tile-inner {
+html:not([data-theme="light"]) .tile.tile-16 .tile-inner {
         color: #f9f6f2;
         background: #324c8f;
     }
+
 }
+
+html[data-theme="dark"] .tile.tile-16 .tile-inner {
+        color: #f9f6f2;
+        background: #324c8f;
+    }
+
 
 .tile.tile-32 .tile-inner {
     color: #f9f6f2;
@@ -545,11 +613,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .tile.tile-32 .tile-inner {
+html:not([data-theme="light"]) .tile.tile-32 .tile-inner {
         color: #f9f6f2;
         background: #34418e;
     }
+
 }
+
+html[data-theme="dark"] .tile.tile-32 .tile-inner {
+        color: #f9f6f2;
+        background: #34418e;
+    }
+
 
 .tile.tile-64 .tile-inner {
     color: #f9f6f2;
@@ -557,11 +632,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .tile.tile-64 .tile-inner {
+html:not([data-theme="light"]) .tile.tile-64 .tile-inner {
         color: #f9f6f2;
         background: #1a6b60;
     }
+
 }
+
+html[data-theme="dark"] .tile.tile-64 .tile-inner {
+        color: #f9f6f2;
+        background: #1a6b60;
+    }
+
     
 .tile.tile-128 .tile-inner {
     color: #f9f6f2;
@@ -571,11 +653,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .tile.tile-128 .tile-inner {
+html:not([data-theme="light"]) .tile.tile-128 .tile-inner {
         color: #f9f6f2;
         background: #bc9727;
     }
+
 }
+
+html[data-theme="dark"] .tile.tile-128 .tile-inner {
+        color: #f9f6f2;
+        background: #bc9727;
+    }
+
 
 .tile.tile-256 .tile-inner {
     color: #f9f6f2;
@@ -585,11 +674,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .tile.tile-256 .tile-inner {
+html:not([data-theme="light"]) .tile.tile-256 .tile-inner {
         color: #f9f6f2;
         background: #d0a420;
     }
+
 }
+
+html[data-theme="dark"] .tile.tile-256 .tile-inner {
+        color: #f9f6f2;
+        background: #d0a420;
+    }
+
  
 .tile.tile-512 .tile-inner {
     color: #f9f6f2;
@@ -599,11 +695,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .tile.tile-512 .tile-inner {
+html:not([data-theme="light"]) .tile.tile-512 .tile-inner {
         color: #f9f6f2;
         background: #c0a125;
     }
+
 }
+
+html[data-theme="dark"] .tile.tile-512 .tile-inner {
+        color: #f9f6f2;
+        background: #c0a125;
+    }
+
  
 .tile.tile-1024 .tile-inner {
     color: #f9f6f2;
@@ -772,9 +875,17 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    .restart-button {
+html:not([data-theme="light"]) .restart-button {
         background: #0f2f50;
         border: #194a7e solid 1.5px;
         color: #efefef;
     }
+
 }
+
+html[data-theme="dark"] .restart-button {
+        background: #0f2f50;
+        border: #194a7e solid 1.5px;
+        color: #efefef;
+    }
+

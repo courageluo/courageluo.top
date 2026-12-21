@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这是一个 ISRC 编码的参考手册，包含了 ISRC 各个部分的详细解释，并提供了查询出版者码的表格。">
     <title>ISRC 编码参考手册 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0019.isrc-reference/">
@@ -66,10 +77,16 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            .part-container:hover, a {
+html:not([data-theme="light"]) .part-container:hover, html:not([data-theme="light"]) a {
                 color: #50d2d2;
             }
-        }
+        
+}
+
+html[data-theme="dark"] .part-container:hover, html[data-theme="dark"] a {
+                color: #50d2d2;
+            }
+        
 
         /* 表格样式 */
         table {
@@ -272,6 +289,7 @@
                 .catch(error => console.error('Error fetching data: ', error));
         });
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

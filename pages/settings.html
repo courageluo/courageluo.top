@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="自定义网站的字体、背景类型与颜色、页面缩放比例等全局显示设置。">
     <title>网站设置 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/pages/settings.html">
@@ -22,10 +33,10 @@
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <!-- 将外部CSS文件链接到HTML文档 -->
-    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/fonts.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
+    <!-- 内部CSS文件 -->
     <style>
         /* 背景图片设置 */
         .background-layer {
@@ -58,12 +69,17 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            select {
+            html:not([data-theme="light"]) select {
                 color: white;
                 background-color: #074860;
             }
         }
 
+        html[data-theme="dark"] select {
+            color: white;
+            background-color: #074860;
+        }
+        
         input[type="color"] {
             width: 50px;
             border-radius: 3px;
@@ -91,16 +107,23 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            input[type="range"] {
+            html:not([data-theme="light"]) input[type="range"] {
                 background: #197799;
             }
-            
-            input[type="range"]::-webkit-slider-thumb {
+            html:not([data-theme="light"]) input[type="range"]::-webkit-slider-thumb {
                 background: #10457d;
                 border: 1.5px solid #a9b0b9;
             }
         }
 
+        html[data-theme="dark"] input[type="range"] {
+            background: #197799;
+        }
+        html[data-theme="dark"] input[type="range"]::-webkit-slider-thumb {
+            background: #10457d;
+            border: 1.5px solid #a9b0b9;
+        }
+        
         /* 垂直居中容器 */
         .zoom-container {
             display: flex;
@@ -197,7 +220,7 @@
                     <!-- 背景设置 -->
                     <label>背景类型：</label>
                     <input type="radio" name="bgType" value="default" id="default" checked><label for="default">默认背景</label>
-                    <input type="radio" name="bgType" value="solid" id="solid"><label for="solid">纯色背景</label>
+                    <input type="radio" name="bgType" value="solid" id="solid" style="margin-left: 20px;"><label for="solid">纯色背景</label>
 
                     <div id="solid-bg-options" style="display: none;">
                         <div style="height: 10px;"></div>
@@ -207,6 +230,18 @@
                         <label>深色模式背景颜色：</label>
                         <input type="color" name="bgColorDark" value="#1d446b">
                     </div>
+
+                    <p></p>
+
+                    <h3>主题设置</h3>
+                    <hr>
+                    <p>选择页面使用的明暗主题。</p>
+                    <label for="themeSetting">主题模式：</label>
+                    <select name="theme" id="themeSetting">
+                        <option value="system">跟随系统（默认）</option>
+                        <option value="light">浅色模式</option>
+                        <option value="dark">深色模式</option>
+                    </select>
 
                     <p></p>
 
@@ -233,7 +268,6 @@
             </div>
         </main>
     </div>
-
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

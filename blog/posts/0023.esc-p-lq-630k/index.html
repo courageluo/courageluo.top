@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="介绍 ESC/P 指令集，并提供用 Python 驱动 Epson LQ-630K 针式打印机的示例。">
     <title>用 ESC/P 指令集驱动 Epson LQ-630K 针式打印机 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0023.esc-p-lq-630k/">
@@ -48,10 +59,16 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #50d2d2;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #50d2d2;
+            }
+        
     </style>
 </head>
 
@@ -298,6 +315,7 @@
             })
         });
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

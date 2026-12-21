@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这是一个跨领域博客，记录数学知识梳理、前端开发实例、C++ 算法技巧等内容，用代码和公式探索逻辑之美。">
     <title>个人博客 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/">
@@ -22,13 +33,12 @@
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <!-- 将外部CSS文件链接到HTML文档 -->
-    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/fonts.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/layout.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
+    <!-- 内部CSS文件 -->
     <style>
-
         a {
             color: #110c50;
         }
@@ -67,31 +77,98 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            a {
+            html:not([data-theme="light"]) a {
                 color: #12efef;
             }
-
-            .collapsible-title {
+            html:not([data-theme="light"]) .collapsible-title {
                 background-color: #26376f;
                 border: 2px solid #110c50;
             }
-
-            .article-content {
+            html:not([data-theme="light"]) .article-content {
                 background-color: #314174;
                 border: 2px solid #110c50;
             }
-
-            .collapsible-content {
+            html:not([data-theme="light"]) .collapsible-content {
                 background-color: #304072;
             }
-
-            .modified-time {
+            html:not([data-theme="light"]) .modified-time {
                 color: #7fadb1;
             }
-
-            #sort-text {
+            html:not([data-theme="light"]) #sort-text {
                 color: rgb(151, 155, 171);
             }
+        }
+
+        html[data-theme="dark"] a {
+            color: #12efef;
+        }
+        html[data-theme="dark"] .collapsible-title {
+            background-color: #26376f;
+            border: 2px solid #110c50;
+        }
+        html[data-theme="dark"] .article-content {
+            background-color: #314174;
+            border: 2px solid #110c50;
+        }
+        html[data-theme="dark"] .collapsible-content {
+            background-color: #304072;
+        }
+        html[data-theme="dark"] .modified-time {
+            color: #7fadb1;
+        }
+        html[data-theme="dark"] #sort-text {
+            color: rgb(151, 155, 171);
+        }
+        
+        .blog-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 15px;
+        }
+
+        .blog-controls input[type="search"] {
+            flex: 1 1 200px;
+            min-width: 0;
+            height: 28px;
+            padding: 0 8px;
+            border-radius: 5px;
+            font-family: var(--font-text);
+            font-size: 15px;
+        }
+
+        .blog-controls select {
+            flex: 0 1 190px;
+            min-width: 120px;
+            height: 28px;
+            padding: 0 5px;
+            border-radius: 5px;
+            font-family: var(--font-text);
+            font-size: 15px;
+            color: #222;
+            background-color: #bacfd7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html:not([data-theme="light"]) .blog-controls select {
+                color: white;
+                background-color: #074860;
+            }
+        }
+
+        html[data-theme="dark"] .blog-controls select {
+            color: white;
+            background-color: #074860;
+        }
+
+        .article-tags {
+            margin: 4px 15px 0;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .article-empty {
+            margin: 20px 15px;
         }
 
         @media (min-width: 768px) {
@@ -123,7 +200,7 @@
             </div>
 
             <!-- 随机句 -->
-            <div class="rounded-box2" id="sentence-box" style="cursor: pointer;">
+            <div class="rounded-box2" id="sentence-box" role="button" tabindex="0" aria-label="换一句随机句" style="cursor: pointer;">
                 <p id="random-sentence"></p>
             </div>
 
@@ -131,18 +208,25 @@
             <div class="rounded-box3">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <h3 id="list" style="text-align: center; flex-grow: 1;">文章列表</h3>
-                    <div id="sort-toggle" style="cursor: pointer; display: flex; align-items: center; margin-left: 10px;">
-                        <img src="/assets/img/icons/sort.svg" alt="Sort Icon" width="18" height="18" style="vertical-align: middle;">
+                    <div id="sort-toggle" role="button" tabindex="0" aria-label="切换文章排序方式" style="cursor: pointer; display: flex; align-items: center; margin-left: 10px;">
+                        <img src="/assets/img/icons/sort.svg" alt="" width="18" height="18" style="vertical-align: middle;">
                         <span id="sort-text">按类别</span>
                     </div>
                 </div>
                 <hr>
-                <div id="article-list"></div>
+                <div class="blog-controls">
+                    <label for="article-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">搜索文章</label>
+                    <input type="search" id="article-search" placeholder="搜索标题、分类或标签…">
+                    <label for="tag-filter" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">按标签筛选</label>
+                    <select id="tag-filter">
+                        <option value="">全部标签</option>
+                    </select>
+                </div>
+                <div id="article-list" aria-live="polite"></div>
                 <p></p>
             </div>
         </main>
     </div>
-
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

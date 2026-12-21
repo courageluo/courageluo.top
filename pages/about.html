@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这里是本站的关于页面，包含了对引用的字体、库等的致谢，以及更新日志等内容。">
     <title>关于 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/pages/about.html">
@@ -22,28 +33,31 @@
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <!-- 将外部CSS文件链接到HTML文档 -->
-    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/fonts.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/layout.css">
     <link rel="stylesheet" type="text/css" href="/libs/prismjs/prism.css">
     <link rel="stylesheet" type="text/css" href="/libs/katex/katex.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
+    <!-- 内部CSS文件 -->
     <style>
         /* 主题设置 */
         a {
             color: #25626b;
         }
 
-
         #update-container p {
             font-feature-settings: "tnum";
         }
 
         @media (prefers-color-scheme: dark) {
-            a {
+            html:not([data-theme="light"]) a {
                 color: #27a8b9;
             }
+        }
+
+        html[data-theme="dark"] a {
+            color: #27a8b9;
         }
     </style>
 </head>
@@ -72,7 +86,7 @@
             
             <!-- 文本框 -->
             <div class="rounded-box6">
-                <p id="about">您可以<a href="https://github.com/courageluo/courageluo.top?tab=readme-ov-file#courage-luo%E7%9A%84%E7%BD%91%E7%AB%99">点击此处</a>查看 Github 上的自述文档。</p>
+                <p id="about">您可以<a href="https://github.com/courageluo/courageluo.top?tab=readme-ov-file#courage-luo-%E7%9A%84%E7%BD%91%E7%AB%99">点击此处</a>查看 Github 上的自述文档。</p>
             </div>
 
             <div class="rounded-box3">

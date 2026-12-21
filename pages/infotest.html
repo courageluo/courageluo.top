@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="查看当前网络状态、设备类型、浏览器类型、操作系统平台与窗口大小等信息的页面。">
     <title>状态测试 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/pages/infotest.html">
@@ -22,121 +33,63 @@
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <!-- 将外部CSS文件链接到HTML文档 -->
-    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/fonts.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
     <style>
+        .info-row {
+            word-break: break-word;
+        }
+
+        .info-list {
+            margin: 4px 0 0 18px;
+            padding: 0;
+        }
+
+        .info-list li {
+            margin: 2px 0;
+            word-break: break-all;
+        }
+
+        #fetch-ip-button {
+            margin-left: 8px;
+        }
     </style>
 </head>
 
 <body>
     <div class="content">
-        <div class="rounded-box1" style="max-width: 500px;">
-            <h3>状态测试</h3>
-            <hr>
-            <p><span id="network-condition"></span></p>
-            <p>设备类型：<span id="device-type"></span></p>
-            <p>浏览器类型：<span id="browser-type"></span></p>
-            <p>操作系统平台：<span id="os-platform"></span></p>
-            <p>窗口大小：<span id="windowSize"></span></p>
-            <p>IP 地址：<span id="ip-address"></span></p>
+        <div class="content-container" style="max-width: 760px; margin: 0 auto;">
+            <div class="rounded-box3">
+                <h3>状态测试</h3>
+                <hr>
+                <p><span id="network-condition">检测中…</span></p>
+                <p>在线状态：<span id="online-status"></span></p>
+                <p>设备类型：<span id="device-type"></span></p>
+                <p>浏览器类型：<span id="browser-type"></span></p>
+                <p>操作系统平台：<span id="os-platform"></span></p>
+                <p>窗口大小：<span id="windowSize"></span></p>
+                <p>IP 地址：<span id="ip-address">尚未获取</span> <button id="fetch-ip-button" type="button">获取 IP</button></p>
+            </div>
+
+            <div class="rounded-box3">
+                <h3>当前生效设置</h3>
+                <hr>
+                <div id="settings-info"></div>
+            </div>
+
+            <div class="rounded-box3">
+                <h3>字体分片加载情况</h3>
+                <hr>
+                <div id="font-info"></div>
+                <p></p>
+            </div>
         </div>
     </div>
 
-
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>
-    <script>
-        // 获取网络信息
-        function updateNetworkInfo() {
-            if (navigator.onLine) {
-                let info = {
-                    downlink: navigator.connection.downlink,
-                    rtt: navigator.connection.rtt,
-                };
-                document.getElementById("network-condition").innerHTML = '带宽：' + info.downlink + 'Mb/s</p><p>延迟：' + info.rtt + 'ms';
-            } else {
-                document.getElementById("network-condition").innerHTML = '网络状态：离线';
-            }
-        }
-
-        // 获取设备类型
-        function getDeviceType() {
-            const ua = navigator.userAgent;
-            if (/android/i.test(ua)) {
-                return "Android";
-            } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
-                return "iOS";
-            } else if (/Win/.test(ua)) {
-                return "Windows";
-            } else if (/Mac/i.test(ua)) {
-                return "MacOS";
-            } else if (/Linux/.test(ua)) {
-                return "Linux";
-            } else {
-                return "Unknown";
-            }
-        }
-
-        // 获取浏览器类型
-        function getBrowserType() {
-            const ua = navigator.userAgent;
-            if (ua.indexOf("Firefox") > -1) {
-                return "Firefox";
-            } else if (ua.indexOf("Chrome") > -1) {
-                return "Chrome";
-            } else if (ua.indexOf("Safari") > -1) {
-                return "Safari";
-            } else if (ua.indexOf("Opera") > -1 || ua.indexOf("OPR") > -1) {
-                return "Opera";
-            } else if (ua.indexOf("Edge") > -1) {
-                return "Edge";
-            } else if (ua.indexOf("MSIE") > -1 || ua.indexOf("Trident/") > -1) {
-                return "Internet Explorer";
-            } else {
-                return "Unknown";
-            }
-        }
-
-        function getScreenSize() {
-            const width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-            const height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-            document.getElementById('windowSize').textContent = `${width}×${height}`;
-        }
-
-        // 获取IP地址
-        function getIPAddress() {
-            fetch('https://api.ipify.org?format=json')
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById('ip-address').textContent = data.ip;
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    document.getElementById('ip-address').textContent = "无法获取";
-                });
-        }
-
-        // 显示信息
-        document.addEventListener('DOMContentLoaded', function () {
-            document.getElementById('device-type').textContent = getDeviceType();
-            document.getElementById('browser-type').textContent = getBrowserType();
-            document.getElementById('os-platform').textContent = navigator.platform;
-            getIPAddress();
-        });
-
-        updateNetworkInfo();
-
-        window.addEventListener("online", updateNetworkInfo);
-        window.addEventListener("offline", updateNetworkInfo);
-        navigator.connection.addEventListener("change", updateNetworkInfo);
-        setInterval(updateNetworkInfo, 1000);
-
-        getScreenSize();
-
-        window.addEventListener('resize', getScreenSize);
-    </script>
+    <script src="/assets/js/infotest.js" defer></script>
 </body>
 
 </html>

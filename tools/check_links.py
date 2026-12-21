@@ -10,7 +10,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", "tools", "libs"}
 TEXT_EXT = {".html", ".css", ".js", ".json"}
 
-
 def iter_scan_files():
     for p in ROOT.rglob("*"):
         if not p.is_file():
@@ -21,10 +20,8 @@ def iter_scan_files():
         if p.suffix.lower() in TEXT_EXT:
             yield p
 
-
 def strip_html_comments(text):
     return re.sub(r"<!--.*?-->", "", text, flags=re.S)
-
 
 def resolve_ref(raw, base_dir, origin_file, errors):
     raw = raw.strip()
@@ -50,7 +47,6 @@ def resolve_ref(raw, base_dir, origin_file, errors):
         target = target / "index.html"
     if not target.exists():
         errors.append((origin_file, raw, f"missing: {target.relative_to(ROOT).as_posix()}"))
-
 
 def main():
     errors = []
@@ -108,7 +104,6 @@ def main():
             print(f"  {rel}: {raw} -> {reason}")
         sys.exit(1)
     print(f"OK: checked {checked} local references in {len(files)} files; no broken links or stale path prefixes.")
-
 
 if __name__ == "__main__":
     main()

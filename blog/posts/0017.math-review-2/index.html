@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这篇文章记录了高中人教 B 版选修部分的数学知识点，以及一些扩展内容。">
     <title>数学知识点记录（二） - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0017.math-review-2/">
@@ -168,34 +179,40 @@
 
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #50d2d2;
-            }
-
-            .formula-rectangle {
+            }html:not([data-theme="light"]) .formula-rectangle {
                 border: 1.5px solid var(--text-color-dark);
-            }
-
-            .dist-list, .head-highlight-table {
+            }html:not([data-theme="light"]) .dist-list, html:not([data-theme="light"]) .head-highlight-table {
                 border: #efefef 1.5px solid;
-            }
-
-            .dist-list td, .head-highlight-table td {
+            }html:not([data-theme="light"]) .dist-list td, html:not([data-theme="light"]) .head-highlight-table td {
                 border: #efefef 1px solid;
+            }html:not([data-theme="light"]) .dist-list tr td:first-child {
+                background-color: #52676f75;
+            }html:not([data-theme="light"]) .head-highlight-table tr:first-child td {
+                background-color: #52676f75;
+            }html:not([data-theme="light"]) .contingency-table tr:first-child td {
+                background-color: #52676f75;
             }
+        
+}
 
-            .dist-list tr td:first-child {
+html[data-theme="dark"] a {
+                color: #50d2d2;
+            }html[data-theme="dark"] .formula-rectangle {
+                border: 1.5px solid var(--text-color-dark);
+            }html[data-theme="dark"] .dist-list, html[data-theme="dark"] .head-highlight-table {
+                border: #efefef 1.5px solid;
+            }html[data-theme="dark"] .dist-list td, html[data-theme="dark"] .head-highlight-table td {
+                border: #efefef 1px solid;
+            }html[data-theme="dark"] .dist-list tr td:first-child {
+                background-color: #52676f75;
+            }html[data-theme="dark"] .head-highlight-table tr:first-child td {
+                background-color: #52676f75;
+            }html[data-theme="dark"] .contingency-table tr:first-child td {
                 background-color: #52676f75;
             }
-
-            .head-highlight-table tr:first-child td {
-                background-color: #52676f75;
-            }
-            
-            .contingency-table tr:first-child td {
-                background-color: #52676f75;
-            }
-        }
+        
     </style>
 </head>
 
@@ -1567,6 +1584,7 @@
             targetUl.innerHTML = sourceUl.innerHTML;
         });
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

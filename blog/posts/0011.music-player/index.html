@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这里是一个简易的音乐播放器，支持播放音乐的同时显示 lrc 歌词文件。">
     <title>简易音乐播放器 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0011.music-player/">
@@ -96,24 +107,32 @@
 
         /* 深色模式适配 */
         @media (prefers-color-scheme: dark) {
-            .audio-list li.audio-item {
+html:not([data-theme="light"]) .audio-list li.audio-item {
                 border: #525454dd solid 1.5px;
-            }
-
-            .audio-list li.folder {
+            }html:not([data-theme="light"]) .audio-list li.folder {
                 background: #2a2929c5;
                 border: #1e1d1dc5 solid 1.5px;
-            }
-            
-            .audio-list li.folder:hover {
+            }html:not([data-theme="light"]) .audio-list li.folder:hover {
                 background: #3d3939e7;
-            }
-
-            .audio-list li.back-item {
+            }html:not([data-theme="light"]) .audio-list li.back-item {
                 background: #2d2c2cc5;
                 border: #373a3add solid 1.5px;
             }
-        }
+        
+}
+
+html[data-theme="dark"] .audio-list li.audio-item {
+                border: #525454dd solid 1.5px;
+            }html[data-theme="dark"] .audio-list li.folder {
+                background: #2a2929c5;
+                border: #1e1d1dc5 solid 1.5px;
+            }html[data-theme="dark"] .audio-list li.folder:hover {
+                background: #3d3939e7;
+            }html[data-theme="dark"] .audio-list li.back-item {
+                background: #2d2c2cc5;
+                border: #373a3add solid 1.5px;
+            }
+        
 
         .lyrics {
             background: #222222e5;
@@ -201,22 +220,28 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            .audio-list li {
+html:not([data-theme="light"]) .audio-list li {
                 background: #1e1d1dc5;
-            }
-
-            .audio-list li:hover {
+            }html:not([data-theme="light"]) .audio-list li:hover {
                 background: #3d3737e7;
-            }
-
-            .delay-controls button, #filePicker {
+            }html:not([data-theme="light"]) .delay-controls button, html:not([data-theme="light"]) #filePicker {
                 transition: background 0.3s;
-            }
-
-            .delay-controls button:hover, #filePicker:hover {
+            }html:not([data-theme="light"]) .delay-controls button:hover, html:not([data-theme="light"]) #filePicker:hover {
                 background-color: #515165;
             }
-        }
+        
+}
+
+html[data-theme="dark"] .audio-list li {
+                background: #1e1d1dc5;
+            }html[data-theme="dark"] .audio-list li:hover {
+                background: #3d3737e7;
+            }html[data-theme="dark"] .delay-controls button, html[data-theme="dark"] #filePicker {
+                transition: background 0.3s;
+            }html[data-theme="dark"] .delay-controls button:hover, html[data-theme="dark"] #filePicker:hover {
+                background-color: #515165;
+            }
+        
 
         /* 500px + 0.02 * width = width - 20px => width = 530.61px */
         @media (min-width: 530.7px) {
@@ -336,18 +361,24 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            .custom-controls {
+html:not([data-theme="light"]) .custom-controls {
                 background: #353232;
-            }
-
-            .control-btn {
+            }html:not([data-theme="light"]) .control-btn {
                 background: #9b9ba3;
-            }
-
-            .progress-bar {
+            }html:not([data-theme="light"]) .progress-bar {
                 background: #6b5f5fc8;
             }
-        }
+        
+}
+
+html[data-theme="dark"] .custom-controls {
+                background: #353232;
+            }html[data-theme="dark"] .control-btn {
+                background: #9b9ba3;
+            }html[data-theme="dark"] .progress-bar {
+                background: #6b5f5fc8;
+            }
+        
     </style>
 </head>
 
@@ -825,6 +856,7 @@
             }
         }
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

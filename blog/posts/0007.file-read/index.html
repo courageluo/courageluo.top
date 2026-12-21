@@ -5,6 +5,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="网页端读取本地文件，并具有代码高亮等功能。">
     <title>网页端读取文件 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0007.file-read/">
@@ -82,11 +93,18 @@
 
 
         @media (prefers-color-scheme: dark) {
-            select {
+html:not([data-theme="light"]) select {
                 color: white;
                 background-color: #074860;
             }
-        }
+        
+}
+
+html[data-theme="dark"] select {
+                color: white;
+                background-color: #074860;
+            }
+        
     </style>
 </head>
 
@@ -323,6 +341,7 @@
             Prism.highlightAll();
         }
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

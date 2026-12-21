@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="本文以 PDF 形式呈现 C++ 中的图论算法等内容。">
     <title>图论 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0008.notes-graph/">
@@ -44,10 +55,16 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #17e7e7;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #17e7e7;
+            }
+        
     </style>
 </head>
 
@@ -87,6 +104,7 @@
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>
     <script src="/libs/pdfjs/build/pdf.mjs" type="module"></script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

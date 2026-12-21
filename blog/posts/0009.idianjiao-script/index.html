@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这个页面给出了几个能够显示出艾点教听力答案的代码，既有油猴脚本，也有更简单的粘贴到控制台方法。">
     <title>艾点教听力答案显示脚本 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0009.idianjiao-script/">
@@ -40,10 +51,16 @@
 
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #50d2d2;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #50d2d2;
+            }
+        
     </style>
 </head>
 
@@ -501,6 +518,7 @@
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/article.js" defer></script>
     <script src="/libs/prismjs/prism.js"></script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

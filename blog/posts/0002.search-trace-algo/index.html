@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这篇文章介绍了 C++ 中的搜索与回溯算法，以及它们的实现和运用。">
     <title>搜索与回溯算法 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0002.search-trace-algo/">
@@ -67,26 +78,32 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            .tableStack {
+html:not([data-theme="light"]) .tableStack {
                 border-color: rgb(1, 181, 52);
-            }
-
-            .tableQueue {
+            }html:not([data-theme="light"]) .tableQueue {
                 border-color: rgb(62, 172, 203);
-            }
-
-            .stack {
+            }html:not([data-theme="light"]) .stack {
                 background-color: rgba(47, 156, 184, 0.5);
-            }
-
-            .queue {
+            }html:not([data-theme="light"]) .queue {
                 background-color: rgba(114, 120, 47, 0.5);
-            }
-            
-            a {
+            }html:not([data-theme="light"]) a {
                 color: rgb(5, 198, 111);
             }
-        }
+        
+}
+
+html[data-theme="dark"] .tableStack {
+                border-color: rgb(1, 181, 52);
+            }html[data-theme="dark"] .tableQueue {
+                border-color: rgb(62, 172, 203);
+            }html[data-theme="dark"] .stack {
+                background-color: rgba(47, 156, 184, 0.5);
+            }html[data-theme="dark"] .queue {
+                background-color: rgba(114, 120, 47, 0.5);
+            }html[data-theme="dark"] a {
+                color: rgb(5, 198, 111);
+            }
+        
 
     </style>
 </head>
@@ -429,6 +446,7 @@
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/article.js" defer></script>
     <script src="/libs/prismjs/prism.js"></script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

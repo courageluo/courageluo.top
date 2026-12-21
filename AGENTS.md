@@ -1,5 +1,0 @@
-- 所有修改只发生在当前目录内
-- 修改前先说明计划，得到确认后再动文件
-- 一次只改少量文件，禁止批量重构
-- 改完列出改动文件与自检结果
-- 不执行 git push / git switch / git worktree / git reset --hard

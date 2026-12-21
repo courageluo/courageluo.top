@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="NZOJ Contest 1011 C++ 测试题解。">
     <title>Contest 1011 - 2024 年 4 月测试题解 - NZOJ - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0006.contest-1011/">
@@ -37,10 +48,16 @@
 
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #20e3d6;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #20e3d6;
+            }
+        
     </style>
 </head>
 
@@ -413,6 +430,7 @@
             })
         });
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

@@ -1,5 +1,14 @@
-// 博客首页：随机句与文章列表
+// 博客首页：随机句、文章搜索/标签筛选与文章列表
 (function () {
+    const articleList = document.getElementById('article-list');
+    const searchInput = document.getElementById('article-search');
+    const tagFilter = document.getElementById('tag-filter');
+    const sortToggle = document.getElementById('sort-toggle');
+    const sortText = document.getElementById('sort-text');
+    const sentenceBox = document.getElementById('sentence-box');
+
+    if (!articleList || !searchInput || !tagFilter || !sortToggle || !sortText) return;
+
     // 随机抽取句子
     function displayRandomSentence() {
         fetch('sentences.json')
@@ -9,7 +18,9 @@
                 const randomIndex = Math.floor(Math.random() * sentences.length);
                 const randomSentence = sentences[randomIndex];
                 const sentenceElement = document.getElementById('random-sentence');
-                sentenceElement.textContent = randomSentence;
+                if (sentenceElement) {
+                    sentenceElement.textContent = randomSentence;
+                }
             })
             .catch(error => {
                 console.error('Error fetching JSON file:', error);
@@ -22,141 +33,214 @@
 
     displayRandomSentence();
 
-    document.getElementById('sentence-box').addEventListener('click', () => {
-        displayRandomSentence();
-    });
+    if (sentenceBox) {
+        sentenceBox.addEventListener('click', displayRandomSentence);
+        sentenceBox.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                displayRandomSentence();
+            }
+        });
+    }
 
-    // 获取排序偏好
+    // 状态
+    let allArticles = [];
     let sortPreference = localStorage.getItem('sortPreference') || 'category';
+    let searchQuery = '';
+    let selectedTag = '';
+    const openCategories = new Set();
 
-    // 更新排序文本
+    function parseModified(modified) {
+        const match = String(modified || '').match(/^(\d{4})\.(\d{2})\.(\d{2})\s+(\d{2}):(\d{2})/);
+        if (!match) return 0;
+        const [, y, mo, d, hh, mm] = match;
+        return new Date(Number(y), Number(mo) - 1, Number(d), Number(hh), Number(mm)).getTime();
+    }
+
     function updateSortText() {
-        const sortText = document.getElementById('sort-text');
         sortText.textContent = sortPreference === 'category' ? '按类别' : '按时间';
     }
 
-    // 创建折叠面板
-    function createCollapsiblePanel(category, articles) {
-        // 创建面板结构
+    function getTags(article) {
+        return Array.isArray(article.tags) ? article.tags : [];
+    }
+
+    function getFilteredArticles() {
+        const query = searchQuery.trim().toLowerCase();
+        return allArticles.filter(article => {
+            const tags = getTags(article);
+            if (selectedTag && !tags.includes(selectedTag)) return false;
+            if (!query) return true;
+            const haystack = [article.title || '', article.category || '', ...tags].join(' ').toLowerCase();
+            return haystack.includes(query);
+        });
+    }
+
+    function createArticleItem(article) {
+        const fragment = document.createDocumentFragment();
+
+        const link = document.createElement('a');
+        link.href = article.url;
+        link.textContent = article.title;
+        link.style.display = 'block';
+        link.style.margin = '0 15px';
+        link.classList.add('article-link');
+        fragment.appendChild(link);
+
+        const tags = getTags(article);
+        if (tags.length > 0) {
+            const tagsElement = document.createElement('div');
+            tagsElement.className = 'article-tags';
+            tagsElement.textContent = `标签：${tags.join(' / ')}`;
+            fragment.appendChild(tagsElement);
+        }
+
+        const modified = document.createElement('p');
+        modified.textContent = `更新时间：${article.modified}`;
+        modified.style.textAlign = 'right';
+        modified.style.marginRight = '15px';
+        modified.style.marginTop = '10px';
+        modified.style.fontFeatureSettings = '"tnum"';
+        modified.classList.add('modified-time');
+        fragment.appendChild(modified);
+
+        const hr = document.createElement('hr');
+        hr.style.margin = '15px';
+        fragment.appendChild(hr);
+
+        return fragment;
+    }
+
+    function setPanelOpen(titleEl, content, open) {
+        titleEl.setAttribute('aria-expanded', String(open));
+        content.style.height = open ? `${content.scrollHeight}px` : '0px';
+        content.style.borderRadius = open ? '0 0 5px 5px' : '';
+        titleEl.style.borderRadius = open ? '5px 5px 0 0' : '5px';
+    }
+
+    function createCollapsiblePanel(category, articles, defaultOpen) {
         const panel = document.createElement('div');
         panel.style.width = '100%';
         panel.style.overflow = 'hidden';
 
-        // 创建标题
         const title = document.createElement('div');
         title.classList.add('collapsible-title');
         title.style.cursor = 'pointer';
-        title.textContent = '分类 - ' + category;
+        title.setAttribute('role', 'button');
+        title.setAttribute('tabindex', '0');
+        title.setAttribute('aria-expanded', String(defaultOpen));
+        title.textContent = `分类 - ${category}`;
         panel.appendChild(title);
 
-        // 创建内容容器
         const content = document.createElement('div');
         content.classList.add('collapsible-content');
         content.style.marginTop = '-5px';
-        content.style.height = '0px';
+        content.style.height = defaultOpen ? 'auto' : '0px';
         content.style.transition = 'height 0.3s';
         panel.appendChild(content);
 
-        // 占位优化视觉效果
         const placeholder = document.createElement('div');
         placeholder.style.height = '10px';
         content.appendChild(placeholder);
 
-        // 添加文章链接
         articles.forEach(article => {
-            const link = document.createElement('a');
-            link.href = article.url;
-            link.textContent = '\n' + article.title;
-            link.style.display = 'block';
-            link.style.margin = '0 15px';
-            link.classList.add('article-link');
-            content.appendChild(link);
-
-            const modified = document.createElement('p');
-            modified.textContent = '更新时间：' + article.modified;
-            modified.style.textAlign = 'right';
-            modified.style.marginRight = '15px';
-            modified.style.marginTop = '10px';
-            modified.style.fontFeatureSettings = '"tnum"';
-            modified.classList.add('modified-time');
-            content.appendChild(modified);
-
-            const hr = document.createElement('hr');
-            hr.style.margin = '15px';
-            content.appendChild(hr);
+            content.appendChild(createArticleItem(article));
         });
 
-        // 添加点击事件
-        title.addEventListener('click', () => {
-            content.style.height = content.offsetHeight === 0 ? content.scrollHeight + 'px' : '0px';
-            content.style.borderRadius = content.offsetHeight === 0 ? '0 0 5px 5px' : '';
-            content.previousElementSibling.style.borderRadius = content.offsetHeight === 0 ? '5px 5px 0 0' : '5px';
+        if (defaultOpen) {
+            title.style.borderRadius = '5px 5px 0 0';
+            content.style.borderRadius = '0 0 5px 5px';
+        }
+
+        const toggle = () => {
+            const isOpen = title.getAttribute('aria-expanded') === 'true';
+            if (isOpen) {
+                openCategories.delete(category);
+                setPanelOpen(title, content, false);
+            } else {
+                openCategories.add(category);
+                setPanelOpen(title, content, true);
+            }
+        };
+
+        title.addEventListener('click', toggle);
+        title.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggle();
+            }
         });
 
         return panel;
     }
 
-    // 加载文章索引并渲染
-    function loadAndRenderArticles() {
+    function renderArticles() {
+        const articles = getFilteredArticles();
+        const categories = {};
+
+        if (sortPreference === 'category') {
+            articles.forEach(article => {
+                const category = article.category || '未分类';
+                if (!categories[category]) {
+                    categories[category] = [];
+                }
+                categories[category].push(article);
+            });
+        } else {
+            articles.sort((a, b) => parseModified(b.modified) - parseModified(a.modified));
+            categories['按时间'] = articles;
+        }
+
+        articleList.innerHTML = '';
+
+        if (articles.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'article-empty';
+            empty.textContent = '没有找到匹配的文章。';
+            articleList.appendChild(empty);
+            return;
+        }
+
+        const isFiltering = searchQuery.trim() !== '' || selectedTag !== '';
+
+        if (sortPreference === 'category') {
+            Object.keys(categories).forEach(category => {
+                const defaultOpen = isFiltering || openCategories.has(category);
+                const panel = createCollapsiblePanel(category, categories[category], defaultOpen);
+                articleList.appendChild(panel);
+            });
+        } else {
+            const articleContent = document.createElement('div');
+            articleContent.classList.add('article-content');
+            articleList.appendChild(articleContent);
+
+            const placeHolder = articleContent.appendChild(document.createElement('div'));
+            placeHolder.style.height = '15px';
+
+            categories['按时间'].forEach(article => {
+                articleContent.appendChild(createArticleItem(article));
+            });
+        }
+    }
+
+    function loadArticles() {
         fetch('articles.json')
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                return response.json();
+            })
             .then(data => {
-                const categories = {};
-
-                // 按分类或时间组织文章
-                if (sortPreference === 'category') {
-                    data.forEach(article => {
-                        const category = article.category || '未分类';
-                        if (!categories[category]) {
-                            categories[category] = [];
-                        }
-                        categories[category].push(article);
-                    });
-                } else {
-                    data.sort((a, b) => new Date(b.modified) - new Date(a.modified));
-                    categories['按时间'] = data;
-                }
-
-                // 清空现有文章列表
-                const articleList = document.getElementById('article-list');
-                articleList.innerHTML = '';
-
-                // 创建并添加折叠面板或直接列出文章
-                if (sortPreference === 'category') {
-                    Object.keys(categories).forEach(category => {
-                        const panel = createCollapsiblePanel(category, categories[category]);
-                        articleList.appendChild(panel);
-                    });
-                } else {
-                    const articleContent = document.createElement('div');
-                    articleContent.classList.add('article-content');
-                    articleList.appendChild(articleContent);
-
-                    const placeHolder = articleContent.appendChild(document.createElement('div'));
-                    placeHolder.style.height = '15px';
-
-                    categories['按时间'].forEach(article => {
-                        const link = document.createElement('a');
-                        link.href = article.url;
-                        link.textContent = article.title;
-                        link.style.display = 'block';
-                        link.style.margin = '0 15px';
-                        articleContent.appendChild(link);
-
-                        const modified = document.createElement('p');
-                        modified.innerHTML = '更新时间：' + article.modified;
-                        modified.style.textAlign = 'right';
-                        modified.style.marginRight = '15px';
-                        modified.style.marginTop = '10px';
-                        modified.style.fontFeatureSettings = '"tnum"';
-                        modified.classList.add('modified-time');
-                        articleContent.appendChild(modified);
-
-                        const hr = document.createElement('hr');
-                        hr.style.margin = '15px';
-                        articleContent.appendChild(hr);
-                    });
-                }
+                allArticles = Array.isArray(data) ? data : [];
+                const tags = Array.from(new Set(allArticles.flatMap(getTags))).sort((a, b) => a.localeCompare(b, 'zh-CN'));
+                tags.forEach(tag => {
+                    const option = document.createElement('option');
+                    option.value = tag;
+                    option.textContent = tag;
+                    tagFilter.appendChild(option);
+                });
+                renderArticles();
             })
             .catch(error => {
                 console.error('Error fetching JSON file:', error);
@@ -167,15 +251,32 @@
             });
     }
 
-    // 切换排序方式
-    document.getElementById('sort-toggle').addEventListener('click', () => {
+    searchInput.addEventListener('input', function () {
+        searchQuery = this.value;
+        renderArticles();
+    });
+
+    tagFilter.addEventListener('change', function () {
+        selectedTag = this.value;
+        renderArticles();
+    });
+
+    function toggleSort() {
         sortPreference = sortPreference === 'category' ? 'time' : 'category';
         localStorage.setItem('sortPreference', sortPreference);
         updateSortText();
-        loadAndRenderArticles();
+        renderArticles();
+    }
+
+    sortToggle.addEventListener('click', toggleSort);
+    sortToggle.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleSort();
+        }
     });
 
     // 初始化
     updateSortText();
-    loadAndRenderArticles();
+    loadArticles();
 })();

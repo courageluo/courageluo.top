@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="NZOJ Contest 1009 (Div.2 场) C++ 测试题解。">
     <title>Contest 1009 - 下北泽奥林匹克信息雷厉风行科普赛 (Div. 2 场) 部分题解 - NZOJ - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0001.contest-1009-div-2/">
@@ -35,10 +46,16 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #abcc5e;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #abcc5e;
+            }
+        
 
         @media (min-width: 768px) {
             #content-jump {
@@ -525,6 +542,7 @@
             document.getElementById("questionD").style.display = "block";
         }
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

@@ -6,6 +6,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这是一个简易的画板，支持触摸与鼠标操作，同时有预设颜色、画笔粗细调整和撤消重做等功能。">
     <title>简易画板 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0016.drawing-board/">
@@ -364,6 +375,7 @@
         clearCanvas();
         saveState();
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

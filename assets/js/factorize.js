@@ -5,6 +5,9 @@
     const polyDisplay = byId('poly');
     const scoreDisplay = byId('scoreDisplay');
     const scoreElement = byId('score');
+    const bestScoreElement = byId('bestScore');
+    const streakElement = byId('streak');
+    const timerDisplay = byId('timerDisplay');
     const inputs = {
         a: byId('coeff1'),
         b: byId('factor1'),
@@ -21,6 +24,8 @@
     const maxCoeffInput = byId('maxCoeffInput');
     const minConstInput = byId('minConstInput');
     const maxConstInput = byId('maxConstInput');
+    const settingsIcon = byId('settingsIcon');
+    const playAgainButton = byId('playAgainButton');
     const singleModeButton = document.querySelector('.left-side');
     const endlessModeButton = document.querySelector('.right-side');
 
@@ -32,17 +37,29 @@
         minConst: 1,
         maxConst: 10
     };
+    const STORAGE_KEYS = {
+        settings: 'factorizeSettings',
+        bestScore: 'factorizeBestScore',
+        bestStreak: 'factorizeBestStreak'
+    };
 
     let settings = { ...DEFAULTS };
     let gameMode = 'single';
     let selectedMode = 'single';
     let score = 0;
+    let bestScore = 0;
+    let streak = 0;
+    let bestStreak = 0;
     let isGameOver = false;
     let isAbandoning = false;
     let abandonTimer = null;
     let settingsOpen = false;
     let settingsTimer = null;
     let gameOverTimer = null;
+    let timerId = null;
+    let sessionStartTime = 0;
+    let elapsedSeconds = 0;
+    let lastFocusedBeforeSettings = null;
 
     let coeff1 = 1;
     let coeff2 = 1;
@@ -65,6 +82,52 @@
         if (text === '') return null;
         const number = Number(text);
         return Number.isSafeInteger(number) ? number : null;
+    }
+
+    function readJSON(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+        } catch (error) {
+            return fallback;
+        }
+    }
+
+    function saveJSON(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+        } catch (error) {
+            console.warn('本地存储写入失败:', error);
+        }
+    }
+
+    function loadRecords() {
+        const savedBestScore = Number(localStorage.getItem(STORAGE_KEYS.bestScore));
+        bestScore = Number.isFinite(savedBestScore) && savedBestScore > 0 ? Math.floor(savedBestScore) : 0;
+        const savedBestStreak = Number(localStorage.getItem(STORAGE_KEYS.bestStreak));
+        bestStreak = Number.isFinite(savedBestStreak) && savedBestStreak > 0 ? Math.floor(savedBestStreak) : 0;
+    }
+
+    function loadSettings() {
+        const saved = readJSON(STORAGE_KEYS.settings, null);
+        if (!saved || typeof saved !== 'object') return;
+        const coeffRange = validateRange(saved.minCoeff, saved.maxCoeff, '系数');
+        const constRange = validateRange(saved.minConst, saved.maxConst, '常数');
+        if (coeffRange.error || constRange.error) return;
+        settings = {
+            minCoeff: coeffRange.min,
+            maxCoeff: coeffRange.max,
+            minConst: constRange.min,
+            maxConst: constRange.max
+        };
+        if (saved.mode === 'single' || saved.mode === 'endless') {
+            gameMode = saved.mode;
+            selectedMode = saved.mode;
+        }
+    }
+
+    function saveSettings() {
+        saveJSON(STORAGE_KEYS.settings, { ...settings, mode: gameMode });
     }
 
     function randomInt(a, b) {
@@ -109,11 +172,32 @@
         feedbackContainer.style.display = 'none';
     }
 
+    function getFocusable(container) {
+        return Array.from(container.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])'))
+            .filter(el => !el.disabled && el.getClientRects().length > 0);
+    }
+
+    function trapFocus(event, container) {
+        if (event.key !== 'Tab') return;
+        const items = getFocusable(container);
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+
     function showGameOverBox() {
         clearTimeout(gameOverTimer);
         gameOverBox.style.display = 'block';
         requestAnimationFrame(() => {
             gameOverBox.style.opacity = '1';
+            if (playAgainButton) playAgainButton.focus();
         });
     }
 
@@ -125,9 +209,37 @@
         }, 300);
     }
 
+    function updateTimerDisplay() {
+        if (timerDisplay) {
+            timerDisplay.textContent = `用时：${elapsedSeconds} 秒`;
+        }
+    }
+
+    function startTimer() {
+        clearInterval(timerId);
+        sessionStartTime = Date.now();
+        elapsedSeconds = 0;
+        updateTimerDisplay();
+        timerId = setInterval(() => {
+            elapsedSeconds = Math.max(0, Math.floor((Date.now() - sessionStartTime) / 1000));
+            updateTimerDisplay();
+        }, 1000);
+    }
+
+    function stopTimer() {
+        if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+        elapsedSeconds = Math.max(0, Math.floor((Date.now() - sessionStartTime) / 1000));
+        updateTimerDisplay();
+    }
+
     function updateScoreDisplay() {
         scoreDisplay.style.display = gameMode === 'endless' ? 'block' : 'none';
         scoreElement.textContent = String(score);
+        bestScoreElement.textContent = String(bestScore);
+        streakElement.textContent = String(streak);
     }
 
     function updateModeButtons() {
@@ -154,11 +266,13 @@
         isAbandoning = false;
         isGameOver = false;
         score = 0;
+        streak = 0;
         clearInput();
         hideFeedback();
         hideGameOverBox();
         updateScoreDisplay();
         generateQuestion();
+        startTimer();
         if (focusInput) inputs.a.focus();
     }
 
@@ -179,15 +293,43 @@
         const isCorrect = a * c === targetA && (a * d + b * c) === targetB && b * d === targetC;
 
         if (!isCorrect) {
+            if (gameMode === 'endless') {
+                streak = 0;
+                updateScoreDisplay();
+            }
             showFeedback('答案错误，请重新尝试。');
             return;
         }
 
         if (gameMode === 'endless') {
             score += 1;
+            streak += 1;
+            let newBestScore = false;
+            let newBestStreak = false;
+            if (score > bestScore) {
+                bestScore = score;
+                newBestScore = true;
+                try {
+                    localStorage.setItem(STORAGE_KEYS.bestScore, String(bestScore));
+                } catch (error) {
+                    console.warn('本地存储写入失败:', error);
+                }
+            }
+            if (streak > bestStreak) {
+                bestStreak = streak;
+                newBestStreak = true;
+                try {
+                    localStorage.setItem(STORAGE_KEYS.bestStreak, String(bestStreak));
+                } catch (error) {
+                    console.warn('本地存储写入失败:', error);
+                }
+            }
             updateScoreDisplay();
             showFeedback(`回答正确！当前得分：${score}`);
-            notify(`回答正确！当前得分：${score}`, { type: 'success', duration: 1500 });
+            notify(
+                newBestScore || newBestStreak ? `回答正确！刷新纪录，当前得分：${score}` : `回答正确！当前得分：${score}`,
+                { type: 'success', duration: 1500 }
+            );
             clearInput();
             isGameOver = false;
             hideGameOverBox();
@@ -197,8 +339,9 @@
         }
 
         isGameOver = true;
+        stopTimer();
         showFeedback('恭喜你，答案正确！');
-        endGameDisplay.textContent = `答案：${formatAnswer(coeff1, const1, coeff2, const2)}`;
+        endGameDisplay.textContent = `答案：${formatAnswer(coeff1, const1, coeff2, const2)}，用时 ${elapsedSeconds} 秒`;
         showGameOverBox();
         notify('恭喜你，答案正确！', { type: 'success' });
     }
@@ -227,6 +370,7 @@
 
     function openSettings() {
         clearTimeout(settingsTimer);
+        lastFocusedBeforeSettings = document.activeElement;
         settingsOpen = true;
         minCoeffInput.value = String(settings.minCoeff);
         maxCoeffInput.value = String(settings.maxCoeff);
@@ -237,17 +381,26 @@
         settingsError.textContent = '';
         settingsBox.style.display = 'block';
         requestAnimationFrame(() => {
+            if (!settingsOpen) return;
             settingsBox.style.opacity = '1';
+            minCoeffInput.focus();
         });
     }
 
-    function closeSettings() {
+    function closeSettings(restoreFocus = true) {
+        if (!settingsOpen) return;
         settingsOpen = false;
         clearTimeout(settingsTimer);
         settingsBox.style.opacity = '0';
         settingsTimer = setTimeout(() => {
             settingsBox.style.display = 'none';
         }, 300);
+        if (restoreFocus) {
+            const target = lastFocusedBeforeSettings && document.contains(lastFocusedBeforeSettings)
+                ? lastFocusedBeforeSettings
+                : settingsIcon;
+            if (target) target.focus();
+        }
     }
 
     function toggleSettings() {
@@ -301,6 +454,7 @@
         };
         gameMode = selectedMode;
         updateModeButtons();
+        saveSettings();
         settingsError.textContent = '';
         closeSettings();
         notify('设置已应用', { type: 'success' });
@@ -313,6 +467,11 @@
         selectedMode = 'single';
         updateModeButtons();
         settingsError.textContent = '';
+        try {
+            localStorage.removeItem(STORAGE_KEYS.settings);
+        } catch (error) {
+            console.warn('本地存储写入失败:', error);
+        }
         closeSettings();
         notify('已重置游戏', { type: 'success' });
         restartSession();
@@ -334,20 +493,40 @@
         }
     }
 
+    function restartFromGameOver() {
+        if (gameOverBox.style.display === 'block') {
+            restartSession();
+        }
+    }
+
     // 事件绑定
     byId('submitButton').addEventListener('click', checkGuess);
     byId('toggleButton').addEventListener('click', toggleRules);
     byId('abandonButton').addEventListener('click', abandonGame);
-    byId('settingsIcon').addEventListener('click', toggleSettings);
+    settingsIcon.addEventListener('click', toggleSettings);
     byId('applySettingsButton').addEventListener('click', applySettings);
-    byId('cancelSettingsButton').addEventListener('click', toggleSettings);
+    byId('cancelSettingsButton').addEventListener('click', function () {
+        selectedMode = gameMode;
+        updateModeButtons();
+        closeSettings();
+    });
     byId('resetSettingsButton').addEventListener('click', resetSettings);
-    byId('playAgainButton').addEventListener('click', () => restartSession());
+    if (playAgainButton) playAgainButton.addEventListener('click', () => restartSession());
     byId('backHome').addEventListener('click', function () {
         window.location.href = '/';
     });
-    singleModeButton.addEventListener('click', () => selectMode('single'));
-    endlessModeButton.addEventListener('click', () => selectMode('endless'));
+
+    function bindModeButton(button, mode) {
+        button.addEventListener('click', () => selectMode(mode));
+        button.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                selectMode(mode);
+            }
+        });
+    }
+    bindModeButton(singleModeButton, 'single');
+    bindModeButton(endlessModeButton, 'endless');
 
     [minCoeffInput, maxCoeffInput, minConstInput, maxConstInput].forEach(input => {
         input.addEventListener('focus', function () {
@@ -368,13 +547,40 @@
     });
 
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && settingsOpen) {
-            toggleSettings();
+        if (event.key === 'Escape') {
+            if (settingsOpen) {
+                selectedMode = gameMode;
+                updateModeButtons();
+                closeSettings();
+            } else {
+                restartFromGameOver();
+            }
+        } else if (event.key === 'Tab') {
+            if (settingsOpen) {
+                trapFocus(event, settingsBox);
+            } else if (gameOverBox.style.display === 'block') {
+                trapFocus(event, gameOverBox);
+            }
+        }
+    });
+
+    document.addEventListener('pointerdown', function (event) {
+        if (settingsOpen && !settingsBox.contains(event.target) && !settingsIcon.contains(event.target)) {
+            selectedMode = gameMode;
+            updateModeButtons();
+            closeSettings();
+            return;
+        }
+        if (gameOverBox.style.display === 'block' && !gameOverBox.contains(event.target)) {
+            restartSession();
         }
     });
 
     // 初始化
+    loadRecords();
+    loadSettings();
     updateModeButtons();
     updateScoreDisplay();
     generateQuestion();
+    startTimer();
 })();

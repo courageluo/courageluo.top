@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这篇文章介绍了在 OI 测试中，无法降低算法时间复杂度，或者根本做不出来的情况下，降低运行时间或得到一定分数的一些方法。">
     <title>OI 中的骗分和禁赛级优化方案 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0010.oi-optimize/">
@@ -40,14 +51,20 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #12efef;
-            }
-
-            #warning {
+            }html:not([data-theme="light"]) #warning {
                 color: #f03131;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #12efef;
+            }html[data-theme="dark"] #warning {
+                color: #f03131;
+            }
+        
     </style>
 </head>
 
@@ -498,6 +515,7 @@
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/article.js" defer></script>
     <script src="/libs/prismjs/prism.js"></script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

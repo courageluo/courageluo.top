@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="记录 0.91 英寸 OLED 显示内容被压缩问题的原因与解决办法。">
     <title>0.91' OLED 显示被压缩解决方案 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0012.oled-decompress/">
@@ -36,10 +47,16 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #12efef;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #12efef;
+            }
+        
     </style>
 </head>
 
@@ -866,6 +883,7 @@
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/article.js" defer></script>
     <script src="/libs/prismjs/prism.js"></script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

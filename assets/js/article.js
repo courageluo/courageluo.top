@@ -90,8 +90,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     const cloneElement = contentElement.cloneNode(true);
-    // cloneElement.querySelectorAll('pre').forEach(el => el.remove());
-    const text = cloneElement.textContent;
+    cloneElement.querySelectorAll('script, style, noscript, template, svg, canvas, .post-nav, [hidden]').forEach(el => el.remove());
+    const text = cloneElement.textContent || '';
 
     const cleanedText = text
         .trim()
@@ -99,7 +99,10 @@ document.addEventListener('DOMContentLoaded', function () {
         .replace(/[\u200B-\u200D\uFEFF]/g, '');
 
     const cnCharCount = cleanedText.match(/[\u4E00-\u9FA5]/g)?.length || 0;
-    const total = cleanedText.split(/\s+/).length + cnCharCount;
+    const total = cleanedText ? cleanedText.split(/\s+/).length + cnCharCount : 0;
 
-    document.getElementById('word-count').textContent = `${total} 字`;
+    const wordCountElement = document.getElementById('word-count');
+    if (wordCountElement) {
+        wordCountElement.textContent = `${total} 字`;
+    }
 });

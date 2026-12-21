@@ -15,6 +15,11 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelector(`input[name="bgType"][value="${bgType}"]`).checked = true;
     solidBgOptions.style.display = bgType === 'solid' ? 'block' : 'none';
 
+    // 初始化主题设置
+    const themeSelect = document.querySelector('select[name="theme"]');
+    const savedTheme = localStorage.getItem('theme') || 'system';
+    themeSelect.value = ['system', 'light', 'dark'].includes(savedTheme) ? savedTheme : 'system';
+
     // 初始化缩放设置
     const zoomLevel = localStorage.getItem('zoomLevel') || '100';
     document.querySelector('input[name="zoomLevel"]').value = zoomLevel;
@@ -103,8 +108,8 @@ document.addEventListener('DOMContentLoaded', function() {
         localStorage.setItem('textFontWestern', formData.get('textFontWestern'));
         localStorage.setItem('codeFontChinese', formData.get('codeFontChinese'));
         localStorage.setItem('codeFontWestern', formData.get('codeFontWestern'));
-        localStorage.setItem('fontSize', formData.get('fontSize') + 'px');
         localStorage.setItem('bgType', formData.get('bgType'));
+        localStorage.setItem('theme', formData.get('theme') || 'system');
 
         if (formData.get('bgType') === 'solid') {
             localStorage.setItem('bgColorLight', formData.get('bgColorLight'));
@@ -130,11 +135,12 @@ document.addEventListener('DOMContentLoaded', function() {
             localStorage.removeItem(type);
             localStorage.removeItem(`${type}Custom`);
         });
-        localStorage.removeItem('fontSize');
         localStorage.removeItem('bgType');
         localStorage.removeItem('bgColorLight');
         localStorage.removeItem('bgColorDark');
+        localStorage.removeItem('theme');
         form.reset();
+        themeSelect.value = 'system';
 
         fontSettings.forEach(setting => {
             const input = document.querySelector(`input[name="${setting.input}"]`);

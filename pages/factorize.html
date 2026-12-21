@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这是一个简易的因式分解小游戏。">
     <title>因式分解 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/pages/factorize.html">
@@ -21,10 +32,10 @@
     <!-- 链接favicon -->
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/fonts.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
+    <!-- 内部CSS文件 -->
     <style>
         /* 设置图标 */
         #settingsIcon {
@@ -32,9 +43,26 @@
             top: 20px;
             right: 20px;
             cursor: pointer;
-            width: 20px;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border: none;
+            background-color: transparent;
+            box-shadow: none;
+            line-height: 1;
         }
 
+        #settingsIcon img {
+            display: block;
+            width: 20px;
+            height: 20px;
+        }
+
+        .left-side:focus-visible,
+        .right-side:focus-visible {
+            outline: 2px solid #248d9e;
+            outline-offset: -2px;
+        }
 
         /* 在弹出设置框之前，将其隐藏 */
         .rounded-box-settings {
@@ -100,7 +128,7 @@
 
         /* 根据夜晚模式更改背景色 */
         @media (prefers-color-scheme: dark) {
-            .rounded-box-settings {
+            html:not([data-theme="light"]) .rounded-box-settings {
                 background-color: var(--bg-color-dark);
                 color: var(--text-color-dark);
                 backdrop-filter: blur(10px);
@@ -110,12 +138,21 @@
             }
         }
 
+        html[data-theme="dark"] .rounded-box-settings {
+            background-color: var(--bg-color-dark);
+            color: var(--text-color-dark);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.1);
+        }
+
         /* 设置输入框样式 */
         #minCoeffInput, #maxCoeffInput, #minConstInput, #maxConstInput {
             width: 35px;
             height: 20px;
         }
-        
+
         #coeff1, #coeff2, #factor1, #factor2 {
             width: 30px;
             height: 20px;
@@ -142,7 +179,7 @@
 
         /* 根据夜晚模式更改背景色 */
         @media (prefers-color-scheme: dark) {
-            #gameOverBox {
+            html:not([data-theme="light"]) #gameOverBox {
                 background-color: var(--bg-color-dark);
                 color: var(--text-color-dark);
                 opacity: 0;
@@ -151,6 +188,14 @@
             }
         }
 
+        html[data-theme="dark"] #gameOverBox {
+            background-color: var(--bg-color-dark);
+            color: var(--text-color-dark);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.1);
+        }
+        
         /* 设置框 */
         .minSetting {
             margin-top: 15px;
@@ -188,10 +233,14 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            .settings-error {
+            html:not([data-theme="light"]) .settings-error {
                 color: #ff8a80;
             }
         }
+
+        html[data-theme="dark"] .settings-error {
+            color: #ff8a80;
+        }        
     </style>
 </head>
 
@@ -205,28 +254,29 @@
         <!-- 操作框 -->
         <div class="rounded-box3">
             <!-- 显示需要分解的式子 -->
-            <p>请分解:<span id="poly"></span></p>
-            <p id="scoreDisplay" style="display: none;">得分：<span id="score">0</span></p>
+            <p>请分解：<span id="poly"></span></p>
+            <p id="scoreDisplay" style="display: none;">得分：<span id="score">0</span>（最高：<span id="bestScore">0</span>） · 连胜：<span id="streak">0</span></p>
+            <p id="timerDisplay">用时：0 秒</p>
             <!-- 输入框 -->
-            <p>你的答案是:(<input type="number" id="coeff1">x+<input type="number" id="factor1">)*(<input type="number" id="coeff2">x+<input type="number" id="factor2">)</p>
+            <p>你的答案是：( <input type="number" id="coeff1"> x + <input type="number" id="factor1"> ) × ( <input type="number" id="coeff2"> x + <input type="number" id="factor2"> )</p>
             <!-- 提交按钮 -->
             <button id="submitButton">提交</button>
             <button id="toggleButton">查看玩法</button>
             <button id="abandonButton">直接重开</button>
-            <img src="../assets/img/settings.svg" alt="Settings" id="settingsIcon">
+            <button id="settingsIcon" type="button" aria-label="打开游戏设置"><img src="../assets/img/settings.svg" alt="" width="20" height="20"></button>
             <div style="height: 10px;"></div>
         </div>
 
         <!-- 游戏设置框 -->
-        <div class="rounded-box-settings" id="settingsBox">
+        <div class="rounded-box-settings" id="settingsBox" role="dialog" aria-modal="true" aria-label="游戏设置">
             <div class="rounded-box1">
                 <h1 style="text-align: center;">游戏设置</h1>
             </div>
             <div class="rounded-box3p">
                 <div class="container">
                     <div class="rectangle">
-                        <div class="left-side active" data-mode="single">单局练习模式</div>
-                        <div class="right-side" data-mode="endless">无尽记分模式</div>
+                        <div class="left-side active" data-mode="single" role="button" tabindex="0" aria-label="单局练习模式">单局练习模式</div>
+                        <div class="right-side" data-mode="endless" role="button" tabindex="0" aria-label="无尽记分模式">无尽记分模式</div>
                     </div>
                 </div>
                 <div class="coeffSetting">
@@ -250,7 +300,7 @@
 
         <!-- 玩法提示框 -->
         <div class="rounded-box2" style="display: none;">
-            <p id="gameRules">玩法：系统自动生成一个二次三项式，你需要对其进行因式分解。每次输入答案后，系统会检查你的答案，直到你正确地完成因式分解为止。</p>
+            <p id="gameRules">玩法：系统自动生成一个二次三项式，你需要对其进行因式分解。每次输入答案后，系统会检查你的答案，直到你正确地完成因式分解为止。<br>快捷键：Enter 提交答案，Esc 关闭设置框。单局模式通关后按 Esc 或点击弹窗外可开始下一题。</p>
         </div>
 
         <!-- 状态反馈框 -->
@@ -259,7 +309,7 @@
         </div>
 
         <!-- 游戏结束矩形框 -->
-        <div class="rounded-box-settings" id="gameOverBox">
+        <div class="rounded-box-settings" id="gameOverBox" role="dialog" aria-modal="true" aria-label="游戏结束">
             <div class="rounded-box1">
                 <h1>游戏结束</h1>
             </div>
@@ -272,7 +322,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

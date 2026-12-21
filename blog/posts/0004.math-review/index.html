@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这篇文章记录了高中人教 B 版必修部分的数学知识点，以及一些扩展内容。">
     <title>数学知识点记录（一） - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0004.math-review/">
@@ -107,14 +118,20 @@
 
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #50d2d2;
-            }
-
-            .formula-rectangle {
+            }html:not([data-theme="light"]) .formula-rectangle {
                 border: 1.5px solid var(--text-color-dark);
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #50d2d2;
+            }html[data-theme="dark"] .formula-rectangle {
+                border: 1.5px solid var(--text-color-dark);
+            }
+        
     </style>
 </head>
 
@@ -1158,6 +1175,7 @@
         //     });
         // });
     </script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

@@ -4,6 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 在样式加载前应用已保存主题，避免闪烁
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        })();
+    </script>
     <meta name="description" content="这篇文章给出了一段 mtsx 代码，用于在 MT 管理器中高亮 lrc 文件。">
     <title>在 MT 管理器中高亮 lrc 文件 - Courage Luo 的网站</title>
     <link rel="canonical" href="https://courageluo.top/blog/posts/0013.lrc-highlight/">
@@ -98,10 +109,16 @@
         }
 
         @media (prefers-color-scheme: dark) {
-            a {
+html:not([data-theme="light"]) a {
                 color: #12efef;
             }
-        }
+        
+}
+
+html[data-theme="dark"] a {
+                color: #12efef;
+            }
+        
     </style>
 </head>
 
@@ -248,6 +265,7 @@
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/article.js" defer></script>
     <script src="/libs/prismjs/prism.full.js"></script>
+    <script src="/assets/js/post-nav.js" defer></script>
 </body>
 
 </html>

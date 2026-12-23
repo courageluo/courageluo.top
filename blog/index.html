@@ -5,14 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        // 在样式加载前应用已保存主题，避免闪烁
+        // 在样式加载前应用主题（localStorage 优先，否则跟随系统），避免闪烁
         (function () {
+            var theme = 'light';
             try {
-                var theme = localStorage.getItem('theme');
-                if (theme === 'light' || theme === 'dark') {
-                    document.documentElement.dataset.theme = theme;
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.dataset.theme = theme;
         })();
     </script>
     <meta name="description" content="这是一个跨领域博客，记录数学知识梳理、前端开发实例、C++ 算法技巧等内容，用代码和公式探索逻辑之美。">
@@ -76,70 +84,61 @@
             color: rgb(58, 59, 66);
         }
 
-        @media (prefers-color-scheme: dark) {
-            html:not([data-theme="light"]) a {
-                color: #12efef;
-            }
-            html:not([data-theme="light"]) .collapsible-title {
-                background-color: #26376f;
-                border: 2px solid #110c50;
-            }
-            html:not([data-theme="light"]) .article-content {
-                background-color: #314174;
-                border: 2px solid #110c50;
-            }
-            html:not([data-theme="light"]) .collapsible-content {
-                background-color: #304072;
-            }
-            html:not([data-theme="light"]) .modified-time {
-                color: #7fadb1;
-            }
-            html:not([data-theme="light"]) #sort-text {
-                color: rgb(151, 155, 171);
-            }
+        input#article-search {
+            margin-right: 10px;
         }
 
         html[data-theme="dark"] a {
             color: #12efef;
         }
+        
         html[data-theme="dark"] .collapsible-title {
             background-color: #26376f;
             border: 2px solid #110c50;
         }
+
         html[data-theme="dark"] .article-content {
             background-color: #314174;
             border: 2px solid #110c50;
         }
+
         html[data-theme="dark"] .collapsible-content {
             background-color: #304072;
         }
+
         html[data-theme="dark"] .modified-time {
             color: #7fadb1;
         }
+
         html[data-theme="dark"] #sort-text {
             color: rgb(151, 155, 171);
         }
         
         .blog-controls {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            align-items: center;
             gap: 8px;
-            margin: 10px 15px;
+            margin: 16px 0;
         }
 
         .blog-controls input[type="search"] {
-            flex: 1 1 200px;
+            flex: 1 1 auto;
+            width: auto;
             min-width: 0;
             height: 28px;
             padding: 0 8px;
             border-radius: 5px;
             font-family: var(--font-text);
             font-size: 15px;
+            box-sizing: border-box;
         }
 
         .blog-controls select {
-            flex: 0 1 190px;
-            min-width: 120px;
+            flex: 0 0 auto;
+            width: auto;
+            max-width: 45%;
+            min-width: 0;
             height: 28px;
             padding: 0 5px;
             border-radius: 5px;
@@ -147,24 +146,35 @@
             font-size: 15px;
             color: #222;
             background-color: #bacfd7;
+            box-sizing: border-box;
         }
-
-        @media (prefers-color-scheme: dark) {
-            html:not([data-theme="light"]) .blog-controls select {
-                color: white;
-                background-color: #074860;
-            }
-        }
-
+        
         html[data-theme="dark"] .blog-controls select {
             color: white;
             background-color: #074860;
         }
 
         .article-tags {
-            margin: 4px 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 6px;
+            margin: 6px 15px 0;
             font-size: 13px;
+        }
+
+        .article-tags-label {
             opacity: 0.85;
+        }
+
+        .article-tag {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 999px;
+            background-color: rgba(100, 107, 140, 0.25);
+            border: 1px solid #97979755;
+            font-size: 12px;
+            line-height: 1.5;
         }
 
         .article-empty {
@@ -172,6 +182,11 @@
         }
 
         @media (min-width: 768px) {
+            .blog-controls {
+                width: 95%;
+                margin: 0 auto;
+            }
+
             #article-list {
                 width: 95%;
                 margin: 0 auto;
@@ -215,9 +230,9 @@
                 </div>
                 <hr>
                 <div class="blog-controls">
-                    <label for="article-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">搜索文章</label>
+                    <label for="article-search" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">搜索文章</label>
                     <input type="search" id="article-search" placeholder="搜索标题、分类或标签…">
-                    <label for="tag-filter" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">按标签筛选</label>
+                    <label for="tag-filter" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">按标签筛选</label>
                     <select id="tag-filter">
                         <option value="">全部标签</option>
                     </select>

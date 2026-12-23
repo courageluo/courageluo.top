@@ -29,25 +29,17 @@
     width: 20px;
 }
 
-@media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) .footer {
-        background-color: #1C538E;
-    }html:not([data-theme="light"]) .copyright {
-        color: rgb(154, 200, 200);
-    }html:not([data-theme="light"]) #iconCarrier {
-        fill: #1C538E;
-    }
-
+html[data-theme="dark"] .footer {
+    background-color: #1C538E;
 }
 
-html[data-theme="dark"] .footer {
-        background-color: #1C538E;
-    }html[data-theme="dark"] .copyright {
-        color: rgb(154, 200, 200);
-    }html[data-theme="dark"] #iconCarrier {
-        fill: #1C538E;
-    }
+html[data-theme="dark"] .copyright {
+    color: rgb(154, 200, 200);
+}
 
+html[data-theme="dark"] #iconCarrier {
+    fill: #1C538E;
+}
 
 a {
     text-decoration: none;

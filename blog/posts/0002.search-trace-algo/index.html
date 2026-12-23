@@ -5,14 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        // 在样式加载前应用已保存主题，避免闪烁
+        // 在样式加载前应用主题（localStorage 优先，否则跟随系统），避免闪烁
         (function () {
+            var theme = 'light';
             try {
-                var theme = localStorage.getItem('theme');
-                if (theme === 'light' || theme === 'dark') {
-                    document.documentElement.dataset.theme = theme;
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.dataset.theme = theme;
         })();
     </script>
     <meta name="description" content="这篇文章介绍了 C++ 中的搜索与回溯算法，以及它们的实现和运用。">
@@ -33,13 +41,13 @@
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <!-- 将外部CSS文件链接到HTML文档 -->
-    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/fonts.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/layout.css">
     <link rel="stylesheet" type="text/css" href="/libs/prismjs/prism.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/article.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
+    <!-- 内部CSS文件 -->
     <style>
         .tableStack {
             margin: 5px 0 5px 0;
@@ -76,35 +84,26 @@
         a {
             color: rgb(15, 92, 57);
         }
-
-        @media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) .tableStack {
-                border-color: rgb(1, 181, 52);
-            }html:not([data-theme="light"]) .tableQueue {
-                border-color: rgb(62, 172, 203);
-            }html:not([data-theme="light"]) .stack {
-                background-color: rgba(47, 156, 184, 0.5);
-            }html:not([data-theme="light"]) .queue {
-                background-color: rgba(114, 120, 47, 0.5);
-            }html:not([data-theme="light"]) a {
-                color: rgb(5, 198, 111);
-            }
         
-}
-
-html[data-theme="dark"] .tableStack {
-                border-color: rgb(1, 181, 52);
-            }html[data-theme="dark"] .tableQueue {
-                border-color: rgb(62, 172, 203);
-            }html[data-theme="dark"] .stack {
-                background-color: rgba(47, 156, 184, 0.5);
-            }html[data-theme="dark"] .queue {
-                background-color: rgba(114, 120, 47, 0.5);
-            }html[data-theme="dark"] a {
-                color: rgb(5, 198, 111);
-            }
+        html[data-theme="dark"] .tableStack {
+            border-color: rgb(1, 181, 52);
+        }
         
-
+        html[data-theme="dark"] .tableQueue {
+            border-color: rgb(62, 172, 203);
+        }
+        
+        html[data-theme="dark"] .stack {
+            background-color: rgba(47, 156, 184, 0.5);
+        }
+        
+        html[data-theme="dark"] .queue {
+            background-color: rgba(114, 120, 47, 0.5);
+        }
+        
+        html[data-theme="dark"] a {
+            color: rgb(5, 198, 111);
+        }
     </style>
 </head>
 
@@ -440,7 +439,6 @@ html[data-theme="dark"] .tableStack {
             </div>
         </main>
     </div>
-
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

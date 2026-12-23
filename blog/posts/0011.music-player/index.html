@@ -5,14 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        // 在样式加载前应用已保存主题，避免闪烁
+        // 在样式加载前应用主题（localStorage 优先，否则跟随系统），避免闪烁
         (function () {
+            var theme = 'light';
             try {
-                var theme = localStorage.getItem('theme');
-                if (theme === 'light' || theme === 'dark') {
-                    document.documentElement.dataset.theme = theme;
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.dataset.theme = theme;
         })();
     </script>
     <meta name="description" content="这里是一个简易的音乐播放器，支持播放音乐的同时显示 lrc 歌词文件。">
@@ -33,12 +41,11 @@
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <!-- 将外部CSS文件链接到HTML文档 -->
-    <!-- 内部CSS文件 -->
     <link rel="stylesheet" type="text/css" href="/assets/css/fonts.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
+    <!-- 内部CSS文件 -->
     <style>
-
         .container {
             margin: 0 auto;
         }
@@ -106,34 +113,24 @@
         }
 
         /* 深色模式适配 */
-        @media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) .audio-list li.audio-item {
-                border: #525454dd solid 1.5px;
-            }html:not([data-theme="light"]) .audio-list li.folder {
-                background: #2a2929c5;
-                border: #1e1d1dc5 solid 1.5px;
-            }html:not([data-theme="light"]) .audio-list li.folder:hover {
-                background: #3d3939e7;
-            }html:not([data-theme="light"]) .audio-list li.back-item {
-                background: #2d2c2cc5;
-                border: #373a3add solid 1.5px;
-            }
+        html[data-theme="dark"] .audio-list li.audio-item {
+            border: #525454dd solid 1.5px;
+        }
         
-}
-
-html[data-theme="dark"] .audio-list li.audio-item {
-                border: #525454dd solid 1.5px;
-            }html[data-theme="dark"] .audio-list li.folder {
-                background: #2a2929c5;
-                border: #1e1d1dc5 solid 1.5px;
-            }html[data-theme="dark"] .audio-list li.folder:hover {
-                background: #3d3939e7;
-            }html[data-theme="dark"] .audio-list li.back-item {
-                background: #2d2c2cc5;
-                border: #373a3add solid 1.5px;
-            }
+        html[data-theme="dark"] .audio-list li.folder {
+            background: #2a2929c5;
+            border: #1e1d1dc5 solid 1.5px;
+        }
         
-
+        html[data-theme="dark"] .audio-list li.folder:hover {
+            background: #3d3939e7;
+        }
+        
+        html[data-theme="dark"] .audio-list li.back-item {
+            background: #2d2c2cc5;
+            border: #373a3add solid 1.5px;
+        }
+        
         .lyrics {
             background: #222222e5;
             border: #515165 solid 1.5px;
@@ -218,31 +215,23 @@ html[data-theme="dark"] .audio-list li.audio-item {
             position: sticky;
             bottom: 10px;
         }
-
-        @media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) .audio-list li {
-                background: #1e1d1dc5;
-            }html:not([data-theme="light"]) .audio-list li:hover {
-                background: #3d3737e7;
-            }html:not([data-theme="light"]) .delay-controls button, html:not([data-theme="light"]) #filePicker {
-                transition: background 0.3s;
-            }html:not([data-theme="light"]) .delay-controls button:hover, html:not([data-theme="light"]) #filePicker:hover {
-                background-color: #515165;
-            }
         
-}
-
-html[data-theme="dark"] .audio-list li {
-                background: #1e1d1dc5;
-            }html[data-theme="dark"] .audio-list li:hover {
-                background: #3d3737e7;
-            }html[data-theme="dark"] .delay-controls button, html[data-theme="dark"] #filePicker {
-                transition: background 0.3s;
-            }html[data-theme="dark"] .delay-controls button:hover, html[data-theme="dark"] #filePicker:hover {
-                background-color: #515165;
-            }
+        html[data-theme="dark"] .audio-list li {
+            background: #1e1d1dc5;
+        }
         
-
+        html[data-theme="dark"] .audio-list li:hover {
+            background: #3d3737e7;
+        }
+        
+        html[data-theme="dark"] .delay-controls button, html[data-theme="dark"] #filePicker {
+            transition: background 0.3s;
+        }
+        
+        html[data-theme="dark"] .delay-controls button:hover, html[data-theme="dark"] #filePicker:hover {
+            background-color: #515165;
+        }
+        
         /* 500px + 0.02 * width = width - 20px => width = 530.61px */
         @media (min-width: 530.7px) {
             .container {
@@ -360,25 +349,17 @@ html[data-theme="dark"] .audio-list li {
             font-feature-settings: "tnum";
         }
 
-        @media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) .custom-controls {
-                background: #353232;
-            }html:not([data-theme="light"]) .control-btn {
-                background: #9b9ba3;
-            }html:not([data-theme="light"]) .progress-bar {
-                background: #6b5f5fc8;
-            }
+        html[data-theme="dark"] .custom-controls {
+            background: #353232;
+        }
         
-}
-
-html[data-theme="dark"] .custom-controls {
-                background: #353232;
-            }html[data-theme="dark"] .control-btn {
-                background: #9b9ba3;
-            }html[data-theme="dark"] .progress-bar {
-                background: #6b5f5fc8;
-            }
+        html[data-theme="dark"] .control-btn {
+            background: #9b9ba3;
+        }
         
+        html[data-theme="dark"] .progress-bar {
+            background: #6b5f5fc8;
+        }
     </style>
 </head>
 
@@ -421,7 +402,6 @@ html[data-theme="dark"] .custom-controls {
             </div>
         </div>
     </div>
-
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

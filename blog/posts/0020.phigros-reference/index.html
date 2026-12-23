@@ -5,14 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        // 在样式加载前应用已保存主题，避免闪烁
+        // 在样式加载前应用主题（localStorage 优先，否则跟随系统），避免闪烁
         (function () {
+            var theme = 'light';
             try {
-                var theme = localStorage.getItem('theme');
-                if (theme === 'light' || theme === 'dark') {
-                    document.documentElement.dataset.theme = theme;
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.dataset.theme = theme;
         })();
     </script>
     <meta name="description" content="Phigros 曲目查询器，可按章节、难度等条件筛选并查看曲目信息。">
@@ -37,7 +45,6 @@
     <link rel="stylesheet" type="text/css" href="/assets/css/base.css">
     <link rel="stylesheet" type="text/css" href="/assets/css/footer.css">
     <style>
-
         @font-face {
             font-family: diff;
             src: url(./assets/Saira-Regular.ttf);
@@ -191,88 +198,80 @@
             color: #1c1c1c;
             border-radius: 1px;
         }
-
-        @media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) a {
-                color: #50d2d2;
-            }html:not([data-theme="light"]) #searchBox {
-                border: 1.5px solid #a29aae9a;
-                background-color: #30303fe0;
-                color: #efefef;
-            }html:not([data-theme="light"]) #searchBox:focus {
-                border-color: #3cdbecbb;
-            }html:not([data-theme="light"]) table {
-                background-color: #2b2b3dca;
-            }html:not([data-theme="light"]) th {
-                background-color: #1d446b;
-                border-right: 1px solid #2c2c3a;
-                color: #fff;
-            }html:not([data-theme="light"]) th:hover {
-                background-color: #394779;
-            }html:not([data-theme="light"]) td {
-                border-top: 1px solid #3a3a4f;
-                border-right: 1px solid #2c2c3a;
-            }html:not([data-theme="light"]) tr:hover {
-                background-color: #36365177;
-            }html:not([data-theme="light"]) .song-name {
-                color: #08a9da;
-            }html:not([data-theme="light"]) .pack-name {
-                color: #cdd1cf;
-            }html:not([data-theme="light"]) .ez { color: #a8e6cf; }html:not([data-theme="light"]) .hd { color: #ffd93d; }html:not([data-theme="light"]) .in { color: #ff6b6b; }html:not([data-theme="light"]) .at { color: #c44569; }html:not([data-theme="light"]) .notes-info {
-                color: #bbb;
-            }html:not([data-theme="light"]) .artist-info {
-                color: #a8e6cf;
-            }html:not([data-theme="light"]) .duration-info {
-                color: #bbb;
-            }html:not([data-theme="light"]) .no-results {
-                color: #d0a9a9;
-            }html:not([data-theme="light"]) .highlight {
-                background-color: #2b9682ba;
-                color: #f3f3f3;
-            }
         
-}
-
-html[data-theme="dark"] a {
-                color: #50d2d2;
-            }html[data-theme="dark"] #searchBox {
-                border: 1.5px solid #a29aae9a;
-                background-color: #30303fe0;
-                color: #efefef;
-            }html[data-theme="dark"] #searchBox:focus {
-                border-color: #3cdbecbb;
-            }html[data-theme="dark"] table {
-                background-color: #2b2b3dca;
-            }html[data-theme="dark"] th {
-                background-color: #1d446b;
-                border-right: 1px solid #2c2c3a;
-                color: #fff;
-            }html[data-theme="dark"] th:hover {
-                background-color: #394779;
-            }html[data-theme="dark"] td {
-                border-top: 1px solid #3a3a4f;
-                border-right: 1px solid #2c2c3a;
-            }html[data-theme="dark"] tr:hover {
-                background-color: #36365177;
-            }html[data-theme="dark"] .song-name {
-                color: #08a9da;
-            }html[data-theme="dark"] .pack-name {
-                color: #cdd1cf;
-            }html[data-theme="dark"] .ez { color: #a8e6cf; }html[data-theme="dark"] .hd { color: #ffd93d; }html[data-theme="dark"] .in { color: #ff6b6b; }html[data-theme="dark"] .at { color: #c44569; }html[data-theme="dark"] .notes-info {
-                color: #bbb;
-            }html[data-theme="dark"] .artist-info {
-                color: #a8e6cf;
-            }html[data-theme="dark"] .duration-info {
-                color: #bbb;
-            }html[data-theme="dark"] .no-results {
-                color: #d0a9a9;
-            }html[data-theme="dark"] .highlight {
-                background-color: #2b9682ba;
-                color: #f3f3f3;
-            }
+        html[data-theme="dark"] a {
+            color: #50d2d2;
+        }
         
+        html[data-theme="dark"] #searchBox {
+            border: 1.5px solid #a29aae9a;
+            background-color: #30303fe0;
+            color: #efefef;
+        }
+        
+        html[data-theme="dark"] #searchBox:focus {
+            border-color: #3cdbecbb;
+        }
+        
+        html[data-theme="dark"] table {
+            background-color: #2b2b3dca;
+        }
+        
+        html[data-theme="dark"] th {
+            background-color: #1d446b;
+            border-right: 1px solid #2c2c3a;
+            color: #fff;
+        }
+        
+        html[data-theme="dark"] th:hover {
+            background-color: #394779;
+        }
+        
+        html[data-theme="dark"] td {
+            border-top: 1px solid #3a3a4f;
+            border-right: 1px solid #2c2c3a;
+        }
+        
+        html[data-theme="dark"] tr:hover {
+            background-color: #36365177;
+        }
+        
+        html[data-theme="dark"] .song-name {
+            color: #08a9da;
+        }
+        
+        html[data-theme="dark"] .pack-name {
+            color: #cdd1cf;
+        }
+        
+        html[data-theme="dark"] .ez { color: #a8e6cf; }
+        html[data-theme="dark"] .hd { color: #ffd93d; }
+        html[data-theme="dark"] .in { color: #ff6b6b; }
+        html[data-theme="dark"] .at { color: #c44569; }
+        
+        html[data-theme="dark"] .notes-info {
+            color: #bbb;
+        }
+        
+        html[data-theme="dark"] .artist-info {
+            color: #a8e6cf;
+        }
+        
+        html[data-theme="dark"] .duration-info {
+            color: #bbb;
+        }
+        
+        html[data-theme="dark"] .no-results {
+            color: #d0a9a9;
+        }
+        
+        html[data-theme="dark"] .highlight {
+            background-color: #2b9682ba;
+            color: #f3f3f3;
+        }    
     </style>
 </head>
+
 <body>
     <div class="content">
         <!-- 内容 -->
@@ -290,7 +289,6 @@ html[data-theme="dark"] a {
             </div>
         </main>
     </div>
-
 
     <!-- 内部JS文件 -->
     <script src="/assets/js/site.js" defer></script>

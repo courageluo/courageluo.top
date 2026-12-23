@@ -61,4 +61,4 @@ SOFTWARE.
   SOFTWARE.
 
 - 其余界面图标（如 icons/sort.svg、settings.svg 等）
-  用于本站界面。若后续确认具体来源，可在此处继续补充署名信息。
+  来自 https://www.svgrepo.com/，用于本站界面。

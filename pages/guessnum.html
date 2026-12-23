@@ -5,14 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        // 在样式加载前应用已保存主题，避免闪烁
+        // 在样式加载前应用主题（localStorage 优先，否则跟随系统），避免闪烁
         (function () {
+            var theme = 'light';
             try {
-                var theme = localStorage.getItem('theme');
-                if (theme === 'light' || theme === 'dark') {
-                    document.documentElement.dataset.theme = theme;
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.dataset.theme = theme;
         })();
     </script>
     <meta name="description" content="这是一个经典的猜数小游戏，支持多种随机数生成方式。">
@@ -112,17 +120,6 @@
         }
 
         /* 根据夜晚模式更改背景色 */
-        @media (prefers-color-scheme: dark) {
-            html:not([data-theme="light"]) .rounded-box-settings {
-                background-color: var(--bg-color-dark); /* 夜晚模式下的背景色 */
-                color: var(--text-color-dark);
-                backdrop-filter: blur(5px);
-                opacity: 0;
-                transition: opacity 0.3s ease-in-out; /* 添加透明度过渡效果 */
-                box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.1);
-            }
-        }
-
         html[data-theme="dark"] .rounded-box-settings {
             background-color: var(--bg-color-dark); /* 夜晚模式下的背景色 */
             color: var(--text-color-dark);
@@ -151,17 +148,6 @@
         }
 
         /* 根据夜晚模式更改背景色 */
-        @media (prefers-color-scheme: dark) {
-            html:not([data-theme="light"]) #gameOverBox {
-                background-color: var(--bg-color-dark); /* 夜晚模式下的背景色 */
-                color: var(--text-color-dark);
-                backdrop-filter: blur(10px);
-                opacity: 0; /* 初始透明度为0，隐藏 */
-                transition: opacity 0.3s ease-in-out; /* 添加透明度过渡效果 */
-                box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.1);
-            }
-        }
-
         html[data-theme="dark"] #gameOverBox {
             background-color: var(--bg-color-dark); /* 夜晚模式下的背景色 */
             color: var(--text-color-dark);

@@ -33,23 +33,14 @@
     line-height: 1.4;
 }
 
-@media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) .title-image {
-        border-bottom: 1.5px solid #84bec52e;
-    }html:not([data-theme="light"]) .title .rounded-box1 {
-        background-color: #c2c9d215;
-        border: 1.5px solid #84bec52e;
-    }
-
+html[data-theme="dark"] .title-image {
+    border-bottom: 1.5px solid #84bec52e;
 }
 
-html[data-theme="dark"] .title-image {
-        border-bottom: 1.5px solid #84bec52e;
-    }html[data-theme="dark"] .title .rounded-box1 {
-        background-color: #c2c9d215;
-        border: 1.5px solid #84bec52e;
-    }
-
+html[data-theme="dark"] .title .rounded-box1 {
+    background-color: #c2c9d215;
+    border: 1.5px solid #84bec52e;
+}
 
 #article-info {
     margin-top: 10px;

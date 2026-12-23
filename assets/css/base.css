@@ -19,12 +19,6 @@ body {
     width: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) {
-        background-color: var(--bg-color-dark);
-    }
-
-}
 
 html[data-theme="dark"] {
         background-color: var(--bg-color-dark);
@@ -64,19 +58,10 @@ body {
     background-position: center center;
 }
 
-@media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) body {
-        background-color: var(--bg-color-dark);
-        color: var(--text-color-dark);
-    }
-
-}
-
 html[data-theme="dark"] body {
-        background-color: var(--bg-color-dark);
-        color: var(--text-color-dark);
-    }
-
+    background-color: var(--bg-color-dark);
+    color: var(--text-color-dark);
+}
 
 /* 给标题一点小震撼 */
 h1 {
@@ -149,7 +134,6 @@ input, button, .button-link {
     font-size: 16px;
 }
 
-/* 用链接模拟按钮：无需 JS 即可跳转 */
 .button-link {
     display: inline-flex;
     align-items: center;
@@ -225,23 +209,15 @@ input, button, .button-link {
     backdrop-filter: blur(2px);
 }
 
-@media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) .rounded-box1 {
-        border: 1.5px solid #5f5f5f15;
-    }html:not([data-theme="light"]) .rounded-box2, html:not([data-theme="light"]) .rounded-box3, html:not([data-theme="light"]) .rounded-box3p, html:not([data-theme="light"]) .rounded-box4, html:not([data-theme="light"]) .rounded-box5, html:not([data-theme="light"]) .rounded-box6, html:not([data-theme="light"]) .rounded-box7 {
-        color: #efefef;
-        border: 1.5px solid #22222235;
-    }
-
-}
 
 html[data-theme="dark"] .rounded-box1 {
-        border: 1.5px solid #5f5f5f15;
-    }html[data-theme="dark"] .rounded-box2, html[data-theme="dark"] .rounded-box3, html[data-theme="dark"] .rounded-box3p, html[data-theme="dark"] .rounded-box4, html[data-theme="dark"] .rounded-box5, html[data-theme="dark"] .rounded-box6, html[data-theme="dark"] .rounded-box7 {
-        color: #efefef;
-        border: 1.5px solid #22222235;
-    }
+    border: 1.5px solid #5f5f5f15;
+}
 
+html[data-theme="dark"] .rounded-box2, html[data-theme="dark"] .rounded-box3, html[data-theme="dark"] .rounded-box3p, html[data-theme="dark"] .rounded-box4, html[data-theme="dark"] .rounded-box5, html[data-theme="dark"] .rounded-box6, html[data-theme="dark"] .rounded-box7 {
+    color: #efefef;
+    border: 1.5px solid #22222235;
+}
 
 /* 白天模式下的按钮颜色 */
 button, .button-link {
@@ -252,19 +228,10 @@ button, .button-link {
 }
 
 /* 夜晚模式下的按钮颜色 */
-@media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) button, html:not([data-theme="light"]) .button-link {
-        background-color: #2c3e50; /* 深蓝色背景 */
-        color: #dddddd; /* 浅灰色文字 */
-    }
-
-}
-
 html[data-theme="dark"] button, html[data-theme="dark"] .button-link {
-        background-color: #2c3e50; /* 深蓝色背景 */
-        color: #dddddd; /* 浅灰色文字 */
-    }
-
+    background-color: #2c3e50; /* 深蓝色背景 */
+    color: #dddddd; /* 浅灰色文字 */
+}
 
 /* 白天模式下的输入框颜色 */
 input {
@@ -273,19 +240,10 @@ input {
 }
 
 /* 夜晚模式下的输入框颜色 */
-@media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) input {
-        background-color: #0E2A47; /* 深蓝色背景 */
-        color: #aaaaaa; /* 浅灰文字 */
-    }
-
-}
-
 html[data-theme="dark"] input {
-        background-color: #0E2A47; /* 深蓝色背景 */
-        color: #aaaaaa; /* 浅灰文字 */
-    }
-
+    background-color: #0E2A47; /* 深蓝色背景 */
+    color: #aaaaaa; /* 浅灰文字 */
+}
 
 /* 文章底部上一篇 / 下一篇导航 */
 .post-nav {
@@ -293,8 +251,12 @@ html[data-theme="dark"] input {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 10px;
-    margin: 10px;
+    flex-shrink: 0;
+    width: calc(100% - 20px);
+    max-width: 1185px;
+    margin: 0 auto 10px;
     padding: 10px 15px;
+    box-sizing: border-box;
     border-radius: 10px;
     background-color: rgba(100, 107, 140, 0.25);
     border: 1.5px solid #97979735;
@@ -327,7 +289,9 @@ html.theme-transition body,
 html.theme-transition *,
 html.theme-transition *::before,
 html.theme-transition *::after {
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, fill 0.25s ease, stroke 0.25s ease !important;
+    --bkg-transition-time: 0.1s;
+    --transition-time: 0.6s;
+    transition: background var(--bkg-transition-time) ease, background-color var(--transition-time) ease, color var(--transition-time) ease, border-color var(--transition-time) ease, fill var(--transition-time) ease, stroke var(--transition-time) ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -374,29 +338,19 @@ html.theme-transition *::after {
     border-color: #5ec1b9;
 }
 
-@media (prefers-color-scheme: dark) {
-html:not([data-theme="light"]) .toast {
-        background-color: #1d2031;
-        border: #074860 1.5px solid;
-        color: #ffffff;
-    }html:not([data-theme="light"]) .toast.toast-success {
-        border-color: #4caf7d;
-    }html:not([data-theme="light"]) .toast.toast-error {
-        border-color: #e57368;
-    }
-
+html[data-theme="dark"] .toast {
+    background-color: #1d2031;
+    border: #074860 1.5px solid;
+    color: #ffffff;
 }
 
-html[data-theme="dark"] .toast {
-        background-color: #1d2031;
-        border: #074860 1.5px solid;
-        color: #ffffff;
-    }html[data-theme="dark"] .toast.toast-success {
-        border-color: #4caf7d;
-    }html[data-theme="dark"] .toast.toast-error {
-        border-color: #e57368;
-    }
+html[data-theme="dark"] .toast.toast-success {
+    border-color: #4caf7d;
+}
 
+html[data-theme="dark"] .toast.toast-error {
+    border-color: #e57368;
+}
 
 /* 自定义字体样式的字体名（分片字体见 fonts.css） */
 @font-face {

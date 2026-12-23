@@ -228,6 +228,8 @@
         appendRow(settingsInfo, '正文字体（西文）', getEffectiveFontValue('textFontWestern', 'Inter'));
         appendRow(settingsInfo, '代码字体（中文）', getEffectiveFontValue('codeFontChinese', 'JiangChengHei'));
         appendRow(settingsInfo, '代码字体（西文）', getEffectiveFontValue('codeFontWestern', 'CascadiaMono'));
+        const postNavMode = localStorage.getItem('postNav') || 'on';
+        appendRow(settingsInfo, '上下篇导航', postNavMode === 'off' ? '关闭' : (postNavMode === 'partial' ? '部分开启（小项目隐藏）' : '开启（默认）'));
         appendRow(settingsInfo, '实际正文 CSS 字体栈', textStack);
         appendRow(settingsInfo, '实际代码 CSS 字体栈', codeStack);
         appendRow(settingsInfo, '计算字号', `正文 ${bodyStyle.fontSize}，标题 ${headingStyle.fontSize}`);

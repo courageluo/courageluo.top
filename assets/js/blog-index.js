@@ -91,7 +91,16 @@
         if (tags.length > 0) {
             const tagsElement = document.createElement('div');
             tagsElement.className = 'article-tags';
-            tagsElement.textContent = `标签：${tags.join(' / ')}`;
+            const label = document.createElement('span');
+            label.className = 'article-tags-label';
+            label.textContent = '标签：';
+            tagsElement.appendChild(label);
+            tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'article-tag';
+                tagElement.textContent = tag;
+                tagsElement.appendChild(tagElement);
+            });
             fragment.appendChild(tagsElement);
         }
 

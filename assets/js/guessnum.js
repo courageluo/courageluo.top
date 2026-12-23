@@ -110,7 +110,7 @@
         return Math.floor(Math.random() * (b - a + 1)) + a;
     }
 
-    // Crypto API（拒绝采样，避免取模偏差）
+    // Crypto API
     function getRandomIntInclusiveCrypto(a, b) {
         const range = b - a + 1;
         if (!window.crypto || typeof window.crypto.getRandomValues !== 'function' || range > 0x100000000) {

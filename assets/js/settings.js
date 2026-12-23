@@ -20,6 +20,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const savedTheme = localStorage.getItem('theme') || 'system';
     themeSelect.value = ['system', 'light', 'dark'].includes(savedTheme) ? savedTheme : 'system';
 
+    // 初始化上下篇导航设置
+    const postNavSelect = document.querySelector('select[name="postNav"]');
+    const savedPostNav = localStorage.getItem('postNav');
+    postNavSelect.value = ['on', 'partial', 'off'].includes(savedPostNav) ? savedPostNav : 'on';
+
     // 初始化缩放设置
     const zoomLevel = localStorage.getItem('zoomLevel') || '100';
     document.querySelector('input[name="zoomLevel"]').value = zoomLevel;
@@ -110,6 +115,8 @@ document.addEventListener('DOMContentLoaded', function() {
         localStorage.setItem('codeFontWestern', formData.get('codeFontWestern'));
         localStorage.setItem('bgType', formData.get('bgType'));
         localStorage.setItem('theme', formData.get('theme') || 'system');
+        const postNavValue = formData.get('postNav');
+        localStorage.setItem('postNav', ['on', 'partial', 'off'].includes(postNavValue) ? postNavValue : 'on');
 
         if (formData.get('bgType') === 'solid') {
             localStorage.setItem('bgColorLight', formData.get('bgColorLight'));
@@ -139,8 +146,10 @@ document.addEventListener('DOMContentLoaded', function() {
         localStorage.removeItem('bgColorLight');
         localStorage.removeItem('bgColorDark');
         localStorage.removeItem('theme');
+        localStorage.removeItem('postNav');
         form.reset();
         themeSelect.value = 'system';
+        postNavSelect.value = 'on';
 
         fontSettings.forEach(setting => {
             const input = document.querySelector(`input[name="${setting.input}"]`);

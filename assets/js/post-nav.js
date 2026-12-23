@@ -1,10 +1,11 @@
 // 文章底部上一篇 / 下一篇导航
 (function () {
-    const container = document.querySelector('.content-container');
-    if (!container) return;
-
     const match = window.location.pathname.match(/^\/blog\/posts\/([^/]+)\//);
     if (!match) return;
+    const postNavMode = localStorage.getItem('postNav') || 'on';
+    if (postNavMode === 'off') return;
+    // 没有侧边栏的页面按小项目处理（如时钟、画板、音乐播放器等）
+    if (postNavMode === 'partial' && !document.querySelector('.sidebar')) return;
     const currentSlug = match[1];
 
     fetch('/blog/articles.json')
@@ -51,7 +52,12 @@
                 nav.appendChild(placeholder);
             }
 
-            container.appendChild(nav);
+            const footer = document.getElementById('footer');
+            if (footer && footer.parentNode === document.body) {
+                document.body.insertBefore(nav, footer);
+            } else {
+                document.body.appendChild(nav);
+            }
         })
         .catch(error => {
             console.error('文章导航加载失败:', error);

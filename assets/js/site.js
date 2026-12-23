@@ -130,20 +130,15 @@ let themeTransitionTimer = null;
 let lastAppliedTheme = null;
 
 function applyTheme() {
-    const setting = getThemeSetting();
-    if (setting === 'system') {
-        document.documentElement.removeAttribute('data-theme');
-    } else {
-        document.documentElement.dataset.theme = setting;
-    }
-
     const effectiveTheme = getEffectiveTheme();
+    document.documentElement.dataset.theme = effectiveTheme;
+
     if (lastAppliedTheme !== null && lastAppliedTheme !== effectiveTheme) {
         document.documentElement.classList.add('theme-transition');
         clearTimeout(themeTransitionTimer);
         themeTransitionTimer = setTimeout(() => {
             document.documentElement.classList.remove('theme-transition');
-        }, 300);
+        }, 650);
     }
     lastAppliedTheme = effectiveTheme;
 

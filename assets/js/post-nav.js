@@ -4,8 +4,9 @@
     if (!match) return;
     const postNavMode = localStorage.getItem('postNav') || 'on';
     if (postNavMode === 'off') return;
+    const sidebar = document.querySelector('.sidebar');
     // 没有侧边栏的页面按小项目处理（如时钟、画板、音乐播放器等）
-    if (postNavMode === 'partial' && !document.querySelector('.sidebar')) return;
+    if (postNavMode === 'partial' && !sidebar) return;
     const currentSlug = match[1];
 
     fetch('/blog/articles.json')
@@ -20,6 +21,11 @@
             const currentUrl = `posts/${currentSlug}/`;
             const index = articles.findIndex(article => article.url === currentUrl);
             if (index === -1) return;
+
+            const container = document.querySelector('.content-container');
+            const contentRoot = document.querySelector('.content');
+            const host = (sidebar && container) ? container : (contentRoot || container || document.body);
+            if (!host) return;
 
             const previous = articles[index - 1];
             const next = articles[index + 1];
@@ -52,11 +58,63 @@
                 nav.appendChild(placeholder);
             }
 
-            const footer = document.getElementById('footer');
-            if (footer && footer.parentNode === document.body) {
-                document.body.insertBefore(nav, footer);
-            } else {
-                document.body.appendChild(nav);
+            host.classList.add('has-post-nav');
+            host.appendChild(nav);
+
+            function findReferenceBox() {
+                const cardSelector = '.rounded-box1, .rounded-box2, .rounded-box3, .rounded-box3p, .rounded-box4, .rounded-box5, .rounded-box6, .rounded-box7';
+                let scope = host;
+                if (!host.matches('.content-container')) {
+                    const directContainer = host.querySelector(':scope > .content-container');
+                    if (directContainer) {
+                        scope = directContainer;
+                    } else {
+                        const directWrapper = host.querySelector(':scope > .container');
+                        if (directWrapper) scope = directWrapper;
+                    }
+                }
+                const direct = Array.from(scope.children).filter(el => el.matches && el.matches(cardSelector) && el.getClientRects().length > 0);
+                if (direct.length > 0) return direct[direct.length - 1];
+                const all = Array.from(scope.querySelectorAll(cardSelector)).filter(el => el.getClientRects().length > 0);
+                return all.length > 0 ? all[all.length - 1] : null;
+            }
+
+            let lastSpace = '';
+
+            function updateLayout() {
+                const navHeight = nav.offsetHeight;
+                const space = `${navHeight + 10}px`;
+                if (space !== lastSpace) {
+                    lastSpace = space;
+                    host.style.setProperty('--post-nav-space', space);
+                }
+
+                const hostRect = host.getBoundingClientRect();
+                if (hostRect.width <= 0) return;
+
+                const reference = findReferenceBox();
+                if (!reference) {
+                    nav.style.left = '10px';
+                    nav.style.width = 'calc(100% - 20px)';
+                    return;
+                }
+                const refRect = reference.getBoundingClientRect();
+                if (refRect.width <= 0) return;
+                nav.style.left = `${((refRect.left - hostRect.left) / hostRect.width) * 100}%`;
+                nav.style.width = `${(refRect.width / hostRect.width) * 100}%`;
+            }
+
+            updateLayout();
+            requestAnimationFrame(updateLayout);
+            window.addEventListener('resize', updateLayout);
+            window.addEventListener('load', updateLayout);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(updateLayout).catch(() => {});
+            }
+            if (typeof ResizeObserver !== 'undefined') {
+                const observer = new ResizeObserver(updateLayout);
+                observer.observe(host);
+                observer.observe(nav);
             }
         })
         .catch(error => {

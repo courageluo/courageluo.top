@@ -246,15 +246,21 @@ html[data-theme="dark"] input {
 }
 
 /* 文章底部上一篇 / 下一篇导航 */
+.has-post-nav {
+    position: relative;
+    padding-bottom: var(--post-nav-space, 70px);
+}
+
 .post-nav {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 10px;
-    flex-shrink: 0;
-    width: calc(100% - 20px);
-    max-width: 1185px;
-    margin: 0 auto 10px;
+    margin: 0;
     padding: 10px 15px;
     box-sizing: border-box;
     border-radius: 10px;

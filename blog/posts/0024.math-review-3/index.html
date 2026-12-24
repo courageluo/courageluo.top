@@ -179,6 +179,7 @@
                     <li><a href="#indefinite-integral">不定积分</a></li>
                     <li><a href="#definite-integral">定积分</a></li>
                     <li><a href="#definite-integral-application">定积分的应用</a></li>
+                    <li><a href="#differential-equation">微分方程</a></li>
                 </ul>
             </div>
 
@@ -736,8 +737,97 @@
                         <ol class="margin-ul">
                             <li>变力 $F(x)$ 沿直线做功 $W = \dint_a^b F(x) \d x$</li>
                             <li>电场在 $r = a$ 处电势 $\varphi = \dint_a^{+\infty} \dfrac{kq}{r^2} \d r = \dfrac{kq}a$</li>
-                            <li>侧压力元素 $\mathrm d P = \rho g h(x) A(x) \d x$</li>
+                            <li>液体侧压力元素 $\mathrm d P = \rho g h(x) A(x) \d x$</li>
                             <li>引力元素 $\mathrm d F = k \dfrac{m_1 m_2 \d x}{r^2}$</li>
+                        </ol>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="rounded-box3">
+                <div class="container">
+                    <h3 id="differential-equation" class="section-title">微分方程</h3>
+                    <a href="#index" id="text-right">返回索引</a>
+                </div>
+                <hr>
+                <ol>
+                    <li>
+                        可分离变量方程<br>
+                        形式：$\diff yx = f(x) g(y)$
+                        <div style="height: 5px;"></div>
+                        通解：$\dint g(y) \d y = \int f(x) \d x + C$
+                    </li>
+                    <li>
+                        齐次方程<br>
+                        形式：$\diff yx = f\left( \dfrac yx \right)$<br>
+                        通解：作 $u = \dfrac yx$ 即 $\diff yx = u + x \diff ux$，代回并应用 1 解得 $\dint \dfrac{\mathrm d u}{f(u) - u} = \int \dfrac{\mathrm d x}x$，再将 $u$ 代回即可
+                    </li>
+                    <li style="text-justify: none;">
+                        一阶线性方程<br>
+                        形式：$\diff yx + P(x) y = Q(x)$
+                        <div style="height: 5px;"></div>
+                        通解：$y = \mathrm e^{-\int P(x) \d x} \left( \dint Q(x) \mathrm e^{\int P(x) \d x} \d x + C \right)$
+                    </li>
+                    <li>
+                        Bernoulli 方程<br>
+                        形式：$\diff yx + P(x)y = Q(x)y^n,\ n \ne 0, 1$<br>
+                        通解：两边同除 $y^n$，作 $z = y^{n - 1}$，得 $\diff zx + (1 - n) P(x) z = (1 - n) Q(x)$，应用 3 并将 $z$ 代回即可
+                    </li>
+                    <li>
+                        可降阶高阶方程<br>
+                        <ol class="margin-ul">
+                            <li>
+                                $y^{(n)} = f(x)$ 型<br>
+                                作 $n$ 次积分，得含 $n$ 个任意常数的通解
+                            </li>
+                            <li>
+                                $y'' = f(x, y')$ 型<br>
+                                作 $p = y'$，设对应一阶方程 $p' = f(x, p)$ 通解为 $p = \varphi(x, C_1)$，代回并积分得 $y = \dint \varphi(x, C_1) \d x + C_2$
+                            </li>
+                            <li>
+                                $y'' = f(y, y')$ 型<br>
+                                作 $p(y) = y'$，设对应一阶方程 $p \diff py = f(y, p)$ 通解为 $p = \varphi(y, C_1)$，代回并应用 1 得通解 $\dint \frac{\mathrm d y}{\varphi(y, C_1)} = x + C_2$
+                            </li>
+                        </ol>
+                    </li>
+                    <li>
+                        设 $y_1(x),\ y_2(x),\ \cdots,\ y_n(x)$ 是定义在 $I$ 上的函数，若存在不全为 $0$ 的常数 $k_1,\ k_2,\ \cdots,\ k_n$ 使得 $\displaystyle \sum_{i = 1}^n k_i y_i(x) \equiv 0,\ x \in I$，则称这 $n$ 个函数在 $I$ 上线性相关，否则线性无关<br>
+                        对于两个函数的情形（反之取等号即可）：
+                        <ol class="margin-ul">
+                            <li>$y_1(x),\ y_2(x)$ 线性无关 $\Leftrightarrow \dfrac{y_1(x)}{y_2(x)} \not\equiv$ 常数</li>
+                            <li>可微函数 $y_1(x),\ y_2(x)$ 线性无关 $\Leftrightarrow \begin{vmatrix}
+                                    y_1(x) & y_2(x) \\
+                                    y_1'(x) & y_2'(x)
+                                \end{vmatrix} \ne 0$
+                            </li>
+                        </ol>
+                    </li>
+                    <li>
+                        <ol class="margin-ul">
+                            <li>叠加原理：若 $y_1(x),\ y_2(x)$ 是二阶线性齐次方程 $y'' + P(x)y' + Q(x)y = 0$ 的两个解，则 $y = C_1 y_1(x) + C_2 y_2(x)$ 也是该方程的解</li>
+                            <li>若 $y_1(x),\ y_2(x)$ 是二阶线性齐次方程的两个线性无关特解，则 $y = C_1 y_1(x) + C_2 y_2(x)$ 是该方程的通解</li>
+                            <li>设 $y^*(x)$ 是二阶线性齐次方程 $y'' + P(x)y' + Q(x)y = 0$ 的一个特解，$Y(x)$ 是相应齐次方程的通解，则 $y = Y(x) + y^*(x)$ 是非齐次方程的通解</li>
+                            <li>非齐次方程解的叠加原理：设 $y_k^*(x),\ k = 1, 2, \cdots, n$ 是分别是方程 $y'' + P(x)y' + Q(x)y = f_k(x),\ k = 1, 2, \cdots, n$ 的特解，则 $y = \displaystyle \sum_{k = 1}^n y_k^*$ 是方程 $y'' + P(x)y' + Q(x)y = \displaystyle \sum_{k = 1}^n f_k(x)$ 的特解</li>
+                            <li>给定 $n$ 阶非齐次线性方程 $y^{(n)} + a_1(x) y^{(n - 1)} + \cdots + a_n(x) y = f(x)$，设 $y_k(x),\ k = 1, 2, \cdots, n$ 是对应齐次方程的 $n$ 个线性无关特解，$y^*(x)$ 是非齐次方程的特解，则非齐次方程的通解为 $y = C_1y_1(x) + C_2y_2(x) + \cdots + C_ny_n(x) + y^*(x) = Y(x) + y^*(x) = $ 齐次方程通解 $+$ 非齐次方程特解</li>
+                        </ol>
+                    </li>
+                    <li>
+                        常系数齐次线性方程<br>
+                        形式：$y'' + py' + qy = 0$<br>
+                        通解：先求特征方程 $r^2 + pr + q = 0$ 的根 $r_1,\ r_2$，若：
+                        <ol class="margin-ul">
+                            <li>$r_1 \ne r_2$ 均为实根，通解为 $y = C_1 \mathrm e^{r_1 x} + C_2 \mathrm e^{r_2 x}$</li>
+                            <li>$r_1 = r_2 = -\dfrac p2$，通解为 $y = (C_1 + C_2 x) \mathrm e^{r_1 x}$</li>
+                            <li>$r_{1, 2} = \alpha \pm \mathrm i \beta$ 为共轭复根，通解为 $y = \mathrm e^{\alpha x} (C_1 \cos \beta x + C_2 \sin \beta x)$</li>
+                        </ol>
+                    </li>
+                    <li>
+                        推广至高阶常系数齐次线性方程<br>
+                        形式：$y^{(n)} + a_1 y^{(n - 1)} + \cdots + a_{n - 1} y' + a_n y = 0$<br>
+                        通解：先求特征方程 $r^n + a_1 r^{n - 1} + \cdots + a_{n - 1} r + a_n = 0$，若：
+                        <ol class="margin-ul">
+                            <li>特征方程含 $k$ 重实根 $r$，则通解含对应项 $(C_1 + C_2 x + \cdots + C_k x^{k - 1}) \mathrm e^{rx}$</li>
+                            <li style="text-justify: none;">特征方程含 $k$ 重复根 $r = \alpha \pm \mathrm i \beta$，则通解含对应项 $\mathrm e^{\alpha x} ((C_1 + C_2 x + \cdots + C_k x^{k - 1}) \cos \beta x + (D_1 + D_2 x + \cdots + D_k x^{k - 1}) \sin \beta x)$</li>
                         </ol>
                     </li>
                 </ol>

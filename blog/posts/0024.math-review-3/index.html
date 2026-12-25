@@ -812,7 +812,7 @@
                         </ol>
                     </li>
                     <li>
-                        常系数齐次线性方程<br>
+                        二阶常系数齐次线性方程<br>
                         形式：$y'' + py' + qy = 0$<br>
                         通解：先求特征方程 $r^2 + pr + q = 0$ 的根 $r_1,\ r_2$，若：
                         <ol class="margin-ul">
@@ -827,8 +827,22 @@
                         通解：先求特征方程 $r^n + a_1 r^{n - 1} + \cdots + a_{n - 1} r + a_n = 0$，若：
                         <ol class="margin-ul">
                             <li>特征方程含 $k$ 重实根 $r$，则通解含对应项 $(C_1 + C_2 x + \cdots + C_k x^{k - 1}) \mathrm e^{rx}$</li>
-                            <li style="text-justify: none;">特征方程含 $k$ 重复根 $r = \alpha \pm \mathrm i \beta$，则通解含对应项 $\mathrm e^{\alpha x} ((C_1 + C_2 x + \cdots + C_k x^{k - 1}) \cos \beta x + (D_1 + D_2 x + \cdots + D_k x^{k - 1}) \sin \beta x)$</li>
+                            <li style="text-justify: none;">特征方程含 $k$ 重共轭复根 $r = \alpha \pm \mathrm i \beta$，则通解含对应项 $\mathrm e^{\alpha x} ((C_1 + C_2 x + \cdots + C_k x^{k - 1}) \cos \beta x + (D_1 + D_2 x + \cdots + D_k x^{k - 1}) \sin \beta x)$</li>
                         </ol>
+                    </li>
+                    <li>
+                        二阶常系数线性非齐次方程
+                        <ol class="margin-ul">
+                            <li>
+                                $f(x) = \mathrm e^{\lambda x} P_m(x)$ 型<br>
+                                设通解为 $y = $ 齐次方程通解 $Y + $ 非齐次方程特解 $y^*$，其中 $Y$ 应用 8 得出，设 $y^* = \mathrm e^{\lambda x} Q(x)$ 代回得 $Q''(x) + (2\lambda + p) Q'(x) + (\lambda^2 + p\lambda + q) Q(x) = P_m(x)$，当 $\lambda$ 是特征方程的 $k$ 重根（$k = 0,\ 1,\ 2$）时，比对系数得特解 $y^* = x^k Q_m(x) \mathrm e^{\lambda x}$
+                            </li>
+                            <li>
+                                $f(x) = \mathrm e^{\lambda x} (P_l(x) \cos \omega x + P_n(x) \sin \omega x)$ 型<br>
+                                解的结构同 (1)，当 $\lambda \pm \mathrm i \omega$ 是特征方程的 $k$ 重共轭复根（$k = 0,\ 1$）时，比对系数得特解 $y^* = x^k \mathrm e^{\lambda x} (R_m^{(1)}(x) \cos \omega x + R_m^{(2)}(x) \sin \omega x)$，其中 $m = \max\{l, n\}$
+                            </li>
+                        </ol>
+                        以上结论均可推广至高阶方程
                     </li>
                 </ol>
             </div>
